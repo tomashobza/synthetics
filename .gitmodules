@@ -1,0 +1,24 @@
+[submodule "projects/cf-ticketing"]
+	path = projects/cf-ticketing
+	url = git@github.com:tomashobza/synth-cf-ticketing.git
+[submodule "projects/compose-chat"]
+	path = projects/compose-chat
+	url = git@github.com:tomashobza/synth-compose-chat.git
+[submodule "projects/expo-habits"]
+	path = projects/expo-habits
+	url = git@github.com:tomashobza/synth-expo-habits.git
+[submodule "projects/go-taskq"]
+	path = projects/go-taskq
+	url = git@github.com:tomashobza/synth-go-taskq.git
+[submodule "projects/kt-ledger"]
+	path = projects/kt-ledger
+	url = git@github.com:tomashobza/synth-kt-ledger.git
+[submodule "projects/py-feedhub"]
+	path = projects/py-feedhub
+	url = git@github.com:tomashobza/synth-py-feedhub.git
+[submodule "projects/rust-logq"]
+	path = projects/rust-logq
+	url = git@github.com:tomashobza/synth-rust-logq.git
+[submodule "projects/turbo-shop"]
+	path = projects/turbo-shop
+	url = git@github.com:tomashobza/synth-turbo-shop.git
