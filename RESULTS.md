@@ -37,3 +37,5 @@ Common friction: custom images need an undocumented image-preparations API call 
 and the platform manifest digest rather than the one `docker push` prints; no service containers; no
 cross-run tool caches (turbo, go-build, gradle, buildx) because the step cache is exact-key only; no
 downloadable artifacts; `ci.install()` is Node-only. Details: `reports/<project>.md` → "Cloudflare CI".
+
+Findings ticket: https://jira.cfdata.org/browse/CI-101
