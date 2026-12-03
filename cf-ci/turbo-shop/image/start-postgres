@@ -1,0 +1,15 @@
+#!/bin/sh
+# Starts a throwaway Postgres 17 on localhost:5433 with superuser turbo, like the GHA service container.
+set -e
+PGBIN=/usr/lib/postgresql/17/bin
+DATA=/tmp/pgdata
+mkdir -p "$DATA" /var/run/postgresql
+if [ "$(id -u)" = "0" ]; then
+  chown postgres:postgres "$DATA" /var/run/postgresql
+  AS="su postgres -s /bin/sh -c"
+else
+  AS="sh -c"
+fi
+$AS "$PGBIN/initdb -D $DATA -U turbo --auth=trust > /dev/null && $PGBIN/pg_ctl -D $DATA -o '-p 5433 -k /var/run/postgresql -c fsync=off' -l /tmp/postgres.log -w start > /dev/null"
+createdb -h localhost -p 5433 -U turbo turbo_shop
+echo "postgres 17 ready on localhost:5433"

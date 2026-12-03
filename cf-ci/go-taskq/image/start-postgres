@@ -1,0 +1,12 @@
+#!/bin/sh
+# Starts a throwaway Postgres on localhost:5432 with user/password/db taskq,
+# matching the GitHub Actions service container.
+set -eu
+bin=/usr/lib/postgresql/17/bin
+data=/tmp/pgdata
+mkdir -p "$data"
+chown postgres "$data"
+su postgres -s /bin/sh -c "$bin/initdb -D $data -U taskq --auth=trust > /dev/null"
+su postgres -s /bin/sh -c "$bin/pg_ctl -D $data -l /tmp/pg.log -o '-c listen_addresses=localhost -k /tmp -c fsync=off' -w start > /dev/null"
+$bin/createdb -h localhost -U taskq taskq
+echo "postgres ready on localhost:5432"

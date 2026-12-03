@@ -1,0 +1,15 @@
+#!/bin/sh
+# Starts throwaway Postgres (localhost:5435, user/password/db feedhub) and Redis (localhost:6380),
+# the same ports and credentials as the project's compose.yaml and GitHub Actions services.
+set -eu
+bin=/usr/lib/postgresql/17/bin
+data=/tmp/pgdata
+mkdir -p "$data"
+chown postgres "$data"
+printf feedhub > /tmp/pgpass && chown postgres /tmp/pgpass
+su postgres -s /bin/sh -c "$bin/initdb -D $data -U feedhub --pwfile=/tmp/pgpass --auth=scram-sha-256 > /dev/null"
+# note: fsync off is fine for a throwaway CI database and saves time on every commit
+su postgres -s /bin/sh -c "$bin/pg_ctl -D $data -l /tmp/pg.log -o '-p 5435 -c listen_addresses=localhost -k /tmp -c fsync=off' -w start > /dev/null"
+PGPASSWORD=feedhub $bin/createdb -h localhost -p 5435 -U feedhub feedhub
+redis-server --port 6380 --daemonize yes --save '' --appendonly no > /dev/null
+echo "postgres on localhost:5435, redis on localhost:6380"

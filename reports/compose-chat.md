@@ -160,3 +160,106 @@ All runs are on run 47118752350: https://github.com/tomashobza/synth-compose-cha
 - Warm numbers vary by about ±10s between attempts; that is runner noise.
 - I did not test a PR-triggered run, so cancel-in-progress on PRs is unverified.
 - The GHA Docker cache stays under the repo's 10 GB limit, at about 30 cache entries.
+
+## Cloudflare CI
+
+**Status:** green on `9fa88366bc10d11919a486a8021f086096506f47`, the same SHA as the green GHA run 47118752350.
+- Pipeline: `cf-ci/compose-chat/src/pipeline.ts`. Runner image recipe: `cf-ci/compose-chat/image/` (Dockerfile and `start-services`).
+- Only `src/pipeline.ts` was edited; `src/index.ts` is unchanged.
+- No project changes were needed, and `.github/` is untouched.
+- Every check uses `instanceSize: "standard-4"`.
+
+### Pipeline shape
+`IMG` below means the custom image `synth-compose-chat-ci@sha256:3060de8c…`: Debian trixie with Node 26.11.1, pnpm 12.21.0, Go 1.27.4, PostgreSQL 18.7 (PGDG), Redis 8.0.2, golang-migrate 4.19.0, docker-ce 29.10, compose v5.8 and buildx. It is 2.26 GB.
+
+- **`cf/manifests`:** `workflows/node` image. Copies the 5 projects' dependency manifests (package.json, lockfiles, go.mod/go.sum, pyproject/uv.lock, …) into 5 outputs, so each install is cached by its own manifests rather than by the whole tree. Not cached; about 10s every run.
+- **Installs**, all cached, keyed by their manifests plus a SALT:
+  - `cf/gateway-install`, `cf/web-install`, `cf/e2e-install`: `pnpm install --frozen-lockfile`, IMG, output `node_modules`.
+  - `cf/history-deps`: IMG. Runs `go mod download`, `go build std` and `go build -race std`, plus normal and `-race` builds of each direct dependency. It outputs **one tar** of GOMODCACHE and GOCACHE (70 MB + 762 MB). This is the equivalent of setup-go's cache.
+  - `cf/moderation-deps`: `workflows/python`. `uv sync --frozen --no-install-project`, output `.venv`.
+- **Static and build checks**, cached (`cache: {key: SALT}`) because they are deterministic in their inputs:
+  - `cf/gateway-static` and `cf/web-static`: `lint && format:check && typecheck`.
+  - `cf/gateway-build`, `cf/web-build`.
+  - `cf/history-static`: gofmt check, `go vet` with and without the integration tag, `go build`.
+  - `cf/moderation-static`: `uv sync`, ruff check, ruff format --check, mypy.
+- **Tests, never cached:**
+  - `cf/gateway-test`: vitest unit, then `start-services` (the baked-in Postgres on 5437 and Redis on 6381), `migrate up`, vitest integration.
+  - `cf/history-test`: `go test -race`, then `start-services` and migrate, then `go test -race -tags integration`.
+  - `cf/web-test`: vitest.
+  - `cf/moderation-test`: pytest.
+  - `cf/e2e`: IMG, 25-minute timeout. Runs e2e lint, format check and typecheck. Then it starts `dockerd` inside the runner, runs `docker compose build` and `docker compose up -d --wait`, and runs the e2e vitest suite (17 tests). On failure it prints the compose logs.
+
+Everything runs in parallel after `manifests`, so the shape matches the GHA workflow: the same commands, split one level finer.
+
+### Onboarding friction log
+9 deploys and 10 runs in total, of which 3 were probe runs and 2 were tuning runs. Two failures came from the platform or the template, plus one performance regression of my own making.
+
+1. **Probes** (deploys 1–3, 3 runs).
+   - My probe used `time ( … )`, which `/bin/sh` (dash) rejects. That was my mistake.
+   - Runner facts:
+     - root, a microVM with its own kernel (6.18), 4 vCPU, 12.6 GB RAM, 19 GB disk;
+     - Debian 13; `workflows/node` has Node 24 and no python3;
+     - full capabilities including CAP_SYS_ADMIN; `apt-get update` takes about 2s.
+   - **Docker is not in the image, but `apt-get install docker.io` and running `dockerd` in the background works.** overlay2 is available, and `docker run alpine` pulled from Docker Hub and ran. An earlier note from go-taskq ("no Docker daemon") only checked the stock image.
+2. **Custom image.** I needed Node 26 (the project pins it and the stock image has 24), Go, Postgres, Redis and Docker.
+   - The first local build failed: the CA copy ran before `ca-certificates` existed. WARP intercepts TLS here, so the CA is passed to the build as a secret.
+   - I rebuilt for `linux/amd64` under emulation. The image is 2.26 GB; `wrangler containers push` took 1m45s.
+3. **Deploy 4, run 4:** every runner using the image failed with `ContainerStoppedError: Image not found … prepared with the image-preparations API`.
+   - Fix: `POST /accounts/<acct>/containers/image-preparations` with the `@sha256` reference, then poll. It went from pending to ready in about 60s, which is longer than the ~30s the message suggests, probably because of the size.
+   - There is no wrangler command for this and the template doesn't mention it. I knew to look for it from earlier notes.
+4. **Run 5, same deploy:** `PipelineError: Two steps are named "install"`. `ci.install()` always names its check `install`, so **a pipeline can use `ci.install()` for only one Node project**, and this repo has three (gateway, web, e2e).
+   - Fix, in `pipeline.ts` only: I didn't use `ci.node()`/`ci.install()`. I wrote my own cached `<name>-install` checks, fed by the `manifests` step. The same pattern gives Go and Python their dependency caches, which the template has no helper for.
+5. **Deploy 5, run 6:** **green in 162s**, with e2e through docker compose (`cf_960f6a8b…`).
+6. **Tuning, deploys 6–8, 2 runs.**
+   - I made `history-deps` also pre-compile the dependencies, the way setup-go's GOCACHE does on GHA (GHA warm `go test -race` takes 3s). The GOCACHE output was a directory with tens of thousands of files, and **restoring it took over 5 minutes**: `history-static` and `history-test` both took 322s.
+   - Fix: output a single tar and untar it inside the command. That brought them to 23s and 37s.
+   - Deploy 6 built every module (`go list -m all`); I narrowed it to direct dependencies in deploy 7.
+7. **Deploy 9:** I added a `SALT` to every cache key so the measured cold run starts with an empty step cache. Then the cold run and the warm run.
+
+### Platform gaps
+- **No service containers.** I baked Postgres 18 and Redis 8 into the custom image and start them with `start-services` inside the check. Redis is Debian's 8.0.2, while GHA runs `redis:8-alpine`, the current 8.x.
+- **No managed image with Go or Node 26.** I built a custom image, and needed the undocumented image-preparations call.
+- **Docker works, but nothing is cached across runs.**
+  - Every e2e run builds the 4 service images from scratch and pulls every base image from Docker Hub: node, golang, python, uv, nginx, postgres, redis, migrate and distroless.
+  - GHA has `type=gha` layer caching; I found no equivalent. Step cache only reuses whole step results, so it can't hold a buildx cache that is keyed on something other than the step's inputs.
+  - Unauthenticated Docker Hub pulls from shared runner IPs are a rate-limit risk. I didn't hit it.
+- **`ci.install()` supports one Node project per pipeline**, because of the fixed check name. There are no helpers for Go or uv either.
+- **Many-file outputs restore very slowly.** Tarring them is the workaround.
+- **No push or PR triggers.** Runs were started with `npm run ci`.
+
+### Timings
+Total time runs from the instance being queued to the end of the `finish cf/summary` step. Per-check times are the runner step's start-to-end time from `wrangler workflows instances describe`. GHA per-job times are from run 47118752350: attempt 2 is cold (caches deleted), attempt 3 is warm.
+
+| check | CF cold | CF warm | GHA cold | GHA warm |
+|---|---|---|---|---|
+| download code + manifests | 6s + 10s | 5s + 10s | (checkout in each job) | |
+| gateway-install / web-install / e2e-install | 7s / 8s / 7s | cached | (setup-node + install inside jobs) | |
+| history-deps | 137s | cached | (setup-go inside job) | |
+| moderation-deps | 8s | cached | | |
+| gateway-static / test / build | 14s / 13s / 7s | cached / 13s / cached | gateway job 54s | 60s |
+| web-static / test / build | 9s / 6s / 8s | cached / 5s / cached | web job 26s | 27s |
+| history-static / test | 23s / 37s | cached / 35s | history job 2m24s | 42s |
+| moderation-static / test | 15s / 9s | cached / 7s | moderation job 15s | 16s |
+| e2e (compose build + up + tests) | 81s | 84s | images + e2e job 2m06s | 1m08s |
+| **total** | **3m13s** (193s) | **1m42s** (102s) | **2m31s** | **1m14s** |
+
+- **Cold critical path:** manifests, then history-deps (137s), then history-test, ending at about 192s.
+  - On a commit that changes code but not `go.sum`, history-deps is reused. A realistic cold-for-code run is then about 100s, limited by e2e.
+  - The first green run, before the Go cache work, took 162s.
+- **Warm critical path:** e2e (84s). It has no layer cache, so it is as slow warm as cold.
+  - On GHA, warm e2e gets faster (126s to 68s) because the buildx GHA cache is restored.
+- **Caveat on the warm CF run:** 12 of 17 checks were **reused from cache with no work done**. Same SHA and same inputs means the static, build and install results come back as-is, like Turbo/Gradle remote cache hits. Only the 5 test checks actually ran. GHA's warm run re-executes everything with warm dependency caches.
+- **Constant overhead:** about 16s before any check starts (download, then the manifests copy as its own container).
+
+**Run ids:**
+
+| run | instance | dashboard |
+|---|---|---|
+| cold | `cf_3716afdba5050fb2686883f841fe7f103fce5601a8574f7c938c4d116b4d8fb8` | https://dash.cloudflare.com/8c27781009621cb0d142d841bd33a911/workers/workflows/synth-compose-chat-ci/instance/cf_3716afdba5050fb2686883f841fe7f103fce5601a8574f7c938c4d116b4d8fb8 |
+| warm | `cf_b748e6d5316603491c0ba8d56cba59124f97b4a710220501f454d174c2617396` | https://dash.cloudflare.com/8c27781009621cb0d142d841bd33a911/workers/workflows/synth-compose-chat-ci/instance/cf_b748e6d5316603491c0ba8d56cba59124f97b4a710220501f454d174c2617396 |
+| first green | `cf_960f6a8b428a2845ff8322e3edbfd3a88873a5af1dacf23dfa33906163f92344` | |
+
+### Flaky or unverified
+- I saw no flakes across the 6 full pipeline runs, and e2e passed in all 5 runs that reached it.
+- The cost of pulling the 2.26 GB image when runners start is not visible separately; it is inside each check's time.
+- `moderation-static` was reused from cache once before SALT existed, even though `moderation-deps` had re-run. The venv output's hash was identical, so the cache keys on content, not on the producing run.

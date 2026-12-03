@@ -1,0 +1,17 @@
+{
+  "name": "<PACKAGE_NAME>",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "deploy": "node scripts/setup.mjs --deploy-only",
+    "ci": "node scripts/ci.mjs",
+    "logs": "node scripts/ci.mjs --logs",
+    "typecheck": "tsc --noEmit",
+    "types": "wrangler types --include-env=false"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "wrangler": "^4.54.0"
+  }
+}

@@ -167,3 +167,103 @@ Where the warm cache did help: `build` went from 28 s to 10 s and `docker` from 
 - **Flakiness:** only two runs so far, so flakiness is unmeasured. The timing-sensitive worker tests (50 ms heartbeats, 300 ms leases) passed on both.
 - **Concurrency setting:** cancelling an older PR run has not been exercised, because no PR was opened.
 - **Cache key:** the shared cache key described above is a known inefficiency, not a failure.
+
+## Cloudflare CI
+
+**Status:** green on commit `a6d953f6e2d7a81202a710e6af597a642e44c316`, the same commit as the green GitHub Actions run 47117383061. Every check GHA ran passed except `docker`, which Cloudflare CI cannot run (no Docker daemon).
+
+The pipeline lives in the meta repo at `cf-ci/go-taskq/`. I edited only `src/pipeline.ts`, `wrangler.jsonc` and `package.json`, and added the runner image in `image/`. `src/index.ts` is unchanged.
+
+Worker and Workflow: `synth-go-taskq-ci` on account `8c27781009621cb0d142d841bd33a911`. `/health` returned `{"github":200}`.
+
+### Pipeline shape
+
+All Go checks run on a custom image, `go-taskq-ci`, built from `cf-ci/go-taskq/image/Dockerfile`:
+- Contents: `golang:1.27.4-trixie` plus `make`, `postgresql-17`, golangci-lint v2.15.0, and a `start-postgres` script.
+- Built for linux/amd64 with the WARP CA as a build secret, 1.85 GB.
+- Pushed with `wrangler containers push`.
+
+Every check uses `standard-4` (4 vCPU, 12.6 GB RAM, Debian trixie, root). Each one runs after `deps`, and gets the checkout plus the `gomod` output with `GOMODCACHE=/workspace/gomod`.
+
+| Check | Command | Cache |
+|---|---|---|
+| `cf/deps` | `go mod download` in a folder holding only go.mod and go.sum, whose contents are embedded in the command, so the cache key changes only when they do. Output: `gomod` (79 MB). Retries: 2. | yes |
+| `cf/lint` | `go mod tidy -diff && make fmt-check && make vet && golangci-lint run ./...` | `cache: true` (deterministic for a given commit) |
+| `cf/test` | `start-postgres && make test-integration` | none |
+| `cf/e2e` | `start-postgres && make test-e2e` | none |
+| `cf/build` | `make build` | `cache: true` |
+| `cf/docker` | `ci.skip()`: runners have no Docker daemon | n/a |
+
+`start-postgres` launches an in-container Postgres 17 on `localhost:5432` with user, password and database all `taskq`, the same as the GHA service. That gives the same `TASKQ_TEST_DATABASE_URL` as GHA; the one config difference is `fsync=off`.
+
+The parallel shape matches GHA: four parallel checks after a short shared setup. GHA has no setup job but repeats `setup-go` in each job.
+
+**Why a custom image and not a per-run install.** A team running this many times a day would bake the CI image:
+- Installing Go (75 MB tarball), golangci-lint and Postgres with apt-get inside every check, on every run, costs minutes per run.
+- GHA gets Go from `setup-go` and Postgres from `services:`. The image is the closest equivalent.
+- The module cache uses the platform's cached-step pattern, the Go version of `ci.install`.
+
+### Onboarding friction log
+
+It took 5 runs and 3 deploys; 3 runs failed before green.
+
+1. **Run 1, a probe (cf_47d66786…).** I ran it deliberately to check the environment.
+   - Found: trixie, x86_64, 4 vCPU, root, `make`, `gcc` and `git` present.
+   - No `docker` binary and no `/var/run/docker.sock`.
+   - Exit 2, because `sh` is dash, which has no `time` builtin. That is my mistake, not a platform issue.
+2. **Run 2: `cf/deps` errored with "Image not found" (cf_8c72ad21…).**
+   - I had pinned the digest that `docker push` / `wrangler containers push` prints: `sha256:3ca0f3…`, which is the multi-platform index (the image plus an attestation manifest).
+   - Runners need the linux/amd64 image manifest digest (`sha256:3609bd…`). I found it with `docker manifest inspect --verbose` and by comparing with the other synthetics pipelines, then redeployed.
+3. **Run 3: the same "Image not found" (cf_3ce0e5d2…), now with the manifest digest.**
+   - The error text said the image must be "prepared with the image-preparations API (preparing takes about 30 seconds)".
+   - No wrangler command does this for Workflows runners. The Cloudflare API docs search found nothing.
+   - I found the endpoint in wrangler's bundle (`ContainerImagePreparationsService`), then called `POST /accounts/<id>/containers/image-preparations` with `{"image":"registry.cloudflare.com/<acct>/cf-workflows/go-taskq-ci@sha256:3609…"}` and the `wrangler auth token`, polling until `ready`.
+   - It went from `pending` ("snapshot artifact build already dispatched") to `ready` in about 1–3 minutes for the 1.85 GB image.
+   - This is the largest piece of friction: an undocumented manual step after every image push.
+4. **Run 4: green (cold, cf_64d3e483…).** No project changes were needed; everything that passed on GHA's ubuntu runner passed here too.
+5. **Run 5: green (warm, cf_bbb48255…).**
+
+Other one-off costs:
+- Building the image under amd64 emulation on the arm64 Mac took a few minutes, and needed the WARP CA secret for apt and `go install`.
+- `wrangler containers push` of 1.85 GB took 1m32s.
+
+### Platform gaps
+
+- **`docker build`:** no Docker daemon in runners, so `cf/docker` is a `ci.skip()` with that reason. GHA builds the image with buildx and the GHA cache, then runs it. I didn't try kaniko or buildah, since no real team would rewrite this check around those just for this platform.
+- **Service containers:** none, so Postgres is baked into the CI image and started inside each check. This works, but needs a custom image, adds the `start-postgres` script, and adds about 1–2 s per check.
+- **Go build cache across commits:** setup-go restores `~/.cache/go-build` keyed on `go.sum` across commits. Cloudflare's runner cache is an exact-key result cache with no restore-keys or prefix fallback, so `GOCACHE` cannot carry over between commits. Every check compiles from scratch on a new commit; only the module cache (`cf/deps`) is reused. On an unchanged commit, cached checks skip entirely (see below).
+- **Lint cache:** the GHA golangci-lint action keeps its analysis cache. Here lint runs cold on every new commit.
+- **Custom images:** must be pushed to the account registry, pinned by platform manifest digest, and prepared through an API that has no CLI. See friction items 2 and 3.
+
+### Timings
+
+Totals run from instance `queued` to the end of the `finish cf/summary` step. Per-check times are the runner steps' start and end times from `wrangler workflows instances describe --json`. GHA numbers come from the Actions jobs API for run 47117383061, attempts 1 and 2.
+
+| Check / job | CF cold | CF warm | GHA cold | GHA warm |
+|---|---|---|---|---|
+| download code (CF) | 5.2 s | 5.9 s | (in each job's checkout) | |
+| deps (`go mod download`) | 18.1 s | 0.4 s (cached) | (setup-go cache, in each job) | |
+| lint | 58.5 s | 0.3 s (cached, no work) | 43 s | 38 s |
+| test (unit + integration, race, Postgres) | 86.1 s | 59.2 s | 62 s | 64 s |
+| e2e | 42.2 s | 62.0 s | 46 s | 40 s |
+| build | 33.2 s | 0.3 s (cached, no work) | 28 s | 10 s |
+| docker | skipped (platform gap) | skipped | 59 s | 21 s |
+| **Total** | **112.4 s** | **72.2 s** | **67 s** | **70 s** |
+
+Caveats on these numbers:
+- **The warm run did no work for three checks.** `deps`, `lint` and `build` were reused from the step cache because the commit didn't change, similar to the Turbo/Gradle caveat. Only `test` and `e2e` ran, so the 72 s warm total is close to the cost of the test checks plus their setup.
+- **What a new commit would cost:** `deps` stays cached as long as go.mod and go.sum don't change. `lint` and `build` would re-run cold (about 58 s and 33 s), so a new commit's total should land near the cold number minus the 18 s of `deps`.
+- **Variance:** `test` dropped from 86 s to 59 s and `e2e` rose from 42 s to 62 s between runs. Most likely the 1.85 GB image pull or host placement was warm for some containers and not others. Two runs aren't enough to separate that from noise.
+- **GHA vs CF:** GHA's total is lower even though it rebuilds Docker, because its five jobs start immediately on pre-warmed runners. On CF the serial `download` and `deps` steps (about 23 s cold) come before the parallel checks, and each check restores the checkout plus 79 MB of modules.
+
+Run IDs and dashboard links:
+- Cold: `cf_64d3e4837244cfef3f039db5ca366bbfd252e4e155b9a272b3b4ad53c1839556`, https://dash.cloudflare.com/8c27781009621cb0d142d841bd33a911/workers/workflows/synth-go-taskq-ci/instance/cf_64d3e4837244cfef3f039db5ca366bbfd252e4e155b9a272b3b4ad53c1839556
+- Warm: `cf_bbb48255aef662e4165571e207f614bf15438857ab5a1d59fa0784584ccac78e`, https://dash.cloudflare.com/8c27781009621cb0d142d841bd33a911/workers/workflows/synth-go-taskq-ci/instance/cf_bbb48255aef662e4165571e207f614bf15438857ab5a1d59fa0784584ccac78e
+- Failed earlier runs: `cf_47d66786…` (probe), `cf_8c72ad21…` (index digest), `cf_3ce0e5d2…` (image not prepared).
+- GHA: https://github.com/tomashobza/synth-go-taskq/actions/runs/47117383061
+
+### Unverified
+
+- **Truly cold image:** the "cold" CF run still had a prepared image. I didn't measure a run with a freshly pushed, never-pulled image.
+- **Flakiness:** only two green runs, so not measured.
+- **Committed state:** the `cf-ci/go-taskq` pipeline is not committed anywhere; the meta repo directory is untracked, the same as the other projects.

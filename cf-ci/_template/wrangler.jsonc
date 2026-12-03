@@ -1,0 +1,35 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "<WORKER_NAME>",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-01",
+	"workflows": [
+		{ "name": "<WORKER_NAME>", "binding": "CI_WORKFLOW", "class_name": "CI" }
+	],
+	// `npm run setup` fills in these values. You do not need to edit them.
+	"vars": {
+		"GITHUB_REPO": "<OWNER>/<REPO>",
+		// Used for links to runs in the Cloudflare dashboard.
+		"ACCOUNT_ID": ""
+	},
+	// The scm binding lets the pipeline read this repository, write checks, and
+	// comment on pull requests. Wrangler does not support it yet, so it is under `unsafe`.
+	"unsafe": {
+		"bindings": [
+			{
+				"type": "scm",
+				"name": "REPO",
+				"provider": "github",
+				"repo": "<OWNER>/<REPO>",
+				"scopes": [
+					"contents:read",
+					"checks:write",
+					"comments:write",
+					"merge_requests:read",
+					"outbound:read"
+				]
+			}
+		]
+	},
+	"observability": { "enabled": true }
+}

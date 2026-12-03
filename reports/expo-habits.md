@@ -127,3 +127,71 @@ The npm cache is about 174 MiB, and `npm ci` dominates job time. The warm cache 
 - **expo-doctor** depends on the network and the Expo API. An outage there would fail `checks`; a team might mark that step `continue-on-error` or move it to a nightly job.
 - Only one rerun was measured, so the timings are single samples.
 - There are no PR runs yet. The `pull_request` trigger and cancel-in-progress were not exercised.
+
+## Cloudflare CI
+
+**Green on commit `c0b7635`** (the same SHA as the green GHA run 47117645998). It took 2 deploys after the first, 3 runs, and one manual image-preparation API call. I edited only `src/pipeline.ts`; `src/index.ts` is unchanged. No project changes were needed.
+
+### Pipeline shape
+The pipeline is `cf-ci/expo-habits/src/pipeline.ts`, with Worker and Workflow both named `synth-expo-habits-ci`. Every step runs on `standard-4` in a custom image, `synth-expo-habits-node@sha256:819b1b05…`. The image is `node:26.13.1-trixie-slim` plus git, ca-certificates and curl (`cf-ci/expo-habits/image/Dockerfile`). I used a custom image because the project pins Node 26 (`.nvmrc`, `engines >=26 <27`) and `workflows/node` ships Node 24; GHA also runs 26.13.1.
+
+| Check | Command | Cache |
+|---|---|---|
+| `cf/install` | `npm ci` | template install cache, keyed on package files |
+| `cf/lint` | `npm run lint` | `cache: true` |
+| `cf/format:check` | `npm run format:check` | `cache: true` |
+| `cf/typecheck` | `npm run typecheck` | `cache: true` |
+| `cf/doctor` | `npm run doctor` | none: it queries the Expo API, so the result can change without a code change |
+| `cf/test` | `npm test -- --ci`, 15 min timeout | none, like GHA |
+| `cf/build` | `npm run build` | none; `outputs: { web: repo/dist/web }`, the equivalent of the GHA artifact |
+
+All checks after install run in parallel.
+
+The shape differs from GHA in one place. GHA runs lint, format, typecheck and doctor in one job to save repeated `npm ci`s. Here they are four separate checks, because the install is shared and restored rather than rerun, so splitting them is the idiomatic choice on this platform.
+
+### Onboarding friction log
+1. **Deploy 1, run 1** (`cf_dd267fc9…`): failed in 55 s at "download code (.)" with "Image not found". I had pushed the image without `--provenance=false`, so the digest I used belonged to a manifest list with an attestation, not the image itself.
+2. **Deploy 2, run 2** (`cf_d9dac074…`): rebuilt with `--provenance=false` and switched to the single-manifest digest `819b1b05…`. It failed the same way, because a pushed image must also be **prepared** before runners can use it. Nothing in the template or the brief mentions this; I found the procedure in my own earlier notes. The fix was to POST to `/accounts/<id>/containers/image-preparations` and poll it: pending, then ready about 30 s later.
+3. **Run 3** (`cf_d285776b…`, cold): **green**, with no redeploy needed after the image preparation.
+
+Extra friction:
+- **Wasted download with a custom image:** `ci.node()` always pre-starts its code download in the default image. `ci.install(project, { image })` then downloads the code a second time in the custom image, because downloads are keyed by image. The first download (6 s) is thrown away, and the second (15.6 s cold, 6.7 s warm) sits on the critical path. Fixing it would need a change to `src/index.ts`; I left that file alone.
+- **Image push gotchas:** you have to know the `cf-workflows/` tag prefix, and that `repository` is the path after it.
+- **Logs not in the CLI:** `npm run logs` does not show the log tails for passing steps. I read them from the GitHub check-run output.
+
+### Platform gaps
+- **No managed Node 26 image.** I solved this with a custom image, which costs a docker build, push and image preparation, plus the duplicate download above.
+- **No artifacts in the UI:** `build` saves `dist/web` as a runner output, but no downloadable artifact appears in a UI the way GHA's does.
+- Nothing else was missing. The project needs no services and no Docker daemon.
+
+### Timings
+Cloudflare totals are instance queued → end of the `finish cf/summary` step. Per-check times are the runner step's duration from the workflow instance. GHA numbers are for the same SHA (run 47117645998): attempt 1 was cold with an empty cache, attempt 2 was a warm rerun.
+
+| Check | CF cold | CF warm | GHA cold | GHA warm |
+|---|---|---|---|---|
+| download code (custom image) | 15.6 s (+6.1 s unused default-image prefetch) | 6.7 s (+6.0 s) | (checkout ≈1–3 s) | |
+| install | 53.8 s (`npm ci` itself 39 s) | 0.5 s, reused from cache | 29 s per job | 17–23 s per job |
+| lint | 112.6 s | 0.4 s, cached (no work done) | checks job 56 s total | checks job 57 s total |
+| format:check | 107.9 s | 0.3 s, cached (no work done) | (in checks) | (in checks) |
+| typecheck | 107.7 s | 0.4 s, cached (no work done) | (in checks) | (in checks) |
+| doctor | 109.6 s | 16.3 s | (in checks) | (in checks) |
+| test | 161.4 s (jest 54.6 s) | 42.6 s | 74 s job (jest 34 s) | 57 s job (jest 28 s) |
+| build | 169.3 s | 40.1 s | 81 s job (export 38 s) | 68 s job (export 33 s) |
+| **Total** | **246 s** | **55 s** | **84 s** | **76 s** |
+
+**Caveat on the warm run:** lint, format:check and typecheck were reused from the cache, so no container ran (like a Turbo or Gradle cache hit). GHA's warm rerun did all of that work again. Doctor, test and build ran for real in both systems.
+
+**Cold overhead:** each cold check spent about 100 s more than its command needed. For example, typecheck took 107.7 s for a roughly 3 s `tsc`, while the same uncached checks took only 16–43 s warm. My guess is that the cost is the first restore of the freshly saved ~1346-package `node_modules`, the first pull of the new custom image onto six fresh machines, or both. I did not verify which.
+
+Jest is also slower on CF `standard-4` than on GHA `ubuntu-latest`: 54.6 s cold and about 30 s warm, against 34 s and 28 s on GHA.
+
+Runs:
+- Cold: `cf_d285776bcd65976585ab38611c079fe2cbea1463ad7f06c13377285f5af2e004`, https://dash.cloudflare.com/8c27781009621cb0d142d841bd33a911/workers/workflows/synth-expo-habits-ci/instance/cf_d285776bcd65976585ab38611c079fe2cbea1463ad7f06c13377285f5af2e004
+- Warm: `cf_13afa9ecd03911448608134dd1990375d2b0866854aeeba6d69ae5f7c8583a48`, https://dash.cloudflare.com/8c27781009621cb0d142d841bd33a911/workers/workflows/synth-expo-habits-ci/instance/cf_13afa9ecd03911448608134dd1990375d2b0866854aeeba6d69ae5f7c8583a48
+- Failed: `cf_dd267fc9…` and `cf_d9dac074…`, both "Image not found".
+
+### Unverified
+- The cause of the ~100 s cold overhead per check (image pull or output restore).
+- Each run was measured once.
+- I didn't check the Node version from inside the runner. It is implied by the image digest.
+- The `cf-ci/expo-habits/` folder is not committed to the meta repo, matching how `cf-ticketing` is left.

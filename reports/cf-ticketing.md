@@ -123,3 +123,93 @@ All runs are on commit `330fbc1`, run 47117281381. Times come from `gh run view 
 - **Only `push` to `main` has been exercised.** I haven't tested the `pull_request` trigger or cancellation.
 - **Possible e2e fragility:** the e2e checks emails by reading the local D1 with `wrangler d1 execute --local` while `wrangler dev` is running. This passed on Linux too, but it's the most fragile part.
 - **Log noise, not failures:** workerd prints "uncaught exception" logs from deliberate workflow step failures, and there's a "Missing required secrets" warning in the integration tests.
+
+## Cloudflare CI
+
+The pipeline is `cf-ci/cf-ticketing/src/pipeline.ts`, plus the runner image in `cf-ci/cf-ticketing/image/Dockerfile`. Worker/Workflow: `synth-cf-ticketing-ci` on account `8c27781009621cb0d142d841bd33a911`. I didn't change `src/index.ts`.
+
+Everything runs on the same commit as the green GitHub Actions run: `330fbc1e5b9e56d52929a57c02a69d9f4f22a7fc`.
+
+### Pipeline shape
+
+Every check runs on a custom image, `{ repository: "cf-ticketing-node26", digest: "sha256:2c3e9270…030d" }`, built `FROM node:26.11.1-bookworm-slim` with ca-certificates and `npm i -g pnpm@12.21.0`. I used a custom image because the project pins Node 26 (`.nvmrc`, `engines >=26`) and `workflows/node` ships Node 24. Node 26 also no longer bundles corepack, so the starter's `corepack enable` can't fetch pnpm there.
+
+| Check | Command | Size | Cache |
+|---|---|---|---|
+| download code | `ci.source()` (starter clone step), default image | – | none (code changes every commit) |
+| `cf/manifests` | copies the 7 files pnpm reads (root + 4 workspace `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`) into `deps/`; output `deps` | standard-1 | none |
+| `cf/install` | `pnpm install --frozen-lockfile` in `deps/`, 2 retries; outputs the 5 `node_modules` folders (root + each workspace package) | standard-4 | `cache: true` |
+| `cf/static` | `pnpm lint && pnpm format:check && pnpm typecheck && pnpm types:check` | standard-4 | `cache: true` |
+| `cf/test` | `pnpm test:unit && pnpm test:integration` (15 min timeout) | standard-4 | none |
+| `cf/e2e` | `pnpm test:e2e`: all three Workers under `wrangler dev` inside the runner | standard-4 | none |
+| `cf/build` | `pnpm build`; outputs the 4 bundle folders (the equivalent of the GHA artifact) | standard-4 | `cache: true` |
+
+How the pieces connect:
+- **Install cache key:** it comes from the content hash of the manifests output, so the install is reused across commits that don't touch dependencies.
+- **Passing files on:** the later checks get `repo` + the 5 `node_modules` outputs, each restored at `repo/<dir>/node_modules`.
+- **Parallelism:** static, test, e2e and build run in parallel, like the 4 GHA jobs.
+- **Why static and build are cached:** they're deterministic for a given commit and lockfile. Tests and e2e aren't cached, because a flaky failure would otherwise be shown again on every run.
+
+### Onboarding friction log
+
+It took 3 runs, 2 deploys of the pipeline and 2 image pushes to reach green. I made 2 more deploys afterwards for the extra measurement run and to restore the pipeline.
+
+1. **The starter's install can't install this repo.**
+   - `ci.install()` warns that a pnpm workspace isn't cacheable: the cached install only sees the root package files.
+   - The uncached fallback would restore the whole repo with `node_modules` into every check, and it would reinstall on every commit.
+   - Fix (no failed run): I wrote my own two steps, `manifests` → `install`, using `outputs`/`inputs`.
+2. **Node 26 isn't available.** I built `image/Dockerfile` with `docker build --platform linux/amd64` and passed the WARP CA as a build secret, so it isn't kept in the image. Then I pushed it with `wrangler containers push cf-workflows/cf-ticketing-node26:1`.
+3. **Run 1 (`cf_c90bbcc4…`) failed.** `cf/manifests` errored after 3s with `ContainerStoppedError: Image not found … make sure you have pushed the image, you have set a digest on it, and have created an application with it`.
+   - I guessed the buildx attestation index (the 856-byte manifest) was the problem.
+   - So I rebuilt with `--provenance=false --sbom=false`, pushed tag `:2` (digest `2c3e9270…`), and redeployed.
+4. **Run 2 (`cf_37599c79…`) failed the same way.**
+   - The full error in `wrangler workflows instances describe` said the image must also be "prepared with the image-preparations API (preparing takes about 30 seconds)".
+   - Wrangler has no CLI command for that; it only does it internally when deploying Durable Object containers.
+   - I called `POST /accounts/<acct>/containers/image-preparations {"image":"registry.cloudflare.com/<acct>/cf-workflows/cf-ticketing-node26@sha256:…"}` with the wrangler OAuth token, and polled about 30s until `ready`.
+   - I checked afterwards: preparing the original `:1` digest also returns `ready`, with the same `artifact_digest`. So the provenance rebuild in step 3 wasn't needed, and the only missing piece was preparation.
+5. **Run 3 (`cf_c10b16a6…`) passed:** all 6 checks green.
+
+No project code changed. Node 26, pnpm 12, workerd, Vitest in workerd and `wrangler dev` with e2e on ports 8790/8791 all worked inside the runner on the first try.
+
+### Platform gaps
+
+- **No service containers were needed**, so there's nothing to report here.
+- **No push or pull-request triggers:** runs start manually with `npm run ci -- --sha`.
+- **Custom images need a step that's not documented:** the image-preparations REST call, which has no wrangler command.
+- **No direct artifact downloads:** the build bundles are kept as step `outputs` that later steps can use, not as artifacts you can download the way GHA's `upload-artifact` allows.
+- **Default image lags the project's Node:** the default image is Node 24 and has no way to pick a version, hence the custom image.
+
+### Timings
+
+- **Total** = instance queued → end of the `finish cf/summary` step. **Per check** = its `step.runner` step, from `wrangler workflows instances describe --json`.
+- **GHA times** are per job, from `gh run view --json jobs`.
+- **Where cf/install fits in GHA:** GHA has no separate install job. In GHA, install is part of every job (cold about 3–4.5s, warm about 0.85s).
+
+| Check | CF cold | CF warm (cached) | CF warm, static/build uncached | GHA cold | GHA warm |
+|---|---|---|---|---|---|
+| download code | 6.6s | 6.8s | 6.9s | – | – |
+| cf/manifests | 10.8s | 3.6s | 3.3s | – | – |
+| cf/install | 30.4s | 0.4s (reused) | 0.2s (reused) | (in each job) | (in each job) |
+| cf/static ↔ Lint, format & typecheck | 57.8s | 0.4s (reused, no work) | 22.8s | 22s | 23s |
+| cf/test ↔ Unit & integration tests | 68.1s | 25.8s | 32.6s | 45s | 31s |
+| cf/e2e ↔ E2E | 30.7s | 25.9s | 30.4s | 33s | 28s |
+| cf/build ↔ Build | 19.5s | 0.5s (reused, no work) | 21.3s | 24s | 29s |
+| **Total** | **121.2s** | **58.8s** (18.2s of it queued before start) | **47.2s** | **49s** | **38s** |
+
+- **Cold** run `cf_c10b16a64900fddcbf29447ea55cd775be0ca8e61f1e583a905ab34eef8f2ba3`: https://dash.cloudflare.com/8c27781009621cb0d142d841bd33a911/workers/workflows/synth-cf-ticketing-ci/instance/cf_c10b16a64900fddcbf29447ea55cd775be0ca8e61f1e583a905ab34eef8f2ba3
+  - This was the first run whose steps ran at all. The earlier failed runs errored before any container started, so nothing was cached.
+- **Warm** run `cf_917df6497f922a22db27a1707b6d1ca4e7a90272726d12f31b9a20ac87f8f9e2`: https://dash.cloudflare.com/8c27781009621cb0d142d841bd33a911/workers/workflows/synth-cf-ticketing-ci/instance/cf_917df6497f922a22db27a1707b6d1ca4e7a90272726d12f31b9a20ac87f8f9e2
+  - **Caveat, like the Turbo/Gradle one:** `cf/install`, `cf/static` and `cf/build` were reused from the step cache, so no container ran for them. Only test and e2e did work.
+- **Extra warm run** with static and build set to `cache: false` (install still reused), `cf_6354d27a129c7dd136f4727fcdef1ae1a8996c1801015baaa954d4b38f8d4b37`: https://dash.cloudflare.com/8c27781009621cb0d142d841bd33a911/workers/workflows/synth-cf-ticketing-ci/instance/cf_6354d27a129c7dd136f4727fcdef1ae1a8996c1801015baaa954d4b38f8d4b37
+  - This gives warm numbers for checks that actually do the work. Afterwards I redeployed the `cache: true` pipeline.
+- **GHA runs:**
+  - cold: https://github.com/tomashobza/synth-cf-ticketing/actions/runs/47117281381/attempts/1
+  - warm: https://github.com/tomashobza/synth-cf-ticketing/actions/runs/47117281381/attempts/2
+
+### Observations and unverified points
+
+- **The cold run was slow across every check** (static 58s vs 23s warm, test 68s vs 33s). The command work is the same, so the likely cause is the first pull or boot of the new custom image and cold restores of the large `node_modules` outputs on fresh machines. I didn't verify this.
+- **The cold critical path was** download → manifests → install → test: about 7 + 11 + 30 + 68s.
+- **Queue delay varies:** the cached warm run waited 18.2s in the queue before starting; the other runs waited 1–2s.
+- **No flakes:** 3 green runs out of 3 once the image was ready.
+- **Cross-commit install reuse:** the install cache hit is confirmed only on the same SHA. Reuse across commits should follow from the content hash of `deps/` (the docs say outputs are SHA-256 of the files), but I didn't test it on a second commit.

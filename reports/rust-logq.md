@@ -138,3 +138,111 @@ The critical path is **Docs and benchmarks compile** in both runs. The bench pro
 - The aarch64 and musl binaries are built but never executed. There is no qemu smoke test.
 - I did not open a PR to exercise the `pull_request` trigger, so the concurrency cancellation for PRs is untested.
 - Uninstalling the image's `stable` is a workaround for how rust-cache computes its key. If a future job needs `stable`, it must install it itself.
+
+## Cloudflare CI
+
+**Status: green.** Commit `78e4fa19b4c5d3a1c0640c9e9a876ab74dc28549` (the same `main` HEAD as the green GHA run 47120149810). The pipeline is in `cf-ci/rust-logq/`: Worker and Workflow `synth-rust-logq-ci` on account 8c27781009621cb0d142d841bd33a911. Only `src/pipeline.ts` was edited, plus the project names in `wrangler.jsonc` and `package.json`. `src/index.ts` is unchanged. No project changes were needed, and `.github/` was not touched.
+
+### Pipeline shape
+Every step uses image `workflows/node` and size `standard-4`. Every step except `download code` gets `RUSTUP_HOME=/workspace/rustup` and `CARGO_HOME=/workspace/cargo`, and puts `/workspace/cargo/bin` on PATH.
+- **download code**: from `ci.source()`, the template's clone step (repo/, not cached).
+- **cf/toolchain**:
+  - Installs rustup, the Rust version from `rust-toolchain.toml` (1.99.0, minimal profile, rustfmt and clippy), the musl and aarch64 targets, and the prebuilt `cargo-chef` 0.1.78 and `cargo-deny` 0.22.3 binaries.
+  - Outputs `rustup/` and `cargo/`.
+  - `cache` is keyed by the command, which contains the channel. It has no repo input, so the cache survives across commits.
+  - Why: a team would install the pinned toolchain the way GHA does. Caching it as a step output is this platform's equivalent of rust-cache's toolchain caching. I chose this over a custom image: pushing a ~1.5 GB Rust image from the Mac is known to time out on large layers, and it needs an image rebuild for every toolchain bump.
+- **cf/recipe**: `cargo chef prepare`, which turns the workspace manifests and Cargo.lock into `recipe.json` (output; cached).
+- **cf/deps-<check>**:
+  - Runs `cargo chef cook …` for each check, in an empty `repo/` that holds only `recipe.json`.
+  - Outputs `repo/target` and `cargo/registry`.
+  - `cache` is keyed by the recipe's hash, so it stays cached until a manifest or the lockfile changes. This is the equivalent of the per-job `Swatinem/rust-cache` on GHA.
+  - Cook flavours: `--clippy --all-targets` for clippy, `--all-targets` for test, `--check` plus `--profile bench --benches` for docs-benches, and `--release --target T -p logq-cli -p logq-server` for each build.
+- The checks below restore repo, toolchain and their cooked target and registry. None of them is cached: they are the real work, and GHA reruns them too.
+  - **cf/fmt**: `cargo fmt --all -- --check`.
+  - **cf/deny**: `cargo deny check advisories bans licenses sources`.
+  - **cf/clippy**: `cargo clippy --workspace --all-targets --locked -- -D warnings`.
+  - **cf/test**: `cargo test --no-run`, then the unit, integration (`--test '*'`) and doc tests. The same commands as the GHA Test job.
+  - **cf/docs-benches**: `RUSTDOCFLAGS='-D warnings' cargo doc --workspace --no-deps`, then `cargo bench --workspace --no-run`.
+  - **cf/build-{x86_64-unknown-linux-gnu, x86_64-unknown-linux-musl, aarch64-unknown-linux-gnu}**: `cargo build --release --target T -p logq-cli -p logq-server`, with the same `CC_*` and linker env vars as GHA. It runs `apt-get install musl-tools` or `gcc-aarch64-linux-gnu libc6-dev-arm64-cross` in both the deps step and the build step. The binaries are copied to `repo/dist` and saved as the step output `binaries`, which stands in for GHA's `upload-artifact` (7-day retention).
+- **Parallel shape:** toolchain and download run in parallel, then recipe, then 8 parallel lanes (fmt, deny, and 6 lanes of deps → check). This matches GHA's 8 parallel jobs.
+- **Check names:** cooking dependencies adds 8 `cf/deps-*` GitHub checks next to the 8 real ones. A team might prefer them hidden.
+
+Fingerprint check: I temporarily added `CARGO_LOG=…fingerprint` and counted the compiled units. On warm runs, only the workspace crates compile: 5 units for test, build and clippy, 9 for docs-benches. The cooked dependencies are not rebuilt, even though restored files get fresh mtimes.
+
+### Onboarding friction log
+**7 deploys and 7 runs in total; the pipeline itself was green on the first run.** In order:
+1. **Deploy 1, run 1 (cold 1)**, `cf_52c3d733…`: **green on the first try**, in 1113s.
+   - All of the extra time was in `cf/recipe`, which took **771s**. Its command, `cargo chef prepare`, takes 0.1s (measured later), and the step took 18s and 11s in later runs.
+   - The cause is not visible. No log lines appeared, and the 12+ minutes sat inside the runner step: container start, input restore, or output save. It did not happen again. Recorded as a one-off platform stall on the first heavy step of a newly deployed workflow.
+2. **Run 2 (warm 1)**, `cf_4208a2b6…`: **failed**. `cf/build-aarch64-unknown-linux-gnu` failed before running its command, while restoring inputs:
+   `charm restore: /workspace/cargo/registry/cache/index.crates.io-…/anstream-1.0.1.crate: contents don't match the hash in the tree file`.
+   - The same cached output restored fine in the run before and in every run after. This is a platform restore-integrity flake, not a pipeline bug.
+   - I changed nothing. The check has `retries: 0`, the template's default for checks, so the run failed.
+3. **Deploy 2, run 3** (diagnostics): I added unit-count logging. The run silently used the **previous** version (same `versionId`), because a new deploy takes minutes to reach new runs, as the template warns. This is friction: there is no way to know which version a run will get, except to wait or check `versionId` afterwards.
+4. **Deploy 3** (cache salt `rust-ci-2`, plus `date` around `chef prepare`). After waiting about 4 minutes:
+   - **run 4 (cold 2)**, `cf_a8ba9908…`: green, recipe 18s.
+   - **run 5 (warm 2)**, `cf_eff9e4bb…`: green.
+5. **Deploys 4–5** (fingerprint diagnostics; the first one failed `tsc` because of a duplicate `env` key and was never deployed), **run 6** `cf_4ab703fa…`: green. It confirmed that no dependencies were rebuilt.
+6. **Deploy 6** (the final `pipeline.ts`, with diagnostics and `date` removed), **run 7** `cf_b3b5091a…`: green in 136s.
+   - `cf/recipe` reran because its command changed, and produced a byte-identical `recipe.json`. All deps-* steps were therefore reused, which confirms that the cache key is content-addressed.
+
+No step needed changes to `src/index.ts`. There were no toolchain or apt problems: `curl`, `xz`, `apt-get` and build-essential in `workflows/node` were all enough. The aarch64 libc-headers lesson from GHA was applied up front.
+
+### Platform gaps compared with GHA
+- **No push or PR trigger.** Runs start with `npm run ci`, so there is no equivalent of the `concurrency` or `workflow_dispatch` setup.
+- **No restore-by-prefix cache.** Here a cache is all-or-nothing per step. On GHA, rust-cache restores the closest older cache after a Cargo.lock change. On CF, a lockfile change makes every deps-* step cold again. I worked around it with cargo-chef recipes, which is extra machinery a Rust team must know about.
+- **No artifact upload UI.** Binaries are step outputs with 7-day retention. You reach them through the run's outputs, not through a download link on the check.
+- **No retry of an infrastructure flake** (the restore hash mismatch) unless the check sets `retries`. Retries rerun the command, and a retried check is then not cached.
+- `cargo-deny-action` (a Docker action) has no equivalent. I used the prebuilt binary in the toolchain step instead, which is simpler anyway.
+
+### Timings (seconds)
+- CF times come from `wrangler workflows instances describe`: runner step start → end.
+- For checks that have a deps step, the cell shows deps + check = lane.
+- The total is from instance `queued` to the end of `finish cf/summary`.
+- The GHA numbers are from run 47120149810 (attempt 1 cold, attempt 2 warm).
+
+| check | CF cold (run 4) | CF warm (run 5) | GHA cold | GHA warm |
+|---|---|---|---|---|
+| download code | 5.8 | 6.2 | (checkout, in each job) | |
+| toolchain | 30.1 | 0.3 (cached) | (in each job) | |
+| recipe | 17.8 | 0.4 (cached) | – | – |
+| fmt | 11.5 | 10.8 | 12 | 13 |
+| deny | 25.8 | 12.3 | 39 | 50 |
+| clippy | 49.1 + 12.8 = 61.9 | 0.4 + 16.6 = 17.0 | 42 | 19 |
+| test | 57.6 + 42.3 = 99.9 | 0.4 + 23.2 = 23.6 | 72 | 33 |
+| docs-benches | 99.7 + 93.9 = 193.6 | 0.4 + 176.5 = 176.9 | 183 | 142 |
+| build x86_64-gnu | 57.8 + 57.1 = 114.9 | 0.4 + 50.2 = 50.6 | 110 | 68 |
+| build x86_64-musl | 54.4 + 63.9 = 118.3 | 0.4 + 55.6 = 56.0 | 115 | 78 |
+| build aarch64-gnu | 65.8 + 58.8 = 124.6 | 0.4 + 59.2 = 59.6 | 134 | 90 |
+| **Total** | **246.0** | **189.8** | **186** | **148** |
+
+Other runs on the same commit:
+
+| run | total | notes |
+|---|---|---|
+| cold 1 | 1113.1 | Includes the 770.8s recipe stall. Lanes: clippy 81, test 93, docs-benches 300, builds 113 / 156 / 152. |
+| warm 1 | 208.7 | Failed: aarch64 restore flake. docs-benches 193.9. |
+| run 6 (diagnostics, warm) | 127 | `npm run ci` figure. |
+| run 7 (final code, warm, recipe rerun) | 136.1 | |
+
+- **Warm reuse caveat:** on warm runs, `toolchain`, `recipe` and all 8 `deps-*` steps are reused from the step cache, with no container started (0.3–0.4s each). The 8 real checks always run their commands: fmt, deny, clippy, test, docs-benches and the 3 builds. So warm runs do real work, like GHA warm runs with rust-cache.
+- **The critical path is docs-benches** on both systems. On CF its check step varied a lot between runs on the same inputs, from 94s to 194s, with only the 9 workspace units compiling each time (verified). That is runner CPU variance. The warm CF total (190s) is mostly this one step. Other warm samples: 127s and 136s.
+- CF adds about 36s of serial work cold (toolchain, then recipe) before the lanes fan out, and about 1–2s per check for GitHub check writes.
+
+Run ids:
+
+| run | id |
+|---|---|
+| cold 1 | `cf_52c3d733621db8cdb03a4aeb482007d5999690445d417178f8551b6448e43e1f` |
+| warm 1 (failed) | `cf_4208a2b6977fbaa795dfc5e17b26ff82bb81e2178cd8d9327ccfb659c4bb9552` |
+| cold 2 | `cf_a8ba9908ad0c0af8b80fd42cb5acdfed2e18b0fa0f76e674bd1fe933edf8f18c` |
+| warm 2 | `cf_eff9e4bbea518a844eea89c359b8345dcfa3458f970e8e48d04a7dd96c807b79` |
+| diagnostics | `cf_4ab703facf63bbe3a0da3f22e007f9fe188f6744805128a3598136544f7f771c` |
+| final | `cf_b3b5091a1831884a0be251b629b1e3bde59595ec2abfc8492a6d210d6b81dccd` |
+
+Dashboard links: `https://dash.cloudflare.com/8c27781009621cb0d142d841bd33a911/workers/workflows/synth-rust-logq-ci/instance/<id>`, for example cold 2: https://dash.cloudflare.com/8c27781009621cb0d142d841bd33a911/workers/workflows/synth-rust-logq-ci/instance/cf_a8ba9908ad0c0af8b80fd42cb5acdfed2e18b0fa0f76e674bd1fe933edf8f18c and warm 2: https://dash.cloudflare.com/8c27781009621cb0d142d841bd33a911/workers/workflows/synth-rust-logq-ci/instance/cf_eff9e4bbea518a844eea89c359b8345dcfa3458f970e8e48d04a7dd96c807b79
+
+### Flaky or unverified
+- **Two platform anomalies in 7 runs:** the 771s recipe stall in run 1, and the restore hash mismatch in run 2. Neither reproduced.
+- I measured cold 2 with a bumped cache key rather than on a freshly deployed workflow. It is still a true cold run: every cached step reported a miss and ran its command.
+- The `cf-ci/rust-logq/` folder is not committed to the meta repo. I left that to the orchestrator, as the other `cf-ci/` folders are also untracked.

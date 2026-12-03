@@ -1,0 +1,36 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "synth-go-taskq-ci",
+	"account_id": "8c27781009621cb0d142d841bd33a911",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-01",
+	"workflows": [
+		{ "name": "synth-go-taskq-ci", "binding": "CI_WORKFLOW", "class_name": "CI" }
+	],
+	// `npm run setup` fills in these values. You do not need to edit them.
+	"vars": {
+		"GITHUB_REPO": "tomashobza/synth-go-taskq",
+		// Used for links to runs in the Cloudflare dashboard.
+		"ACCOUNT_ID": "8c27781009621cb0d142d841bd33a911"
+	},
+	// The scm binding lets the pipeline read this repository, write checks, and
+	// comment on pull requests. Wrangler does not support it yet, so it is under `unsafe`.
+	"unsafe": {
+		"bindings": [
+			{
+				"type": "scm",
+				"name": "REPO",
+				"provider": "github",
+				"repo": "tomashobza/synth-go-taskq",
+				"scopes": [
+					"contents:read",
+					"checks:write",
+					"comments:write",
+					"merge_requests:read",
+					"outbound:read"
+				]
+			}
+		]
+	},
+	"observability": { "enabled": true }
+}

@@ -95,3 +95,75 @@ On the cold run, every cache missed: pnpm store, Turbo, and Playwright, which do
 - **apt step even on a warm hit.** When the Playwright cache hits, `install-deps` still runs `apt-get`, about 10–15s of the warm e2e job. Baking deps into a container image would remove it; I didn't, since that's not what a typical team does.
 - **One clean pass only.** No flakes seen, but I didn't run the whole thing repeatedly. The e2e specs share one seeded database and run serially by design (`workers: 1`).
 - **PR trigger untested.** I haven't exercised the `pull_request` path or cancel-in-progress, because no PR exists.
+
+## Cloudflare CI
+
+The pipeline is in `cf-ci/turbo-shop/`: `src/pipeline.ts`, plus `image/Dockerfile` and `image/start-postgres`. It runs as Worker and Workflow `synth-turbo-shop-ci` on account `8c277810…`, and `/health` returned `"github":200`. It was measured on project commit `527fefe` (the same SHA as the green GHA run). I didn't change `src/index.ts`, the project repo or `.github/`.
+
+### Pipeline shape
+
+Every check runs on the custom image `cf-workflows/turbo-shop-ci@sha256:0d598529…` with `standard-4`, except the two setup steps that use `workflows/node`. The image has Node 26.14 + pnpm 12.21 (the project's pins; `workflows/node` is Node 24), Postgres 17, git and Playwright 1.65.2's headless Chromium shell with its system deps.
+
+- `download code` (`ci.source()`, `workflows/node`): shallow clone of the SHA. Not cached.
+- `collect manifests` (plain `step.runner`, `workflows/node`): copies every `package.json`, plus `pnpm-lock.yaml` and `pnpm-workspace.yaml`, into `deps/` and outputs it. Not cached; it takes about 3s.
+- `cf/install` (`pnpm install --frozen-lockfile` in `deps/`, then every `node_modules` is moved into one `modules` output): `cache: { key }`. The key covers the hash of the manifests output, so editing code keeps the install cache. It has 2 retries.
+- `cf/format` (`pnpm format:check`): `cache: { key }`.
+- `cf/lint` (`pnpm lint`): `cache: { key }`.
+- `cf/typecheck` (`pnpm typecheck`): `cache: { key }`.
+- `cf/test` (`pnpm test`): not cached.
+- `cf/integration` (`start-postgres && pnpm test:integration`): not cached. Postgres 17 starts inside the step on :5433 with user `turbo`, the same as the GHA service.
+- `cf/e2e` (`start-postgres && pnpm build && pnpm e2e`): not cached, `timeoutMinutes: 20`.
+
+Each check first moves the restored `node_modules` folders next to their `package.json` (`mv`, which is instant). The six checks then run in parallel, like GHA's three jobs but split one level further. On GHA, format, lint, typecheck and unit tests run sequentially in a single `checks` job.
+
+### Onboarding friction log
+
+It took 7 workflow runs (5 to the first green, then a cold and a warm measurement run), 6 `wrangler deploy`s (2 of them just to change a cache key), 1 image build plus a size rebuild, and 1 image push (it needed 2 attempts).
+
+1. **The starter's install can't cache a pnpm workspace.** It only sees the root `package.json`, and `cache: false` would restore the whole repo with `node_modules` into every check. Fix (no failed run): I wrote my own `collect manifests` → `install` pair with `outputs`/`inputs`, about 25 lines in `pipeline.ts`.
+2. **Node 26, Postgres and Playwright deps aren't in any stock image.** Fix: I built a custom image with `docker build --platform linux/amd64 --secret id=ca,src=$SSL_CERT_FILE`, so the WARP CA is not kept in the image. I validated it locally by running install, integration and build+e2e inside the amd64 container (all green, about 10 min under emulation). I then switched Playwright to `--only-shell`, which shrank the image from 2.3 GB to 458 MB.
+3. **Push.** `wrangler containers push registry.cloudflare.com/<acct>/cf-workflows/turbo-shop-ci:1` worked, but the first attempt failed on a big layer with `net/http: timeout awaiting response headers`; a plain retry succeeded. Both the `cf-workflows/` path prefix and the fact that `repository` means only the part after it came from other projects' notes, not from the template.
+4. **Run 1 (`cf_3a311f0f…`) errored.** `cf/install` failed with `Image not found … make sure you have pushed the image, you have set a digest on it, and have created an application with it`. The digest wrangler prints is the OCI index (856 bytes, buildx attestation). Fix: I used the linux/amd64 manifest digest from `docker buildx imagetools inspect` and redeployed.
+5. **Run 2 (`cf_83b9c1eb…`) failed the same way, but it still used the old digest.** A deploy takes a minute or two to reach new runs. The only fix was to wait.
+6. **Run 3 (`cf_6cebb23f…`) still said "Image not found", now with the right digest.** The image also has to be prepared through `POST /accounts/<acct>/containers/image-preparations {"image": "<registry>@<digest>"}`, which has no wrangler command. I knew this from the cf-ticketing and expo-habits reports. I called it with `wrangler auth token` and polled until it went from `pending` to `ready` (about 40s).
+7. **Run 4 (`cf_15844ac3…`): install passed, all 6 checks failed.** The errors were `ERR_PNPM_NO_IMPORTER_MANIFEST_FOUND` and `Command "lint" not found`. Restoring the `modules` output with `path: "repo"` on top of the source output does not merge; it clobbers `repo/`. Fix: I restore `modules` to its own folder and `mv` each `node_modules` into `repo/` at the start of every check. That failed `cf/format` result was cached under its key, so I bumped the key.
+8. **Run 5 (deploy 5): green on the first working try.** All 6 checks passed with 184 unit, 46 integration and 10/10 e2e tests. Nothing in the project had to change for Linux or the runner: Next.js 16 builds, `next start` on 3100/3101, Postgres in-container and headless Chromium all worked.
+9. **Measurement.** I bumped the cache key (deploy 6), then ran cold (run 6) and warm (run 7).
+
+### Platform gaps
+
+- **No service containers.** Postgres is baked into the custom image and started per check by `start-postgres` (about 2s). This is equivalent for this project.
+- **No turbo/pnpm-store/Next build cache across runs.** Only whole-step results and outputs can be cached. Unlike GHA's `.turbo` cache, the `test`, `integration` and `e2e` checks re-run all their work on the warm run, and every check re-runs `tsc` on the packages it depends on.
+- **No downloadable artifacts on failure.** GHA uploads `playwright-report` and `test-results`; here only the last 16 KiB of the log reaches the GitHub check. I did not replicate it.
+- **Custom images need two undocumented steps:** use the platform manifest digest, not the one `docker push` prints, and call the image-preparations API, which has no CLI.
+- **No push/PR triggers and no `concurrency`.** Runs start with `npm run ci`.
+- **Docker daemon:** not needed (the project ships no image), so I didn't try it.
+
+### Timings
+
+- **Total** is instance `queued` → end of the `finish cf/summary` step.
+- **Per check** is its `step.runner` step, from `wrangler workflows instances describe --json`.
+- **GHA** values are per job from `gh run view --json jobs` (job runtime). GHA's `checks` job covers format, lint, typecheck and test together.
+
+| Step / check | CF cold | CF warm | GHA job | GHA cold | GHA warm |
+|---|---|---|---|---|---|
+| download code | 7.2s | 7.9s | (checkout, per job) | | |
+| collect manifests | 3.5s | 3.3s | | | |
+| cf/install | 19.6s | 0.4s (cached) | (pnpm install, per job) | | |
+| cf/format | 58.2s | 0.3s (cached) | checks | 41s | 22s |
+| cf/lint | 64.4s | 0.3s (cached) | checks | (same job) | |
+| cf/typecheck | 67.1s | 0.3s (cached) | checks | (same job) | |
+| cf/test | 67.2s | 16.2s | checks | (same job) | |
+| cf/integration | 73.3s | 18.2s | integration | 34s | 26s |
+| cf/e2e | 94.5s | 75.8s | e2e | 77s | 57s |
+| **Total** | **130.7s** | **91.9s** | run wall | **81s** | **63s** |
+
+- **Cold run:** `cf_bf9e2ca13dc18056a771cc19d5eb6d46f5cd04a526f66b891d407c762ddc6c9a`, https://dash.cloudflare.com/8c27781009621cb0d142d841bd33a911/workers/workflows/synth-turbo-shop-ci/instance/cf_bf9e2ca13dc18056a771cc19d5eb6d46f5cd04a526f66b891d407c762ddc6c9a
+- **Warm run:** `cf_920ec89581a882ff6cf116ce960f85a05861b412a6ec2f90d524991cfbe14043`, https://dash.cloudflare.com/8c27781009621cb0d142d841bd33a911/workers/workflows/synth-turbo-shop-ci/instance/cf_920ec89581a882ff6cf116ce960f85a05861b412a6ec2f90d524991cfbe14043
+- **GHA:** https://github.com/tomashobza/synth-turbo-shop/actions/runs/47117396811 (attempt 1 cold, attempt 2 warm)
+
+Caveats:
+
+- **Cold checks are dominated by first-use image start.** On the cold run, cheap checks like `cf/format` took 58s, against 11s in the uncached green run 5 a few minutes earlier. Most of the cold check time looks like pulling and booting the 458 MB custom image on six fresh machines in parallel; runs 5 and 7 had warm hosts. The cold critical path was download 7s → manifests 3.5s → install 20s → e2e 95s.
+- **The warm numbers mix cached and real work.** `install`, `format`, `lint` and `typecheck` were reused from the step cache (no container ran). `test`, `integration` and `e2e` did all their work again. On GHA's warm rerun, every task was a Turbo cache replay and no test ran. So the comparison is unfavourable to CF on tests, and favourable on the cached checks.
+- **Not measured:** image push time and preparation (one-time). No repeated runs, so I have no variance or flake data.
