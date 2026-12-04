@@ -79,7 +79,7 @@ while (true) {
 	}
 	if (["complete", "errored", "terminated"].includes(run.status)) {
 		const output = parse(run.output);
-		const passed = run.status === "complete";
+		const passed = run.status === "complete" && run.output?.conclusion !== "failed";
 		console.log(`\n${passed ? "✅ CI passed" : "❌ CI failed"} in ${Math.round((Date.now() - started) / 1000)}s${passed ? "" : `: ${errorText(run)}`}`);
 		console.log(`  ${checksUrl}`);
 		if (output?.sha && params.mr) console.log(dim(`  commit ${output.sha}`));

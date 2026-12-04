@@ -1,6 +1,9 @@
 // CI for tomashobza/synth-cf-ticketing on plain step.runner(). Mirrors the project's .github/workflows/ci.yml.
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
 
+// note: step.runner() without a config gets the Workflows default of 5 retries with backoff, so a failing check retries for minutes
+const CONFIG = { retries: { limit: 0, delay: "1 second" }, timeout: "20 minutes" } as const;
+
 // note: Node 26 + pnpm 12 (the project's pins); workflows/node has Node 24. Built from image/Dockerfile.
 const IMAGE = { repository: "cf-ticketing-node26", digest: "sha256:2c3e92700d18e107f3be46974dec571cefd5a78c9fd4dbed8da9d9cc692b030d" } as const;
 const SIZE = "standard-4"; // 4 vCPU, like ubuntu-latest
@@ -21,7 +24,7 @@ export class CI extends WorkflowEntrypoint<Env, { sha: string }> {
 		const run = async (name: string, options: RunnerOptions) => {
 			// note: cached steps must not allow failure, or a flaky failure would be cached too
 			const r = await step
-				.runner(name, { image: IMAGE, instanceSize: SIZE, env: ENV, allowFailure: !options.cache, ...options })
+				.runner(name, CONFIG, { image: IMAGE, instanceSize: SIZE, env: ENV, allowFailure: !options.cache, ...options })
 				.catch((error) => ({ exitCode: -1, cached: false, outputs: {} as Record<string, RunnerOutput | null>, logs: { data: String(error), truncated: false } }));
 			const log = "data" in r.logs ? r.logs.data : r.logs.stdout.data + r.logs.stderr.data;
 			results.push({ name, exitCode: r.exitCode, cached: !!r.cached, log: log.slice(-3000) });
