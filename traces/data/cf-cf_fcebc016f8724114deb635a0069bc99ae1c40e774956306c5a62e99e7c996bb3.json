@@ -1,0 +1,945 @@
+{
+    "id": "cf_fcebc016f8724114deb635a0069bc99ae1c40e774956306c5a62e99e7c996bb3",
+    "params": {
+        "sha": "005ee9bfeed76a6c5d7c2fa2bed2b52193665070"
+    },
+    "trigger": {
+        "source": "api"
+    },
+    "versionId": "c164fd54-10ad-46a5-8cc0-58711d1aa695",
+    "queued": "2026-12-03T15:40:35.300Z",
+    "start": "2026-12-03T15:40:35.584Z",
+    "end": "2026-12-03T15:44:49.705Z",
+    "success": true,
+    "error": null,
+    "output": {
+        "conclusion": "passed",
+        "sha": "005ee9bfeed76a6c5d7c2fa2bed2b52193665070",
+        "installCached": null,
+        "steps": [
+            {
+                "name": "cf/gradle-files",
+                "result": "passed",
+                "seconds": 4
+            },
+            {
+                "name": "cf/gradle-deps",
+                "result": "passed",
+                "seconds": 108
+            },
+            {
+                "name": "cf/unit-tests",
+                "result": "passed",
+                "seconds": 91
+            },
+            {
+                "name": "cf/build",
+                "result": "passed",
+                "seconds": 94
+            },
+            {
+                "name": "cf/static-checks",
+                "result": "passed",
+                "seconds": 97
+            },
+            {
+                "name": "cf/integration-tests",
+                "result": "passed",
+                "seconds": 133
+            }
+        ]
+    },
+    "rollback": null,
+    "status": "complete",
+    "step_count": 37,
+    "steps": [
+        {
+            "name": "resolve commit-1",
+            "start": "2026-12-03T15:40:35.686Z",
+            "end": "2026-12-03T15:40:35.712Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:40:35.686Z",
+                    "end": "2026-12-03T15:40:35.712Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "005ee9bfeed76a6c5d7c2fa2bed2b52193665070",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/summary-1",
+            "start": "2026-12-03T15:40:35.739Z",
+            "end": "2026-12-03T15:40:35.764Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:40:35.739Z",
+                    "end": "2026-12-03T15:40:35.764Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312435787",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/summary-1",
+            "start": "2026-12-03T15:40:35.792Z",
+            "end": "2026-12-03T15:40:37.946Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:40:35.792Z",
+                    "end": "2026-12-03T15:40:37.946Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144377599244,\"url\":\"https://github.com/tomashobza/synth-kt-ledger/runs/144377599244\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "download code-1",
+            "start": "2026-12-03T15:40:36.877Z",
+            "end": "2026-12-03T15:40:43.125Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:40:36.877Z",
+                    "end": "2026-12-03T15:40:43.125Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 3,
+                    "delay": "5 seconds",
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"outputs\":{\"repo\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo\",\"hash\":\"58169ffabc49d0edfb4f2198db07b6d2ac161ecd1f0b47ebd65091c74b068a4b\",\"expiresAt\":1796917242002,\"data\":{\"ref\":\"1a1557df-0294-4ceb-b83d-e2c81881c47a\",\"file\":null}},\"deps\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/deps\",\"hash\":\"e3afe4bd326720693d5e59b9194406d4aa5f9a96db416559afaa41a2754b8ee5\",\"expiresAt\":1796917243043,\"data\":{\"ref\":\"6867e153-330f-468f-98d3-5cd49867f057\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/gradle-files-1",
+            "start": "2026-12-03T15:40:43.153Z",
+            "end": "2026-12-03T15:40:43.187Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:40:43.153Z",
+                    "end": "2026-12-03T15:40:43.187Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312443190",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/gradle-files-1",
+            "start": "2026-12-03T15:40:43.216Z",
+            "end": "2026-12-03T15:40:44.411Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:40:43.216Z",
+                    "end": "2026-12-03T15:40:44.411Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144377675669,\"url\":\"https://github.com/tomashobza/synth-kt-ledger/runs/144377675669\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "gradle-files-1",
+            "start": "2026-12-03T15:40:43.216Z",
+            "end": "2026-12-03T15:40:46.850Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:40:43.216Z",
+                    "end": "2026-12-03T15:40:46.850Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{\"files\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/gradle-inputs\",\"hash\":\"4682e0f6bd086759eac178bd71ec94110d117481d7565999edd530c818395f3e\",\"expiresAt\":1796917246719,\"data\":{\"ref\":\"3c9ec343-400b-4264-951a-be5ad2147371\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/gradle-files-1",
+            "start": "2026-12-03T15:40:46.878Z",
+            "end": "2026-12-03T15:40:46.904Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:40:46.878Z",
+                    "end": "2026-12-03T15:40:46.904Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "4",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/gradle-files-1",
+            "start": "2026-12-03T15:40:46.933Z",
+            "end": "2026-12-03T15:40:48.119Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:40:46.933Z",
+                    "end": "2026-12-03T15:40:48.119Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":4,\"exitCode\":0,\"why\":\"\",\"tail\":\"\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/gradle-deps-1",
+            "start": "2026-12-03T15:40:46.933Z",
+            "end": "2026-12-03T15:40:46.961Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:40:46.933Z",
+                    "end": "2026-12-03T15:40:46.961Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312446973",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/gradle-deps-1",
+            "start": "2026-12-03T15:40:46.989Z",
+            "end": "2026-12-03T15:40:48.095Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:40:46.989Z",
+                    "end": "2026-12-03T15:40:48.095Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144377719231,\"url\":\"https://github.com/tomashobza/synth-kt-ledger/runs/144377719231\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "gradle-deps-1",
+            "start": "2026-12-03T15:40:46.989Z",
+            "end": "2026-12-03T15:42:34.756Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:40:46.989Z",
+                    "end": "2026-12-03T15:42:34.756Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "20 minutes"
+            },
+            "output": "{\"outputs\":{\"jdk\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/jdk\",\"hash\":\"b9f9ed9b3efa28627d2ea7ab19bf82893f54836dce9328cb5d35c3e1f7dc435b\",\"expiresAt\":1796917343729,\"data\":{\"ref\":\"488d0701-01be-4245-829a-9c7309a53f73\",\"file\":null}},\"gradle\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/.gradle-home\",\"hash\":\"6d51219d2d8a168ca37129f4f03f216782c2bcc4f1c713ec333779e56dc4a106\",\"expiresAt\":1796917353599,\"data\":{\"ref\":\"cb0b2082-1993-4ee4-9cb5-fe1af2cc23fe\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"/tmp/jdk.tgz: OK\\nFetching distribution.\\nDownloading https://services.gradle.org/distributions/gradle-9.9.3-bin.zip\\n............10%.............20%.............30%.............40%.............50%.............60%.............70%............80%.............90%.............100%\\n\\nWelcome to Gradle 9.9.3!\\n\\nHere are the highlights of this release:\\n - Performance improvements for Kotlin DSL compilation\\n - Test filtering for non-method JUnit Platform tests\\n - Wrapper settings preserved on upgrade\\n - P[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/gradle-files-1",
+            "start": "2026-12-03T15:40:48.146Z",
+            "end": "2026-12-03T15:40:49.294Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:40:48.146Z",
+                    "end": "2026-12-03T15:40:49.294Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144377675669,\"url\":\"https://github.com/tomashobza/synth-kt-ledger/runs/144377675669\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/gradle-deps-1",
+            "start": "2026-12-03T15:42:34.784Z",
+            "end": "2026-12-03T15:42:34.810Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:42:34.784Z",
+                    "end": "2026-12-03T15:42:34.810Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "108",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/gradle-deps-1",
+            "start": "2026-12-03T15:42:34.836Z",
+            "end": "2026-12-03T15:42:37.062Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:42:34.836Z",
+                    "end": "2026-12-03T15:42:37.062Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":108,\"exitCode\":0,\"why\":\"\",\"tail\":\"Revision:      0dd6ee0b627383856db81ba6635c3fc6718160ce\\n\\nKotlin:        2.4.21\\nGroovy:        4.0.33\\nAnt:           Apache Ant(TM) version 1.10.17 compiled on April 6 2026\\nLauncher JVM:  21.0.13.1 (Eclipse Adoptium 21.0.13.1+2-LTS)\\nDaemon JVM:    /workspace/jdk (no Daemon JVM specified, using current Java home)\\nOS:            Linux 6.18.64-cloudflare-microvm-2026.11.44 amd64\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/static-checks-1",
+            "start": "2026-12-03T15:42:34.836Z",
+            "end": "2026-12-03T15:42:34.859Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:42:34.836Z",
+                    "end": "2026-12-03T15:42:34.859Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312554879",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/unit-tests-1",
+            "start": "2026-12-03T15:42:34.836Z",
+            "end": "2026-12-03T15:42:34.864Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:42:34.836Z",
+                    "end": "2026-12-03T15:42:34.864Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312554885",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/integration-tests-1",
+            "start": "2026-12-03T15:42:34.836Z",
+            "end": "2026-12-03T15:42:34.881Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:42:34.836Z",
+                    "end": "2026-12-03T15:42:34.881Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312554903",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/build-1",
+            "start": "2026-12-03T15:42:34.836Z",
+            "end": "2026-12-03T15:42:34.881Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:42:34.836Z",
+                    "end": "2026-12-03T15:42:34.881Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312554903",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/static-checks-1",
+            "start": "2026-12-03T15:42:34.883Z",
+            "end": "2026-12-03T15:42:36.572Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:42:34.883Z",
+                    "end": "2026-12-03T15:42:36.572Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144379024167,\"url\":\"https://github.com/tomashobza/synth-kt-ledger/runs/144379024167\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "static-checks-1",
+            "start": "2026-12-03T15:42:34.883Z",
+            "end": "2026-12-03T15:44:12.113Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:42:34.883Z",
+                    "end": "2026-12-03T15:44:12.113Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\\nDaemon will be stopped at the end of the build \\nCalculating task graph as no cached configuration is available for tasks: detekt ktlintCheck classes testClasses integrationTestClasses\\n> Task :build-logic:checkKotlinCompilerVersion\\n> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED\\n> Task :build-logic:generateExternalPluginSpecBuilders\\n> Task :build-logic:extractPrecompiledScriptPluginPlugins\\n> Task :build-logic:generateScriptPluginAdapters\\n> Task :build-logic:pluginDescriptors\\n> Task :build-logic:processResources\\n> Task :build-logic:compilePluginsBlocks\\n> Task :build-logic:generatePrecompiledScriptPluginAccessors\\n> Task :build-logic:compileKotlin\\n> Task :build-logic:compileJava NO-SOURCE\\n> Task :build-log[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/unit-tests-1",
+            "start": "2026-12-03T15:42:34.885Z",
+            "end": "2026-12-03T15:42:36.647Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:42:34.885Z",
+                    "end": "2026-12-03T15:42:36.647Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144379024318,\"url\":\"https://github.com/tomashobza/synth-kt-ledger/runs/144379024318\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "unit-tests-1",
+            "start": "2026-12-03T15:42:34.885Z",
+            "end": "2026-12-03T15:44:05.639Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:42:34.885Z",
+                    "end": "2026-12-03T15:44:05.639Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\\nDaemon will be stopped at the end of the build \\nCalculating task graph as no cached configuration is available for tasks: test :ledger-domain:jacocoTestCoverageVerification\\n> Task :build-logic:checkKotlinCompilerVersion\\n> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED\\n> Task :build-logic:generateExternalPluginSpecBuilders\\n> Task :build-logic:extractPrecompiledScriptPluginPlugins\\n> Task :build-logic:generateScriptPluginAdapters\\n> Task :build-logic:pluginDescriptors\\n> Task :build-logic:processResources\\n> Task :build-logic:compilePluginsBlocks\\n> Task :build-logic:generatePrecompiledScriptPluginAccessors\\n> Task :build-logic:compileKotlin\\n> Task :build-logic:compileJava NO-SOURCE\\n> Task :build-logic:classes\\[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/integration-tests-1",
+            "start": "2026-12-03T15:42:34.895Z",
+            "end": "2026-12-03T15:42:36.619Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:42:34.895Z",
+                    "end": "2026-12-03T15:42:36.619Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144379023500,\"url\":\"https://github.com/tomashobza/synth-kt-ledger/runs/144379023500\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "integration-tests-1",
+            "start": "2026-12-03T15:42:34.895Z",
+            "end": "2026-12-03T15:44:47.638Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:42:34.895Z",
+                    "end": "2026-12-03T15:44:47.638Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "25 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\\nDaemon will be stopped at the end of the build \\nCalculating task graph as no cached configuration is available for tasks: integrationTest jacocoTestReport\\n> Task :build-logic:checkKotlinCompilerVersion\\n> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED\\n> Task :build-logic:generateExternalPluginSpecBuilders\\n> Task :build-logic:extractPrecompiledScriptPluginPlugins\\n> Task :build-logic:generateScriptPluginAdapters\\n> Task :build-logic:pluginDescriptors\\n> Task :build-logic:processResources\\n> Task :build-logic:compilePluginsBlocks\\n> Task :build-logic:generatePrecompiledScriptPluginAccessors\\n> Task :build-logic:compileKotlin\\n> Task :build-logic:compileJava NO-SOURCE\\n> Task :build-logic:classes\\n> Task :build-log[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/build-1",
+            "start": "2026-12-03T15:42:34.895Z",
+            "end": "2026-12-03T15:42:36.658Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:42:34.895Z",
+                    "end": "2026-12-03T15:42:36.658Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144379024946,\"url\":\"https://github.com/tomashobza/synth-kt-ledger/runs/144379024946\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "build-1",
+            "start": "2026-12-03T15:42:34.895Z",
+            "end": "2026-12-03T15:44:09.330Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:42:34.895Z",
+                    "end": "2026-12-03T15:44:09.330Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "20 minutes"
+            },
+            "output": "{\"outputs\":{\"jar\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/ledger-api/build/libs/kt-ledger.jar\",\"hash\":\"7ab821623ba0b02c48ca96f0f0483d3cc2ce1358b42d143c1418ff7e8b80c3b7\",\"expiresAt\":1796917447791,\"data\":{\"ref\":\"268f3382-8136-4e08-9bef-e643c6f5ad7d\",\"file\":\"kt-ledger.jar\"}}},\"exitCode\":0,\"logs\":{\"data\":\"To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.9.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\\nDaemon will be stopped at the end of the build \\nCalculating task graph as no cached configuration is available for tasks: :ledger-api:bootJar\\n> Task :build-logic:checkKotlinCompilerVersion\\n> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED\\n> Task :build-logic:generateExternalPluginSpecBuilders\\n> Task :build-logic:extractPrecompiledScriptPluginPlugins\\n> Task :build-logic:generateScriptPluginAdapters\\n> Task :build-logic:pluginDescriptors\\n>[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/unit-tests-1",
+            "start": "2026-12-03T15:44:05.666Z",
+            "end": "2026-12-03T15:44:05.689Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:44:05.666Z",
+                    "end": "2026-12-03T15:44:05.689Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "91",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/unit-tests-1",
+            "start": "2026-12-03T15:44:05.715Z",
+            "end": "2026-12-03T15:44:07.645Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:44:05.715Z",
+                    "end": "2026-12-03T15:44:07.645Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":91,\"exitCode\":0,\"why\":\"\",\"tail\":\"\\nYou can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.\\n\\nFor more on this, please refer to https://docs.gradle.org/9.9.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.\\n\\nBUILD SUCCESSFUL in 1m 15s\\n24 actionable tasks: 24 executed\\nConfiguration cache entry stored.\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/build-1",
+            "start": "2026-12-03T15:44:09.356Z",
+            "end": "2026-12-03T15:44:09.380Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:44:09.356Z",
+                    "end": "2026-12-03T15:44:09.380Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "94",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/build-1",
+            "start": "2026-12-03T15:44:09.405Z",
+            "end": "2026-12-03T15:44:10.549Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:44:09.405Z",
+                    "end": "2026-12-03T15:44:10.549Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":94,\"exitCode\":0,\"why\":\"\",\"tail\":\"#14 [stage-1 7/7] COPY --from=extract /build/extracted/application/ ./\\n#14 DONE 0.1s\\n\\n#15 exporting to image\\n#15 exporting layers 0.1s done\\n#15 writing image sha256:a77c1b77e84bb343027db8bf2c536556edc6bc70bc129484ff89b67d7170e7b9 done\\n#15 naming to docker.io/library/kt-ledger:ci done\\n#15 DONE 0.1s\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/static-checks-1",
+            "start": "2026-12-03T15:44:12.140Z",
+            "end": "2026-12-03T15:44:12.168Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:44:12.140Z",
+                    "end": "2026-12-03T15:44:12.168Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "97",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/static-checks-1",
+            "start": "2026-12-03T15:44:12.195Z",
+            "end": "2026-12-03T15:44:13.684Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:44:12.195Z",
+                    "end": "2026-12-03T15:44:13.684Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":97,\"exitCode\":0,\"why\":\"\",\"tail\":\"\\nYou can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.\\n\\nFor more on this, please refer to https://docs.gradle.org/9.9.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.\\n\\nBUILD SUCCESSFUL in 1m 22s\\n50 actionable tasks: 48 executed, 2 from cache\\nConfiguration cache entry stored.\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/integration-tests-1",
+            "start": "2026-12-03T15:44:47.663Z",
+            "end": "2026-12-03T15:44:47.691Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:44:47.663Z",
+                    "end": "2026-12-03T15:44:47.691Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "133",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/integration-tests-1",
+            "start": "2026-12-03T15:44:47.714Z",
+            "end": "2026-12-03T15:44:49.157Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:44:47.714Z",
+                    "end": "2026-12-03T15:44:49.157Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":133,\"exitCode\":0,\"why\":\"\",\"tail\":\"\\nYou can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.\\n\\nFor more on this, please refer to https://docs.gradle.org/9.9.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.\\n\\nBUILD SUCCESSFUL in 1m 51s\\n31 actionable tasks: 31 executed\\nConfiguration cache entry stored.\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/summary-1",
+            "start": "2026-12-03T15:44:47.714Z",
+            "end": "2026-12-03T15:44:47.740Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:44:47.714Z",
+                    "end": "2026-12-03T15:44:47.740Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "252",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/summary-1",
+            "start": "2026-12-03T15:44:47.765Z",
+            "end": "2026-12-03T15:44:49.678Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:44:47.765Z",
+                    "end": "2026-12-03T15:44:49.678Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144377599244,\"url\":\"https://github.com/tomashobza/synth-kt-ledger/runs/144377599244\"}",
+            "success": true,
+            "type": "step"
+        }
+    ]
+}

@@ -1,0 +1,873 @@
+{
+    "id": "cf_64d3e4837244cfef3f039db5ca366bbfd252e4e155b9a272b3b4ad53c1839556",
+    "params": {
+        "sha": "a6d953f6e2d7a81202a710e6af597a642e44c316"
+    },
+    "trigger": {
+        "source": "api"
+    },
+    "versionId": "231a34b2-98fa-4c72-9b69-6f2035db343f",
+    "queued": "2026-12-03T15:12:36.986Z",
+    "start": "2026-12-03T15:12:37.194Z",
+    "end": "2026-12-03T15:14:29.392Z",
+    "success": true,
+    "error": null,
+    "output": {
+        "conclusion": "passed",
+        "sha": "a6d953f6e2d7a81202a710e6af597a642e44c316",
+        "installCached": null,
+        "steps": [
+            {
+                "name": "cf/deps",
+                "result": "passed",
+                "seconds": 18
+            },
+            {
+                "name": "cf/docker",
+                "result": "skipped",
+                "seconds": null
+            },
+            {
+                "name": "cf/build",
+                "result": "passed",
+                "seconds": 33
+            },
+            {
+                "name": "cf/e2e",
+                "result": "passed",
+                "seconds": 42
+            },
+            {
+                "name": "cf/lint",
+                "result": "passed",
+                "seconds": 59
+            },
+            {
+                "name": "cf/test",
+                "result": "passed",
+                "seconds": 86
+            }
+        ]
+    },
+    "rollback": null,
+    "status": "complete",
+    "step_count": 34,
+    "steps": [
+        {
+            "name": "resolve commit-1",
+            "start": "2026-12-03T15:12:37.300Z",
+            "end": "2026-12-03T15:12:37.314Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:12:37.300Z",
+                    "end": "2026-12-03T15:12:37.314Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "a6d953f6e2d7a81202a710e6af597a642e44c316",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/summary-1",
+            "start": "2026-12-03T15:12:37.329Z",
+            "end": "2026-12-03T15:12:37.342Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:12:37.329Z",
+                    "end": "2026-12-03T15:12:37.342Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310757380",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/summary-1",
+            "start": "2026-12-03T15:12:37.357Z",
+            "end": "2026-12-03T15:12:39.441Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:12:37.357Z",
+                    "end": "2026-12-03T15:12:39.441Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144347039607,\"url\":\"https://github.com/tomashobza/synth-go-taskq/runs/144347039607\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "read go.mod-1",
+            "start": "2026-12-03T15:12:37.357Z",
+            "end": "2026-12-03T15:12:38.981Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:12:37.357Z",
+                    "end": "2026-12-03T15:12:38.981Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "module github.com/synthetics/go-taskq\n\ngo 1.27.0\n\ntoolchain go1.27.4\n\nrequire (\n\tgithub.com/jackc/pgx/v5 v5.13.0\n\tgithub.com/prometheus/client_golang v1.25.0\n\tgithub.com/robfig/cron/v3 v3.0.1\n)\n\nrequire (\n\tgithub.com/beorn7/perks v1.0.1 // indirect\n\tgithub.com/cespare/xxhash/v2 v2.3.0 // indirect\n\tgithub.com/jackc/pgpassfile v1.0.0 // indirect\n\tgithub.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect\n\tgithub.com/jackc/puddle/v2 v2.2.3 // indirect\n\tgithub.com/kylelemons/godebug v1.1.0 // indirect\n\tgithub.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect\n\tgithub.com/prometheus/client_model v0.6.3 // indirect\n\tgithub.com/prometheus/common v0.72.0 // indirect\n\tgithub.com/prometheus/procfs v0.22.0 // indirect\n\tgolang.org/x/sync v0.23.0 // indirect\n\tgolang.org/x/sys v0.48.0 // indirect\n\tgolang.org/x/text v0.42.0 // indirect\n\tgoogle.golang.org/protobuf v1.36.12 // indirect\n)\n",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "read go.sum-1",
+            "start": "2026-12-03T15:12:37.357Z",
+            "end": "2026-12-03T15:12:38.775Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:12:37.357Z",
+                    "end": "2026-12-03T15:12:38.775Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=\ngithub.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=\ngithub.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=\ngithub.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=\ngithub.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=\ngithub.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=\ngithub.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=\ngithub.com/jackc/pgpassfile v1.0.0 h1:/6Hmqy13Ss2zCq62VdNG8tM1wchn8zjSGOBJ6icpsIM=\ngithub.com/jackc/pgpassfile v1.0.0/go.mod h1:CEx0iS5ambNFdcRtxPj5JhEz+xB6uRky5eyVu/W2HEg=\ngithub.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 h1:iCEnooe7UlwOQYpKFhBabPMi4aNAfoODPEFNiAnClxo=\ngithub.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761/go.mod h1:5TJZWKEWniPve33vlWYSoGYefn3gLQRzjfDlhSJ9ZKM=\ngithub.com/jackc/pgx[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "download code-1",
+            "start": "2026-12-03T15:12:38.457Z",
+            "end": "2026-12-03T15:12:43.692Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:12:38.457Z",
+                    "end": "2026-12-03T15:12:43.692Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 3,
+                    "delay": "5 seconds",
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"outputs\":{\"repo\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo\",\"hash\":\"d47e85e6b5234de3d4c23d73fa2783a2a305e4b0d204c29b7afd47e4a9f1d4e3\",\"expiresAt\":1796915562512,\"data\":{\"ref\":\"3776accf-b2c8-46a6-9924-b29fbb598eec\",\"file\":null}},\"deps\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/deps\",\"hash\":\"e3afe4bd326720693d5e59b9194406d4aa5f9a96db416559afaa41a2754b8ee5\",\"expiresAt\":1796915563558,\"data\":{\"ref\":\"c9ef5923-b082-4c53-90bc-4629dde1138f\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/deps-1",
+            "start": "2026-12-03T15:12:43.706Z",
+            "end": "2026-12-03T15:12:43.742Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:12:43.706Z",
+                    "end": "2026-12-03T15:12:43.742Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310763755",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/deps-1",
+            "start": "2026-12-03T15:12:43.756Z",
+            "end": "2026-12-03T15:12:45.060Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:12:43.756Z",
+                    "end": "2026-12-03T15:12:45.060Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144352403400,\"url\":\"https://github.com/tomashobza/synth-go-taskq/runs/144352403400\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "deps-1",
+            "start": "2026-12-03T15:12:43.756Z",
+            "end": "2026-12-03T15:13:01.880Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:12:43.756Z",
+                    "end": "2026-12-03T15:13:01.880Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{\"gomod\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/gomod\",\"hash\":\"2536e643bb736672f20e1343b49150317547bdcd12c684a04416dd677b04e60d\",\"expiresAt\":1796915580937,\"data\":{\"ref\":\"a54edefd-ac47-473f-9b6c-fe063cecc9ca\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"79M\\t/workspace/gomod\\n\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/deps-1",
+            "start": "2026-12-03T15:13:01.896Z",
+            "end": "2026-12-03T15:13:01.909Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:01.896Z",
+                    "end": "2026-12-03T15:13:01.909Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "18",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/deps-1",
+            "start": "2026-12-03T15:13:01.924Z",
+            "end": "2026-12-03T15:13:03.165Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:01.924Z",
+                    "end": "2026-12-03T15:13:03.165Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":18,\"exitCode\":0,\"why\":\"\",\"tail\":\"79M\\t/workspace/gomod\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/lint-1",
+            "start": "2026-12-03T15:13:01.924Z",
+            "end": "2026-12-03T15:13:01.929Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:01.924Z",
+                    "end": "2026-12-03T15:13:01.929Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310781961",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/test-1",
+            "start": "2026-12-03T15:13:01.924Z",
+            "end": "2026-12-03T15:13:01.931Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:01.924Z",
+                    "end": "2026-12-03T15:13:01.931Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310781965",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/e2e-1",
+            "start": "2026-12-03T15:13:01.924Z",
+            "end": "2026-12-03T15:13:01.937Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:01.924Z",
+                    "end": "2026-12-03T15:13:01.937Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310781971",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/build-1",
+            "start": "2026-12-03T15:13:01.924Z",
+            "end": "2026-12-03T15:13:01.939Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:01.924Z",
+                    "end": "2026-12-03T15:13:01.939Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310781975",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "skip cf/docker-1",
+            "start": "2026-12-03T15:13:01.924Z",
+            "end": "2026-12-03T15:13:03.103Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:01.924Z",
+                    "end": "2026-12-03T15:13:03.103Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144352740056,\"url\":\"https://github.com/tomashobza/synth-go-taskq/runs/144352740056\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/lint-1",
+            "start": "2026-12-03T15:13:01.940Z",
+            "end": "2026-12-03T15:13:03.680Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:01.940Z",
+                    "end": "2026-12-03T15:13:03.680Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144352739426,\"url\":\"https://github.com/tomashobza/synth-go-taskq/runs/144352739426\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "lint-1",
+            "start": "2026-12-03T15:13:01.940Z",
+            "end": "2026-12-03T15:14:00.469Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:01.940Z",
+                    "end": "2026-12-03T15:14:00.469Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"go: downloading go.uber.org/goleak v1.3.0\\ngo: downloading github.com/stretchr/testify v1.12.1\\ngo: downloading github.com/google/go-cmp v0.7.0\\ngo: downloading github.com/klauspost/compress v1.20.1\\ngo: downloading go.yaml.in/yaml/v2 v2.4.4\\ngo: downloading go.yaml.in/yaml/v3 v3.0.5\\ngo vet ./...\\n0 issues.\\n\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/test-1",
+            "start": "2026-12-03T15:13:01.943Z",
+            "end": "2026-12-03T15:13:03.270Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:01.943Z",
+                    "end": "2026-12-03T15:13:03.270Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144352732563,\"url\":\"https://github.com/tomashobza/synth-go-taskq/runs/144352732563\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "test-1",
+            "start": "2026-12-03T15:13:01.943Z",
+            "end": "2026-12-03T15:14:27.993Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:01.943Z",
+                    "end": "2026-12-03T15:14:27.993Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "20 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"postgres ready on localhost:5432\\nTASKQ_TEST_DATABASE_URL=\\\"postgres://taskq:taskq@localhost:5432/taskq?sslmode=disable\\\" go test -race -count=1 github.com/synthetics/go-taskq/cmd/fakehook github.com/synthetics/go-taskq/cmd/taskq-server github.com/synthetics/go-taskq/cmd/taskq-worker github.com/synthetics/go-taskq/cmd/taskqctl github.com/synthetics/go-taskq/internal/api github.com/synthetics/go-taskq/internal/cli github.com/synthetics/go-taskq/internal/config github.com/synthetics/go-taskq/internal/cron github.com/synthetics/go-taskq/internal/db github.com/synthetics/go-taskq/internal/examples github.com/synthetics/go-taskq/internal/fakehook github.com/synthetics/go-taskq/internal/logging github.com/synthetics/go-taskq/internal/maintenance github.com/synthetics/go-taskq/internal/metrics github.com/synthetics/go-taskq/internal/store github.com/synthetics/go-taskq/internal/testdb github.com/synthetics/go-taskq/pkg/backoff github.com/synthetics/go-taskq/pkg/client githu[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/e2e-1",
+            "start": "2026-12-03T15:13:01.943Z",
+            "end": "2026-12-03T15:13:03.729Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:01.943Z",
+                    "end": "2026-12-03T15:13:03.729Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144352739813,\"url\":\"https://github.com/tomashobza/synth-go-taskq/runs/144352739813\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "e2e-1",
+            "start": "2026-12-03T15:13:01.943Z",
+            "end": "2026-12-03T15:13:44.109Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:01.943Z",
+                    "end": "2026-12-03T15:13:44.109Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "20 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"postgres ready on localhost:5432\\nTASKQ_TEST_DATABASE_URL=\\\"postgres://taskq:taskq@localhost:5432/taskq?sslmode=disable\\\" go test -count=1 -v ./test/e2e/\\n=== RUN   TestEndToEnd\\n--- PASS: TestEndToEnd (8.18s)\\nPASS\\nok  \\tgithub.com/synthetics/go-taskq/test/e2e\\t8.183s\\n\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/build-1",
+            "start": "2026-12-03T15:13:01.943Z",
+            "end": "2026-12-03T15:13:03.749Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:01.943Z",
+                    "end": "2026-12-03T15:13:03.749Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144352732430,\"url\":\"https://github.com/tomashobza/synth-go-taskq/runs/144352732430\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "build-1",
+            "start": "2026-12-03T15:13:01.943Z",
+            "end": "2026-12-03T15:13:35.158Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:01.943Z",
+                    "end": "2026-12-03T15:13:35.158Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"go build -trimpath -o /workspace/repo/bin/ ./cmd/...\\n\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/build-1",
+            "start": "2026-12-03T15:13:35.174Z",
+            "end": "2026-12-03T15:13:35.186Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:35.174Z",
+                    "end": "2026-12-03T15:13:35.186Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "33",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/build-1",
+            "start": "2026-12-03T15:13:35.203Z",
+            "end": "2026-12-03T15:13:36.489Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:35.203Z",
+                    "end": "2026-12-03T15:13:36.489Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":33,\"exitCode\":0,\"why\":\"\",\"tail\":\"go build -trimpath -o /workspace/repo/bin/ ./cmd/...\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/e2e-1",
+            "start": "2026-12-03T15:13:44.123Z",
+            "end": "2026-12-03T15:13:44.137Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:44.123Z",
+                    "end": "2026-12-03T15:13:44.137Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "42",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/e2e-1",
+            "start": "2026-12-03T15:13:44.152Z",
+            "end": "2026-12-03T15:13:45.412Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:13:44.152Z",
+                    "end": "2026-12-03T15:13:45.412Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":42,\"exitCode\":0,\"why\":\"\",\"tail\":\"postgres ready on localhost:5432\\nTASKQ_TEST_DATABASE_URL=\\\"postgres://taskq:taskq@localhost:5432/taskq?sslmode=disable\\\" go test -count=1 -v ./test/e2e/\\n=== RUN   TestEndToEnd\\n--- PASS: TestEndToEnd (8.18s)\\nPASS\\nok  \\tgithub.com/synthetics/go-taskq/test/e2e\\t8.183s\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/lint-1",
+            "start": "2026-12-03T15:14:00.484Z",
+            "end": "2026-12-03T15:14:00.498Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:14:00.484Z",
+                    "end": "2026-12-03T15:14:00.498Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "59",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/lint-1",
+            "start": "2026-12-03T15:14:00.512Z",
+            "end": "2026-12-03T15:14:01.820Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:14:00.512Z",
+                    "end": "2026-12-03T15:14:01.820Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":59,\"exitCode\":0,\"why\":\"\",\"tail\":\"go: downloading go.uber.org/goleak v1.3.0\\ngo: downloading github.com/stretchr/testify v1.12.1\\ngo: downloading github.com/google/go-cmp v0.7.0\\ngo: downloading github.com/klauspost/compress v1.20.1\\ngo: downloading go.yaml.in/yaml/v2 v2.4.4\\ngo: downloading go.yaml.in/yaml/v3 v3.0.5\\ngo vet ./...\\n0 issues.\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/test-1",
+            "start": "2026-12-03T15:14:28.008Z",
+            "end": "2026-12-03T15:14:28.021Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:14:28.008Z",
+                    "end": "2026-12-03T15:14:28.021Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "86",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/test-1",
+            "start": "2026-12-03T15:14:28.034Z",
+            "end": "2026-12-03T15:14:29.371Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:14:28.034Z",
+                    "end": "2026-12-03T15:14:29.371Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":86,\"exitCode\":0,\"why\":\"\",\"tail\":\"ok  \\tgithub.com/synthetics/go-taskq/internal/maintenance\\t2.291s\\nok  \\tgithub.com/synthetics/go-taskq/internal/metrics\\t1.045s\\nok  \\tgithub.com/synthetics/go-taskq/internal/store\\t4.035s\\n?   \\tgithub.com/synthetics/go-taskq/internal/testdb\\t[no test files]\\nok  \\tgithub.com/synthetics/go-taskq/pkg/backoff\\t1.023s\\nok  \\tgithub.com/synthetics/go-taskq/pkg/client\\t1.037s\\nok  \\tgithub.com/synthetics/go-taskq/pkg/taskq\\t1.044s\\nok  \\tgithub.com/synthetics/go-taskq/pkg/worker\\t4.439s\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/summary-1",
+            "start": "2026-12-03T15:14:28.034Z",
+            "end": "2026-12-03T15:14:28.050Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:14:28.034Z",
+                    "end": "2026-12-03T15:14:28.050Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "111",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/summary-1",
+            "start": "2026-12-03T15:14:28.064Z",
+            "end": "2026-12-03T15:14:29.378Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:14:28.064Z",
+                    "end": "2026-12-03T15:14:29.378Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144347039607,\"url\":\"https://github.com/tomashobza/synth-go-taskq/runs/144347039607\"}",
+            "success": true,
+            "type": "step"
+        }
+    ]
+}

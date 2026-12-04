@@ -1,0 +1,2571 @@
+{
+    "id": "cf_b748e6d5316603491c0ba8d56cba59124f97b4a710220501f454d174c2617396",
+    "params": {
+        "sha": "9fa88366bc10d11919a486a8021f086096506f47"
+    },
+    "trigger": {
+        "source": "api"
+    },
+    "versionId": "2698bf1c-7dd4-47f5-982f-cc7679e95798",
+    "queued": "2026-12-03T15:38:07.608Z",
+    "start": "2026-12-03T15:38:07.899Z",
+    "end": "2026-12-03T15:39:49.552Z",
+    "success": true,
+    "error": null,
+    "output": {
+        "conclusion": "passed",
+        "sha": "9fa88366bc10d11919a486a8021f086096506f47",
+        "installCached": null,
+        "steps": [
+            {
+                "name": "cf/manifests",
+                "result": "passed",
+                "seconds": 10
+            },
+            {
+                "name": "cf/history-deps",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/web-install",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/moderation-deps",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/gateway-install",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/e2e-install",
+                "result": "passed",
+                "seconds": 1,
+                "cached": true
+            },
+            {
+                "name": "cf/history-static",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/moderation-static",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/web-static",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/web-build",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/gateway-build",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/gateway-static",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/web-test",
+                "result": "passed",
+                "seconds": 5
+            },
+            {
+                "name": "cf/moderation-test",
+                "result": "passed",
+                "seconds": 7
+            },
+            {
+                "name": "cf/gateway-test",
+                "result": "passed",
+                "seconds": 13
+            },
+            {
+                "name": "cf/history-test",
+                "result": "passed",
+                "seconds": 35
+            },
+            {
+                "name": "cf/e2e",
+                "result": "passed",
+                "seconds": 84
+            }
+        ]
+    },
+    "rollback": null,
+    "status": "complete",
+    "step_count": 102,
+    "steps": [
+        {
+            "name": "resolve commit-1",
+            "start": "2026-12-03T15:38:07.986Z",
+            "end": "2026-12-03T15:38:07.999Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:07.986Z",
+                    "end": "2026-12-03T15:38:07.999Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "9fa88366bc10d11919a486a8021f086096506f47",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/summary-1",
+            "start": "2026-12-03T15:38:08.014Z",
+            "end": "2026-12-03T15:38:08.027Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:08.014Z",
+                    "end": "2026-12-03T15:38:08.027Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312288067",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/summary-1",
+            "start": "2026-12-03T15:38:08.042Z",
+            "end": "2026-12-03T15:38:11.058Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:08.042Z",
+                    "end": "2026-12-03T15:38:11.058Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144346925171,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144346925171\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "download code-1",
+            "start": "2026-12-03T15:38:08.623Z",
+            "end": "2026-12-03T15:38:13.451Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:08.623Z",
+                    "end": "2026-12-03T15:38:13.451Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 3,
+                    "delay": "5 seconds",
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"outputs\":{\"repo\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo\",\"hash\":\"7e9e1d4b80fe7860103bef8f3f3e4906c6725371e7dde83ff4d1e58b78515c90\",\"expiresAt\":1796917092368,\"data\":{\"ref\":\"db1672bf-20c5-4acb-ab39-a62ecd7329ed\",\"file\":null}},\"deps\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/deps\",\"hash\":\"e3afe4bd326720693d5e59b9194406d4aa5f9a96db416559afaa41a2754b8ee5\",\"expiresAt\":1796917093318,\"data\":{\"ref\":\"3ecc349c-548b-4c7b-9c93-345b025420c8\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/manifests-1",
+            "start": "2026-12-03T15:38:13.465Z",
+            "end": "2026-12-03T15:38:13.480Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:13.465Z",
+                    "end": "2026-12-03T15:38:13.480Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312293486",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/manifests-1",
+            "start": "2026-12-03T15:38:13.496Z",
+            "end": "2026-12-03T15:38:14.889Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:13.496Z",
+                    "end": "2026-12-03T15:38:14.889Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361350511,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361350511\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "manifests-1",
+            "start": "2026-12-03T15:38:13.496Z",
+            "end": "2026-12-03T15:38:23.349Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:13.496Z",
+                    "end": "2026-12-03T15:38:23.349Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{\"gateway\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/manifests/gateway\",\"hash\":\"884c6272a37b6ef74810275d99878b71f6bbf864b614a0f5e7ccd83bc1fb17b6\",\"expiresAt\":1796917096740,\"data\":{\"ref\":\"9b01c8cd-c7f5-4198-8a70-528ea934eaec\",\"file\":null}},\"web\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/manifests/web\",\"hash\":\"5bfa2a64e306389c7c0d8db0b3ed989f867f0c8d8aa5d84cdec63056a4890e02\",\"expiresAt\":1796917098537,\"data\":{\"ref\":\"419043e5-7c40-469e-9dc5-5136ed7d65a9\",\"file\":null}},\"e2e\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/manifests/e2e\",\"hash\":\"fb58426c286ed177f44b25f51c3417d7a798f432bdb2001905f154fa9d8eb170\",\"expiresAt\":1796917100010,\"data\":{\"ref\":\"9c46520c-d7c9-4a6d-9581-e97cbc79cc34\",\"file\":null}},\"history\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/manifests/history\",\"hash\":\"59b951c32b081ce44c399afc7161721920393446b4af1a9106be0f6dff47fc78\",\"expiresAt\":1796917101760,\"data\":{\"ref\":\"9b6b1576-e855-4632-a263-58315191a30b\",\"file\":null}},\"moderation\":{\"store\":\"charmstor[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/manifests-1",
+            "start": "2026-12-03T15:38:23.363Z",
+            "end": "2026-12-03T15:38:23.376Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.363Z",
+                    "end": "2026-12-03T15:38:23.376Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "10",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/manifests-1",
+            "start": "2026-12-03T15:38:23.391Z",
+            "end": "2026-12-03T15:38:25.188Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.391Z",
+                    "end": "2026-12-03T15:38:25.188Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":10,\"exitCode\":0,\"why\":\"\",\"tail\":\"\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/gateway-install-1",
+            "start": "2026-12-03T15:38:23.391Z",
+            "end": "2026-12-03T15:38:23.397Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.391Z",
+                    "end": "2026-12-03T15:38:23.397Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312303419",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/web-install-1",
+            "start": "2026-12-03T15:38:23.391Z",
+            "end": "2026-12-03T15:38:23.405Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.391Z",
+                    "end": "2026-12-03T15:38:23.405Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312303428",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/history-deps-1",
+            "start": "2026-12-03T15:38:23.391Z",
+            "end": "2026-12-03T15:38:23.405Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.391Z",
+                    "end": "2026-12-03T15:38:23.405Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312303428",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/moderation-deps-1",
+            "start": "2026-12-03T15:38:23.391Z",
+            "end": "2026-12-03T15:38:23.405Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.391Z",
+                    "end": "2026-12-03T15:38:23.405Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312303428",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/e2e-install-1",
+            "start": "2026-12-03T15:38:23.391Z",
+            "end": "2026-12-03T15:38:23.405Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.391Z",
+                    "end": "2026-12-03T15:38:23.405Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312303428",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/gateway-install-1",
+            "start": "2026-12-03T15:38:23.408Z",
+            "end": "2026-12-03T15:38:24.635Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.408Z",
+                    "end": "2026-12-03T15:38:24.635Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361486903,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361486903\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "gateway-install-1",
+            "start": "2026-12-03T15:38:23.408Z",
+            "end": "2026-12-03T15:38:23.795Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.408Z",
+                    "end": "2026-12-03T15:38:23.795Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{\"modules\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/services/gateway/node_modules\",\"hash\":\"371c63fb56e290ca4588a5e1a9cc30d80e8a5ca133c66aa62ff1aa64ff1e9c8d\",\"expiresAt\":1796916914688,\"data\":{\"ref\":\"ffc2eab5-2cd3-40ef-82d7-40d30cdc5e75\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"? Verifying lockfile against supply-chain policies (268 entries)...\\nPackages are hard linked from the content-addressable store to the virtual store.\\n  Content-addressable store is at: /root/.local/share/pnpm/store/v11\\n  Virtual store is at:             node_modules/.pnpm\\nDownloading @rolldown/binding-linux-x64-gnu@1.3.4: 0.00 B/9.44 MB\\n✓ Lockfile passes supply-chain policies (268 entries in 953ms)\\nLockfile is up to date, resolution step is skipped\\nPackages: +216\\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\\nProgress: resolved 216, reused 0, downloaded 216, added 216, done\\n\\ndependencies:\\n+ @fastify/websocket 11.3.8\\n+ fastify 5.12.8\\n+ ioredis 6.1.1\\n+ jose 6.2[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/web-install-1",
+            "start": "2026-12-03T15:38:23.411Z",
+            "end": "2026-12-03T15:38:24.588Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.411Z",
+                    "end": "2026-12-03T15:38:24.588Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361486131,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361486131\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "web-install-1",
+            "start": "2026-12-03T15:38:23.411Z",
+            "end": "2026-12-03T15:38:23.752Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.411Z",
+                    "end": "2026-12-03T15:38:23.752Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{\"modules\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/services/web/node_modules\",\"hash\":\"adeeb3989940e2cf7700270222ce077006979a60b5533eb0764e2bb0d9ecdfdf\",\"expiresAt\":1796916915805,\"data\":{\"ref\":\"577a5d71-07c2-4d5f-9eab-7cd6cc6ba2cb\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"? Verifying lockfile against supply-chain policies (243 entries)...\\nPackages are hard linked from the content-addressable store to the virtual store.\\n  Content-addressable store is at: /root/.local/share/pnpm/store/v11\\n  Virtual store is at:             node_modules/.pnpm\\nDownloading @rolldown/binding-linux-x64-gnu@1.3.4: 0.00 B/9.44 MB\\n✓ Lockfile passes supply-chain policies (243 entries in 1.2s)\\nLockfile is up to date, resolution step is skipped\\nPackages: +216\\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\\nProgress: resolved 216, reused 0, downloaded 216, added 216, done\\n\\ndependencies:\\n+ react 19.3.1\\n+ react-dom 19.3.1\\n\\ndevDependencies:\\n+ @eslint/js 10.0.1\\n+ [truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/history-deps-1",
+            "start": "2026-12-03T15:38:23.411Z",
+            "end": "2026-12-03T15:38:25.120Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.411Z",
+                    "end": "2026-12-03T15:38:25.120Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144357588049,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144357588049\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "history-deps-1",
+            "start": "2026-12-03T15:38:23.411Z",
+            "end": "2026-12-03T15:38:23.738Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.411Z",
+                    "end": "2026-12-03T15:38:23.738Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{\"gotar\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/gotar\",\"hash\":\"b6b910a4c5fe80de23a202e8d3de6e97fa8476794b9a2d375c0dc094e1b7045e\",\"expiresAt\":1796917043183,\"data\":{\"ref\":\"0226b677-6dff-41c7-8c30-8c46b91ddf8a\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"70M\\t/workspace/gomod\\n762M\\t/workspace/gocache\\n\",\"truncated\":false},\"cached\":true}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/moderation-deps-1",
+            "start": "2026-12-03T15:38:23.414Z",
+            "end": "2026-12-03T15:38:24.637Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.414Z",
+                    "end": "2026-12-03T15:38:24.637Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144357592879,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144357592879\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "moderation-deps-1",
+            "start": "2026-12-03T15:38:23.414Z",
+            "end": "2026-12-03T15:38:23.760Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.414Z",
+                    "end": "2026-12-03T15:38:23.760Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{\"venv\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/services/moderation/.venv\",\"hash\":\"5c8d3feb4a5455934ba7919fdceeeb2df5db70b0831590b7480c32e21ce95bfb\",\"expiresAt\":1796916916091,\"data\":{\"ref\":\"2fe2ab9b-b1ed-4192-a49f-c8cd00babd2a\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"Using CPython 3.13.5 interpreter at: /usr/bin/python3.13\\nCreating virtual environment at: .venv\\nDownloading pygments (1.2MiB)\\nDownloading ast-serialize (1.3MiB)\\nDownloading ruff (10.2MiB)\\nDownloading uvloop (4.3MiB)\\nDownloading mypy (14.8MiB)\\nDownloading pydantic-core (2.2MiB)\\n Downloaded ast-serialize\\n Downloaded pydantic-core\\n Downloaded pygments\\n Downloaded uvloop\\n Downloaded ruff\\n Downloaded mypy\\nPrepared 34 packages in 990ms\\nInstalled 34 packages in 239ms\\n + annotated-doc==0.0.7\\n + annotated-types==0.8.0\\n + anyio==4.16.0\\n + ast-serialize==0.13.1\\n + click==8.5.1\\n + fastapi==0.165.0\\n + h11==0.16.0\\n + httpcore2==2.17.0\\n + httptools==0.9.0\\n + httpx2==2.17.0\\n + idna==3.20\\n + iniconfig==2[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/e2e-install-1",
+            "start": "2026-12-03T15:38:23.414Z",
+            "end": "2026-12-03T15:38:25.245Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.414Z",
+                    "end": "2026-12-03T15:38:25.245Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361486491,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361486491\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "e2e-install-1",
+            "start": "2026-12-03T15:38:23.414Z",
+            "end": "2026-12-03T15:38:23.839Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.414Z",
+                    "end": "2026-12-03T15:38:23.839Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{\"modules\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/e2e/node_modules\",\"hash\":\"1fa8ec3008756169819b2ec1118054ae2d99806b24a21f3f4424093cd1f8fdda\",\"expiresAt\":1796916915062,\"data\":{\"ref\":\"a5ea501d-3c5e-4207-976d-343529f495c6\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"? Verifying lockfile against supply-chain policies (161 entries)...\\nPackages are hard linked from the content-addressable store to the virtual store.\\n  Content-addressable store is at: /root/.local/share/pnpm/store/v11\\n  Virtual store is at:             node_modules/.pnpm\\nDownloading @rolldown/binding-linux-x64-gnu@1.3.4: 0.00 B/9.44 MB\\n✓ Lockfile passes supply-chain policies (161 entries in 1.1s)\\nLockfile is up to date, resolution step is skipped\\nPackages: +134\\n++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\\nProgress: resolved 134, reused 0, downloaded 134, added 134, done\\n\\ndevDependencies:\\n+ @eslint/js 10.0.1\\n+ @types/node 26.6.11\\n+ @types/ws 8.18.2\\n+ eslint 10.16.0\\n+ g[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/history-deps-1",
+            "start": "2026-12-03T15:38:23.752Z",
+            "end": "2026-12-03T15:38:23.763Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.752Z",
+                    "end": "2026-12-03T15:38:23.763Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/web-install-1",
+            "start": "2026-12-03T15:38:23.761Z",
+            "end": "2026-12-03T15:38:23.771Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.761Z",
+                    "end": "2026-12-03T15:38:23.771Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/moderation-deps-1",
+            "start": "2026-12-03T15:38:23.770Z",
+            "end": "2026-12-03T15:38:23.778Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.770Z",
+                    "end": "2026-12-03T15:38:23.778Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/history-static-1",
+            "start": "2026-12-03T15:38:23.772Z",
+            "end": "2026-12-03T15:38:23.782Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.772Z",
+                    "end": "2026-12-03T15:38:23.782Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312303835",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/history-test-1",
+            "start": "2026-12-03T15:38:23.772Z",
+            "end": "2026-12-03T15:38:23.782Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.772Z",
+                    "end": "2026-12-03T15:38:23.782Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312303835",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/web-static-1",
+            "start": "2026-12-03T15:38:23.780Z",
+            "end": "2026-12-03T15:38:23.788Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.780Z",
+                    "end": "2026-12-03T15:38:23.788Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312303846",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/web-test-1",
+            "start": "2026-12-03T15:38:23.780Z",
+            "end": "2026-12-03T15:38:23.788Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.780Z",
+                    "end": "2026-12-03T15:38:23.788Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312303846",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/web-build-1",
+            "start": "2026-12-03T15:38:23.780Z",
+            "end": "2026-12-03T15:38:23.788Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.780Z",
+                    "end": "2026-12-03T15:38:23.788Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312303846",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/moderation-static-1",
+            "start": "2026-12-03T15:38:23.785Z",
+            "end": "2026-12-03T15:38:23.793Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.785Z",
+                    "end": "2026-12-03T15:38:23.793Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312303862",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/moderation-test-1",
+            "start": "2026-12-03T15:38:23.785Z",
+            "end": "2026-12-03T15:38:23.793Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.785Z",
+                    "end": "2026-12-03T15:38:23.793Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312303862",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/history-static-1",
+            "start": "2026-12-03T15:38:23.789Z",
+            "end": "2026-12-03T15:38:25.056Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.789Z",
+                    "end": "2026-12-03T15:38:25.056Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144362207448,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144362207448\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "history-static-1",
+            "start": "2026-12-03T15:38:23.789Z",
+            "end": "2026-12-03T15:38:24.086Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.789Z",
+                    "end": "2026-12-03T15:38:24.086Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"\",\"truncated\":false},\"cached\":true}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/history-test-1",
+            "start": "2026-12-03T15:38:23.789Z",
+            "end": "2026-12-03T15:38:25.259Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.789Z",
+                    "end": "2026-12-03T15:38:25.259Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144362207466,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144362207466\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "history-test-1",
+            "start": "2026-12-03T15:38:23.789Z",
+            "end": "2026-12-03T15:38:58.365Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.789Z",
+                    "end": "2026-12-03T15:38:58.365Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"?   \\tgithub.com/compose-chat/compose-chat/services/history/cmd/history\\t[no test files]\\nok  \\tgithub.com/compose-chat/compose-chat/services/history/internal/api\\t1.058s\\nok  \\tgithub.com/compose-chat/compose-chat/services/history/internal/config\\t1.014s\\nok  \\tgithub.com/compose-chat/compose-chat/services/history/internal/cursor\\t1.018s\\nok  \\tgithub.com/compose-chat/compose-chat/services/history/internal/model\\t1.012s\\n?   \\tgithub.com/compose-chat/compose-chat/services/history/internal/store\\t[no test files]\\nok  \\tgithub.com/compose-chat/compose-chat/services/history/internal/stream\\t1.014s\\n1/u users_channels (15.209649ms)\\n2/u messages (27.026838ms)\\n?   \\tgithub.com/compose-chat/compose-chat/services/history/cmd/history\\t[no test files]\\nok  \\tgithub.com/compose-chat/compose-chat/services/history/internal/api\\t1.062s\\nok  \\tgithub.com/compose-chat/compose-chat/services/history/internal/config\\t1.013s\\nok  \\tgithub.com/compose-chat/compose-chat/services/histor[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/web-static-1",
+            "start": "2026-12-03T15:38:23.793Z",
+            "end": "2026-12-03T15:38:25.139Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.793Z",
+                    "end": "2026-12-03T15:38:25.139Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361755230,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361755230\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "web-static-1",
+            "start": "2026-12-03T15:38:23.793Z",
+            "end": "2026-12-03T15:38:24.106Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.793Z",
+                    "end": "2026-12-03T15:38:24.106Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"$ eslint .\\n$ prettier --check .\\nChecking formatting...\\nAll matched files use Prettier code style!\\n$ tsc --noEmit\\n\",\"truncated\":false},\"cached\":true}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/web-test-1",
+            "start": "2026-12-03T15:38:23.793Z",
+            "end": "2026-12-03T15:38:25.453Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.793Z",
+                    "end": "2026-12-03T15:38:25.453Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361755575,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361755575\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "web-test-1",
+            "start": "2026-12-03T15:38:23.793Z",
+            "end": "2026-12-03T15:38:28.824Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.793Z",
+                    "end": "2026-12-03T15:38:28.824Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"$ vitest run\\n\\n RUN  v5.1.2 /workspace/repo/services/web\\n\\n ✓ src/socket.test.ts (5 tests) 6ms\\n ✓ src/state.test.ts (11 tests) 19ms\\n ✓ src/components/Login.test.tsx (3 tests) 144ms\\n ✓ src/api.test.ts (4 tests) 10ms\\n\\n Test Files  4 passed (4)\\n      Tests  23 passed (23)\\n   Start at  15:38:27\\n   Duration  1.33s (environment 81%, tests 7%, import 7%, transform 5%, worker 1%)\\n\\n\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/web-build-1",
+            "start": "2026-12-03T15:38:23.793Z",
+            "end": "2026-12-03T15:38:25.120Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.793Z",
+                    "end": "2026-12-03T15:38:25.120Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361756671,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361756671\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "web-build-1",
+            "start": "2026-12-03T15:38:23.793Z",
+            "end": "2026-12-03T15:38:24.174Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.793Z",
+                    "end": "2026-12-03T15:38:24.174Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"$ tsc --noEmit && vite build\\nvite v8.4.1 building client environment for production...\\ntransforming...\\n✓ 24 modules transformed.\\nrendering chunks...\\ncomputing gzip size...\\ndist/index.html                   0.39 kB │ gzip:  0.26 kB\\ndist/assets/index-DYqAGgv2.css    1.06 kB │ gzip:  0.53 kB\\ndist/assets/index-COTkXuk3.js   231.26 kB │ gzip: 72.55 kB\\n\\n✓ built in 191ms\\n\",\"truncated\":false},\"cached\":true}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/moderation-static-1",
+            "start": "2026-12-03T15:38:23.797Z",
+            "end": "2026-12-03T15:38:25.668Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.797Z",
+                    "end": "2026-12-03T15:38:25.668Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144357702467,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144357702467\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "moderation-static-1",
+            "start": "2026-12-03T15:38:23.797Z",
+            "end": "2026-12-03T15:38:24.099Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.797Z",
+                    "end": "2026-12-03T15:38:24.099Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"   Building moderation @ file:///workspace/repo/services/moderation\\n      Built moderation @ file:///workspace/repo/services/moderation\\nPrepared 1 package in 855ms\\nInstalled 1 package in 2ms\\n + moderation==0.1.0 (from file:///workspace/repo/services/moderation)\\nAll checks passed!\\n21 files already formatted\\nSuccess: no issues found in 20 source files\\n\",\"truncated\":false},\"cached\":true}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/moderation-test-1",
+            "start": "2026-12-03T15:38:23.797Z",
+            "end": "2026-12-03T15:38:25.420Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.797Z",
+                    "end": "2026-12-03T15:38:25.420Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144357703112,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144357703112\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "moderation-test-1",
+            "start": "2026-12-03T15:38:23.797Z",
+            "end": "2026-12-03T15:38:30.858Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.797Z",
+                    "end": "2026-12-03T15:38:30.858Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"   Building moderation @ file:///workspace/repo/services/moderation\\n      Built moderation @ file:///workspace/repo/services/moderation\\nPrepared 1 package in 724ms\\nInstalled 1 package in 1ms\\n + moderation==0.1.0 (from file:///workspace/repo/services/moderation)\\n============================= test session starts ==============================\\nplatform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0\\nrootdir: /workspace/repo/services/moderation\\nconfigfile: pyproject.toml\\ntestpaths: tests\\nplugins: anyio-4.16.0\\ncollected 78 items\\n\\ntests/test_api.py ............                                           [ 15%]\\ntests/test_engine.py .......                                             [ 24%]\\ntests/test_links.py ..............                                       [ 42%]\\ntests/test_profanity.py ......................                           [ 70%]\\ntests/test_rules.py ............                                         [ 85%]\\ntests/test_spam.py ..........[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/gateway-install-1",
+            "start": "2026-12-03T15:38:23.802Z",
+            "end": "2026-12-03T15:38:23.815Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.802Z",
+                    "end": "2026-12-03T15:38:23.815Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/gateway-static-1",
+            "start": "2026-12-03T15:38:23.831Z",
+            "end": "2026-12-03T15:38:23.841Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.831Z",
+                    "end": "2026-12-03T15:38:23.841Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312303935",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/gateway-test-1",
+            "start": "2026-12-03T15:38:23.831Z",
+            "end": "2026-12-03T15:38:23.843Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.831Z",
+                    "end": "2026-12-03T15:38:23.843Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312303937",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/gateway-build-1",
+            "start": "2026-12-03T15:38:23.831Z",
+            "end": "2026-12-03T15:38:23.844Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.831Z",
+                    "end": "2026-12-03T15:38:23.844Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312303939",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/e2e-install-1",
+            "start": "2026-12-03T15:38:23.849Z",
+            "end": "2026-12-03T15:38:23.857Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.849Z",
+                    "end": "2026-12-03T15:38:23.857Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/gateway-static-1",
+            "start": "2026-12-03T15:38:23.851Z",
+            "end": "2026-12-03T15:38:25.549Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.851Z",
+                    "end": "2026-12-03T15:38:25.549Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361758224,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361758224\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "gateway-static-1",
+            "start": "2026-12-03T15:38:23.851Z",
+            "end": "2026-12-03T15:38:24.191Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.851Z",
+                    "end": "2026-12-03T15:38:24.191Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"$ eslint .\\n$ prettier --check .\\nChecking formatting...\\nAll matched files use Prettier code style!\\n$ tsc --noEmit\\n\",\"truncated\":false},\"cached\":true}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/gateway-test-1",
+            "start": "2026-12-03T15:38:23.853Z",
+            "end": "2026-12-03T15:38:25.616Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.853Z",
+                    "end": "2026-12-03T15:38:25.616Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361757974,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361757974\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "gateway-test-1",
+            "start": "2026-12-03T15:38:23.853Z",
+            "end": "2026-12-03T15:38:36.594Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.853Z",
+                    "end": "2026-12-03T15:38:36.594Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"$ vitest run --project unit\\n\\n RUN  v5.1.2 /workspace/repo/services/gateway\\n\\n ✓ |unit| test/unit/channel-routes.test.ts (9 tests) 2317ms\\n   ✓ channel routes (9)\\n     ✓ creates a channel owned by the creator 400ms\\n     ✓ lets owners invite to private channels 311ms\\n ✓ |unit| test/unit/clients.test.ts (7 tests) 322ms\\n ✓ |unit| test/unit/hub.test.ts (8 tests) 8ms\\n ✓ |unit| test/unit/message-routes.test.ts (14 tests) 3721ms\\n   ✓ sending over REST (5)\\n     ✓ stores the message and fans it out 340ms\\n     ✓ rejects non-members and bad bodies 391ms\\n   ✓ fail-open moderation (1)\\n     ✓ lets messages through unmoderated 323ms\\n   ✓ edits, deletes and reactions (4)\\n     ✓ hides messages in channels you cannot see 332ms\\n ✓ |unit| test/unit/auth.test.ts (8 tests) 236ms\\n ✓ |unit| test/unit/config.test.ts (4 tests) 9ms\\n ✓ |unit| test/unit/auth-routes.test.ts (10 tests) 1528ms\\n   ✓ auth routes (10)\\n     ✓ logs in with the right password only 504ms\\n     ✓ rate li[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/gateway-build-1",
+            "start": "2026-12-03T15:38:23.853Z",
+            "end": "2026-12-03T15:38:25.621Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.853Z",
+                    "end": "2026-12-03T15:38:25.621Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361764467,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361764467\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "gateway-build-1",
+            "start": "2026-12-03T15:38:23.853Z",
+            "end": "2026-12-03T15:38:24.190Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.853Z",
+                    "end": "2026-12-03T15:38:24.190Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"$ tsc -p tsconfig.build.json\\n\",\"truncated\":false},\"cached\":true}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/e2e-1",
+            "start": "2026-12-03T15:38:23.872Z",
+            "end": "2026-12-03T15:38:23.887Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.872Z",
+                    "end": "2026-12-03T15:38:23.887Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312303996",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/e2e-1",
+            "start": "2026-12-03T15:38:23.902Z",
+            "end": "2026-12-03T15:38:25.697Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.902Z",
+                    "end": "2026-12-03T15:38:25.697Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361666636,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361666636\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "e2e-1",
+            "start": "2026-12-03T15:38:23.902Z",
+            "end": "2026-12-03T15:39:47.528Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:23.902Z",
+                    "end": "2026-12-03T15:39:47.528Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "30 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"4-musl@1.3.4: 0.00 B/9.41 MB\\n#50 0.820 Packages are copied from the content-addressable store to the virtual store.\\n#50 0.820   Content-addressable store is at: /root/.local/share/pnpm/store/v11\\n#50 0.820   Virtual store is at:             node_modules/.pnpm\\n#50 1.874 Progress: resolved 216, reused 0, downloaded 36, added 34\\n#50 2.001 ✓ Lockfile passes supply-chain policies (268 entries in 1.6s)\\n#50 2.001 Lockfile is up to date, resolution step is skipped\\n#50 3.023 Progress: resolved 216, reused 0, downloaded 108, added 56\\n#50 4.027 Progress: resolved 216, reused 0, downloaded 216, added 75\\n#50 5.048 Progress: resolved 216, reused 0, downloaded 216, added 145\\n#50 6.050 Progress: resolved 216, reused 0, downloaded 216, added 204\\n#50 6.498 Packages: +216\\n#50 6.498 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\\n#50 6.733 Progress: resolved 216, reused 0, downloaded 216, added 216, done\\n#50 6.761 \\n#50 6.761 dependencies:\\n[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/history-static-1",
+            "start": "2026-12-03T15:38:24.100Z",
+            "end": "2026-12-03T15:38:24.111Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:24.100Z",
+                    "end": "2026-12-03T15:38:24.111Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/moderation-static-1",
+            "start": "2026-12-03T15:38:24.110Z",
+            "end": "2026-12-03T15:38:24.120Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:24.110Z",
+                    "end": "2026-12-03T15:38:24.120Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/web-static-1",
+            "start": "2026-12-03T15:38:24.119Z",
+            "end": "2026-12-03T15:38:24.130Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:24.119Z",
+                    "end": "2026-12-03T15:38:24.130Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/web-build-1",
+            "start": "2026-12-03T15:38:24.190Z",
+            "end": "2026-12-03T15:38:24.201Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:24.190Z",
+                    "end": "2026-12-03T15:38:24.201Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/gateway-build-1",
+            "start": "2026-12-03T15:38:24.203Z",
+            "end": "2026-12-03T15:38:24.214Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:24.203Z",
+                    "end": "2026-12-03T15:38:24.214Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/gateway-static-1",
+            "start": "2026-12-03T15:38:24.205Z",
+            "end": "2026-12-03T15:38:24.217Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:24.205Z",
+                    "end": "2026-12-03T15:38:24.217Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/web-install-1",
+            "start": "2026-12-03T15:38:24.603Z",
+            "end": "2026-12-03T15:38:25.741Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:24.603Z",
+                    "end": "2026-12-03T15:38:25.741Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"+ jsdom 31.0.1\\n+ prettier 3.10.1\\n+ typescript 6.0.3\\n+ typescript-eslint 8.74.0\\n+ vite 8.4.1\\n+ vitest 5.1.2\\n\\nDone in 2s using pnpm v12.21.0\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/gateway-install-1",
+            "start": "2026-12-03T15:38:24.649Z",
+            "end": "2026-12-03T15:38:26.357Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:24.649Z",
+                    "end": "2026-12-03T15:38:26.357Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"+ prettier 3.10.1\\n+ tsx 4.23.15\\n+ typescript 6.0.3\\n+ typescript-eslint 8.74.0\\n+ vitest 5.1.2\\n+ ws 8.23.1\\n\\nDone in 1.8s using pnpm v12.21.0\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/moderation-deps-1",
+            "start": "2026-12-03T15:38:24.650Z",
+            "end": "2026-12-03T15:38:26.071Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:24.650Z",
+                    "end": "2026-12-03T15:38:26.071Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\" + starlette==1.10.0\\n + truststore==0.10.5\\n + typing-extensions==4.16.0\\n + typing-inspection==0.4.5\\n + uvicorn==0.55.0\\n + uvloop==0.23.0\\n + watchfiles==1.3.0\\n + websockets==17.4\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/history-static-1",
+            "start": "2026-12-03T15:38:25.071Z",
+            "end": "2026-12-03T15:38:26.157Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:25.071Z",
+                    "end": "2026-12-03T15:38:26.157Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/web-build-1",
+            "start": "2026-12-03T15:38:25.133Z",
+            "end": "2026-12-03T15:38:26.285Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:25.133Z",
+                    "end": "2026-12-03T15:38:26.285Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"✓ 24 modules transformed.\\nrendering chunks...\\ncomputing gzip size...\\ndist/index.html                   0.39 kB │ gzip:  0.26 kB\\ndist/assets/index-DYqAGgv2.css    1.06 kB │ gzip:  0.53 kB\\ndist/assets/index-COTkXuk3.js   231.26 kB │ gzip: 72.55 kB\\n\\n✓ built in 191ms\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/history-deps-1",
+            "start": "2026-12-03T15:38:25.133Z",
+            "end": "2026-12-03T15:38:26.203Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:25.133Z",
+                    "end": "2026-12-03T15:38:26.203Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"70M\\t/workspace/gomod\\n762M\\t/workspace/gocache\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/web-static-1",
+            "start": "2026-12-03T15:38:25.154Z",
+            "end": "2026-12-03T15:38:26.208Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:25.154Z",
+                    "end": "2026-12-03T15:38:26.208Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"$ eslint .\\n$ prettier --check .\\nChecking formatting...\\nAll matched files use Prettier code style!\\n$ tsc --noEmit\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/e2e-install-1",
+            "start": "2026-12-03T15:38:25.261Z",
+            "end": "2026-12-03T15:38:26.309Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:25.261Z",
+                    "end": "2026-12-03T15:38:26.309Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":1,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"+ globals 17.15.0\\n+ prettier 3.10.1\\n+ typescript 6.0.3\\n+ typescript-eslint 8.74.0\\n+ vitest 5.1.2\\n+ ws 8.23.1\\n\\nDone in 1.5s using pnpm v12.21.0\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/gateway-static-1",
+            "start": "2026-12-03T15:38:25.565Z",
+            "end": "2026-12-03T15:38:26.704Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:25.565Z",
+                    "end": "2026-12-03T15:38:26.704Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"$ eslint .\\n$ prettier --check .\\nChecking formatting...\\nAll matched files use Prettier code style!\\n$ tsc --noEmit\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/gateway-build-1",
+            "start": "2026-12-03T15:38:25.634Z",
+            "end": "2026-12-03T15:38:26.794Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:25.634Z",
+                    "end": "2026-12-03T15:38:26.794Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"$ tsc -p tsconfig.build.json\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/moderation-static-1",
+            "start": "2026-12-03T15:38:25.682Z",
+            "end": "2026-12-03T15:38:27.349Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:25.682Z",
+                    "end": "2026-12-03T15:38:27.349Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"   Building moderation @ file:///workspace/repo/services/moderation\\n      Built moderation @ file:///workspace/repo/services/moderation\\nPrepared 1 package in 855ms\\nInstalled 1 package in 2ms\\n + moderation==0.1.0 (from file:///workspace/repo/services/moderation)\\nAll checks passed!\\n21 files already formatted\\nSuccess: no issues found in 20 source files\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/web-install-1",
+            "start": "2026-12-03T15:38:25.756Z",
+            "end": "2026-12-03T15:38:26.979Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:25.756Z",
+                    "end": "2026-12-03T15:38:26.979Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361486131,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361486131\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/moderation-deps-1",
+            "start": "2026-12-03T15:38:26.086Z",
+            "end": "2026-12-03T15:38:27.294Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:26.086Z",
+                    "end": "2026-12-03T15:38:27.294Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144357592879,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144357592879\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/history-static-1",
+            "start": "2026-12-03T15:38:26.171Z",
+            "end": "2026-12-03T15:38:27.345Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:26.171Z",
+                    "end": "2026-12-03T15:38:27.345Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144362207448,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144362207448\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/history-deps-1",
+            "start": "2026-12-03T15:38:26.216Z",
+            "end": "2026-12-03T15:38:27.340Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:26.216Z",
+                    "end": "2026-12-03T15:38:27.340Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144357588049,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144357588049\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/web-static-1",
+            "start": "2026-12-03T15:38:26.220Z",
+            "end": "2026-12-03T15:38:27.293Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:26.220Z",
+                    "end": "2026-12-03T15:38:27.293Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361755230,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361755230\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/web-build-1",
+            "start": "2026-12-03T15:38:26.300Z",
+            "end": "2026-12-03T15:38:27.579Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:26.300Z",
+                    "end": "2026-12-03T15:38:27.579Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361756671,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361756671\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/e2e-install-1",
+            "start": "2026-12-03T15:38:26.324Z",
+            "end": "2026-12-03T15:38:27.847Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:26.324Z",
+                    "end": "2026-12-03T15:38:27.847Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361486491,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361486491\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/gateway-install-1",
+            "start": "2026-12-03T15:38:26.373Z",
+            "end": "2026-12-03T15:38:27.585Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:26.373Z",
+                    "end": "2026-12-03T15:38:27.585Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361486903,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361486903\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/gateway-static-1",
+            "start": "2026-12-03T15:38:26.718Z",
+            "end": "2026-12-03T15:38:27.865Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:26.718Z",
+                    "end": "2026-12-03T15:38:27.865Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361758224,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361758224\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/gateway-build-1",
+            "start": "2026-12-03T15:38:26.808Z",
+            "end": "2026-12-03T15:38:27.971Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:26.808Z",
+                    "end": "2026-12-03T15:38:27.971Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144361764467,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144361764467\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/moderation-static-1",
+            "start": "2026-12-03T15:38:27.363Z",
+            "end": "2026-12-03T15:38:28.488Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:27.363Z",
+                    "end": "2026-12-03T15:38:28.488Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144357702467,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144357702467\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/web-test-1",
+            "start": "2026-12-03T15:38:28.837Z",
+            "end": "2026-12-03T15:38:28.851Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:28.837Z",
+                    "end": "2026-12-03T15:38:28.851Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "5",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/web-test-1",
+            "start": "2026-12-03T15:38:28.864Z",
+            "end": "2026-12-03T15:38:30.040Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:28.864Z",
+                    "end": "2026-12-03T15:38:30.040Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":5,\"exitCode\":0,\"why\":\"\",\"tail\":\" ✓ src/state.test.ts (11 tests) 19ms\\n ✓ src/components/Login.test.tsx (3 tests) 144ms\\n ✓ src/api.test.ts (4 tests) 10ms\\n\\n Test Files  4 passed (4)\\n      Tests  23 passed (23)\\n   Start at  15:38:27\\n   Duration  1.33s (environment 81%, tests 7%, import 7%, transform 5%, worker 1%)\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/moderation-test-1",
+            "start": "2026-12-03T15:38:30.873Z",
+            "end": "2026-12-03T15:38:30.886Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:30.873Z",
+                    "end": "2026-12-03T15:38:30.886Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "7",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/moderation-test-1",
+            "start": "2026-12-03T15:38:30.900Z",
+            "end": "2026-12-03T15:38:32.165Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:30.900Z",
+                    "end": "2026-12-03T15:38:32.165Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":7,\"exitCode\":0,\"why\":\"\",\"tail\":\"            [ 15%]\\ntests/test_engine.py .......                                             [ 24%]\\ntests/test_links.py ..............                                       [ 42%]\\ntests/test_profanity.py ......................                           [ 70%]\\ntests/test_rules.py ............                                         [ 85%]\\ntests/test_spam.py ...........                                           [100%]\\n\\n============================== 78 passed in 0.54s ==============================\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/gateway-test-1",
+            "start": "2026-12-03T15:38:36.609Z",
+            "end": "2026-12-03T15:38:36.622Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:36.609Z",
+                    "end": "2026-12-03T15:38:36.622Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "13",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/gateway-test-1",
+            "start": "2026-12-03T15:38:36.636Z",
+            "end": "2026-12-03T15:38:38.059Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:36.636Z",
+                    "end": "2026-12-03T15:38:38.059Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":13,\"exitCode\":0,\"why\":\"\",\"tail\":\"\\n ✓ |integration| test/integration/pg-repos.test.ts (8 tests) 65ms\\n ✓ |integration| test/integration/redis.test.ts (7 tests) 291ms\\n\\n Test Files  2 passed (2)\\n      Tests  15 passed (15)\\n   Start at  15:38:35\\n   Duration  559ms (tests 55%, import 25%, transform 19%, worker 1%)\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/history-test-1",
+            "start": "2026-12-03T15:38:58.391Z",
+            "end": "2026-12-03T15:38:58.405Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:58.391Z",
+                    "end": "2026-12-03T15:38:58.405Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "35",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/history-test-1",
+            "start": "2026-12-03T15:38:58.419Z",
+            "end": "2026-12-03T15:38:59.707Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:38:58.419Z",
+                    "end": "2026-12-03T15:38:59.707Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":35,\"exitCode\":0,\"why\":\"\",\"tail\":\"s\\nok  \\tgithub.com/compose-chat/compose-chat/services/history/internal/config\\t1.013s\\nok  \\tgithub.com/compose-chat/compose-chat/services/history/internal/cursor\\t1.011s\\nok  \\tgithub.com/compose-chat/compose-chat/services/history/internal/model\\t1.012s\\nok  \\tgithub.com/compose-chat/compose-chat/services/history/internal/store\\t1.262s\\nok  \\tgithub.com/compose-chat/compose-chat/services/history/internal/stream\\t1.420s\\n?   \\tgithub.com/compose-chat/compose-chat/services/history/internal/testdb\\t[no test files]\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/e2e-1",
+            "start": "2026-12-03T15:39:47.543Z",
+            "end": "2026-12-03T15:39:47.556Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:39:47.543Z",
+                    "end": "2026-12-03T15:39:47.556Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "84",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/e2e-1",
+            "start": "2026-12-03T15:39:47.569Z",
+            "end": "2026-12-03T15:39:49.433Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:39:47.569Z",
+                    "end": "2026-12-03T15:39:49.433Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":84,\"exitCode\":0,\"why\":\"\",\"tail\":\" ✓ tests/auth.e2e.test.ts (3 tests) 655ms\\n   ✓ register and login (3)\\n     ✓ rejects bad credentials and duplicate usernames 363ms\\n\\n Test Files  7 passed (7)\\n      Tests  17 passed (17)\\n   Start at  15:39:43\\n   Duration  2.23s (tests 94%, import 4%, transform 2%, worker 1%)\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/summary-1",
+            "start": "2026-12-03T15:39:47.569Z",
+            "end": "2026-12-03T15:39:47.582Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:39:47.569Z",
+                    "end": "2026-12-03T15:39:47.582Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "100",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/summary-1",
+            "start": "2026-12-03T15:39:47.596Z",
+            "end": "2026-12-03T15:39:49.539Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:39:47.596Z",
+                    "end": "2026-12-03T15:39:49.539Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144346925171,\"url\":\"https://github.com/tomashobza/synth-compose-chat/runs/144346925171\"}",
+            "success": true,
+            "type": "step"
+        }
+    ]
+}

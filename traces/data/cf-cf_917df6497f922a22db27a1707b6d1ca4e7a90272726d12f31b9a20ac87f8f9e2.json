@@ -1,0 +1,1020 @@
+{
+    "id": "cf_917df6497f922a22db27a1707b6d1ca4e7a90272726d12f31b9a20ac87f8f9e2",
+    "params": {
+        "sha": "330fbc1e5b9e56d52929a57c02a69d9f4f22a7fc"
+    },
+    "trigger": {
+        "source": "api"
+    },
+    "versionId": "9e0946e2-7a13-45a2-98e1-064616791ec9",
+    "queued": "2026-12-03T15:08:37.662Z",
+    "start": "2026-12-03T15:08:55.900Z",
+    "end": "2026-12-03T15:09:36.494Z",
+    "success": true,
+    "error": null,
+    "output": {
+        "conclusion": "passed",
+        "sha": "330fbc1e5b9e56d52929a57c02a69d9f4f22a7fc",
+        "installCached": null,
+        "steps": [
+            {
+                "name": "cf/manifests",
+                "result": "passed",
+                "seconds": 4
+            },
+            {
+                "name": "cf/install",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/static",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/build",
+                "result": "passed",
+                "seconds": 1,
+                "cached": true
+            },
+            {
+                "name": "cf/test",
+                "result": "passed",
+                "seconds": 26
+            },
+            {
+                "name": "cf/e2e",
+                "result": "passed",
+                "seconds": 26
+            }
+        ]
+    },
+    "rollback": null,
+    "status": "complete",
+    "step_count": 40,
+    "steps": [
+        {
+            "name": "resolve commit-1",
+            "start": "2026-12-03T15:08:56.137Z",
+            "end": "2026-12-03T15:08:56.181Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:08:56.137Z",
+                    "end": "2026-12-03T15:08:56.181Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "330fbc1e5b9e56d52929a57c02a69d9f4f22a7fc",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/summary-1",
+            "start": "2026-12-03T15:08:56.224Z",
+            "end": "2026-12-03T15:08:56.266Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:08:56.224Z",
+                    "end": "2026-12-03T15:08:56.266Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310536278",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/summary-1",
+            "start": "2026-12-03T15:08:56.311Z",
+            "end": "2026-12-03T15:08:59.458Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:08:56.311Z",
+                    "end": "2026-12-03T15:08:59.458Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144342769842,\"url\":\"https://github.com/tomashobza/synth-cf-ticketing/runs/144342769842\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "download code-1",
+            "start": "2026-12-03T15:08:57.410Z",
+            "end": "2026-12-03T15:09:04.160Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:08:57.410Z",
+                    "end": "2026-12-03T15:09:04.160Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 3,
+                    "delay": "5 seconds",
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"outputs\":{\"repo\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo\",\"hash\":\"8d3c4c727f2866373207decb8ddd768da61df6ef579e165bdba881b22cc1ebbe\",\"expiresAt\":1796915342311,\"data\":{\"ref\":\"101dd06b-eb7f-4eb0-9e8e-a4d26597403a\",\"file\":null}},\"deps\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/deps\",\"hash\":\"a1794ba2c06a6cadaa5822e53d15b2113bbe0c7d3bf83271b3d94dd1334100d0\",\"expiresAt\":1796915344059,\"data\":{\"ref\":\"6e562160-3efd-4df9-988d-e8775ca95236\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/manifests-1",
+            "start": "2026-12-03T15:09:04.204Z",
+            "end": "2026-12-03T15:09:04.248Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:04.204Z",
+                    "end": "2026-12-03T15:09:04.248Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310544252",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/manifests-1",
+            "start": "2026-12-03T15:09:04.292Z",
+            "end": "2026-12-03T15:09:05.540Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:04.292Z",
+                    "end": "2026-12-03T15:09:05.540Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144349907288,\"url\":\"https://github.com/tomashobza/synth-cf-ticketing/runs/144349907288\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "manifests-1",
+            "start": "2026-12-03T15:09:04.292Z",
+            "end": "2026-12-03T15:09:07.892Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:04.292Z",
+                    "end": "2026-12-03T15:09:07.892Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{\"deps\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/deps\",\"hash\":\"fa7637cd9473b29d64001931ceaad1ae25578ed6abe959b27a48e8498be0076c\",\"expiresAt\":1796915347795,\"data\":{\"ref\":\"2648258b-e6a4-48ba-80ca-4738223d91a5\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/manifests-1",
+            "start": "2026-12-03T15:09:07.937Z",
+            "end": "2026-12-03T15:09:07.980Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:07.937Z",
+                    "end": "2026-12-03T15:09:07.980Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "4",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/manifests-1",
+            "start": "2026-12-03T15:09:08.025Z",
+            "end": "2026-12-03T15:09:10.220Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:08.025Z",
+                    "end": "2026-12-03T15:09:10.220Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":4,\"exitCode\":0,\"why\":\"\",\"tail\":\"\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/install-1",
+            "start": "2026-12-03T15:09:08.025Z",
+            "end": "2026-12-03T15:09:08.070Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:08.025Z",
+                    "end": "2026-12-03T15:09:08.070Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310548083",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/install-1",
+            "start": "2026-12-03T15:09:08.115Z",
+            "end": "2026-12-03T15:09:10.417Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:08.115Z",
+                    "end": "2026-12-03T15:09:10.417Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144342864905,\"url\":\"https://github.com/tomashobza/synth-cf-ticketing/runs/144342864905\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "install-1",
+            "start": "2026-12-03T15:09:08.115Z",
+            "end": "2026-12-03T15:09:08.468Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:08.115Z",
+                    "end": "2026-12-03T15:09:08.468Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{\"m0\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/deps/node_modules\",\"hash\":\"7a26049a274c43de489c07f72ef86b7b95eee0c05cf6b3104f1fa252cd4cf141\",\"expiresAt\":1796915225646,\"data\":{\"ref\":\"3481a101-168e-49ba-b458-877e07a6bf77\",\"file\":null}},\"m1\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/deps/apps/api/node_modules\",\"hash\":\"160b764708b76071e9ba31606e83132df9b3bed9d898db6c409d501b40200f9e\",\"expiresAt\":1796915227154,\"data\":{\"ref\":\"61fac845-aac0-484e-87e7-293289015913\",\"file\":null}},\"m2\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/deps/apps/notifications/node_modules\",\"hash\":\"160b764708b76071e9ba31606e83132df9b3bed9d898db6c409d501b40200f9e\",\"expiresAt\":1796915228756,\"data\":{\"ref\":\"cd18da9d-a185-416d-8e20-f2925df0d3dd\",\"file\":null}},\"m3\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/deps/apps/web/node_modules\",\"hash\":\"6052828c5f45dd1bdcf8a06c75816c28bb8a1d904ef0d6ba457a01df559b1bac\",\"expiresAt\":1796915230185,\"data\":{\"ref\":\"1d272946-1a1a-4480-8348-86082e8640ea\",\"file\":null}}[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/install-1",
+            "start": "2026-12-03T15:09:08.515Z",
+            "end": "2026-12-03T15:09:08.559Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:08.515Z",
+                    "end": "2026-12-03T15:09:08.559Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/static-1",
+            "start": "2026-12-03T15:09:08.604Z",
+            "end": "2026-12-03T15:09:08.638Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:08.604Z",
+                    "end": "2026-12-03T15:09:08.638Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310548660",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/test-1",
+            "start": "2026-12-03T15:09:08.604Z",
+            "end": "2026-12-03T15:09:08.642Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:08.604Z",
+                    "end": "2026-12-03T15:09:08.642Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310548665",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/e2e-1",
+            "start": "2026-12-03T15:09:08.604Z",
+            "end": "2026-12-03T15:09:08.645Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:08.604Z",
+                    "end": "2026-12-03T15:09:08.645Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310548669",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/build-1",
+            "start": "2026-12-03T15:09:08.604Z",
+            "end": "2026-12-03T15:09:08.646Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:08.604Z",
+                    "end": "2026-12-03T15:09:08.646Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310548671",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/static-1",
+            "start": "2026-12-03T15:09:08.683Z",
+            "end": "2026-12-03T15:09:10.412Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:08.683Z",
+                    "end": "2026-12-03T15:09:10.412Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144353457053,\"url\":\"https://github.com/tomashobza/synth-cf-ticketing/runs/144353457053\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "static-1",
+            "start": "2026-12-03T15:09:08.683Z",
+            "end": "2026-12-03T15:09:09.043Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:08.683Z",
+                    "end": "2026-12-03T15:09:09.043Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"$ biome lint .\\nChecked 123 files in 77ms. No fixes applied.\\n$ biome format .\\nChecked 122 files in 44ms. No fixes applied.\\n$ pnpm -r --parallel typecheck && tsc --noEmit -p tsconfig.json\\napps/api typecheck$ tsc --noEmit\\napps/web typecheck$ tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.worker.json\\npackages/shared typecheck$ tsc --noEmit\\napps/notifications typecheck$ tsc --noEmit\\napps/notifications typecheck: Done\\npackages/shared typecheck: Done\\napps/web typecheck: Done\\napps/api typecheck: Done\\n$ pnpm -r types:check\\napps/notifications types:check$ wrangler types --include-runtime=false --check\\napps/web types:check$ wrangler types --include-runtime=false --check\\napps/api types:check$ wrangler types --include-runtime=false --check\\napps/web types:check: \\napps/web types:check:  ⛅️ wrangler 4.170.0\\napps/web types:check: ────────────────────\\napps/notifications types:check: \\napps/notifications types:check:  ⛅️ wrangler 4.170.0\\napps/notificatio[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/test-1",
+            "start": "2026-12-03T15:09:08.685Z",
+            "end": "2026-12-03T15:09:10.659Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:08.685Z",
+                    "end": "2026-12-03T15:09:10.659Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144343155861,\"url\":\"https://github.com/tomashobza/synth-cf-ticketing/runs/144343155861\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "test-1",
+            "start": "2026-12-03T15:09:08.685Z",
+            "end": "2026-12-03T15:09:34.463Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:08.685Z",
+                    "end": "2026-12-03T15:09:34.463Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "20 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\" /workspace/repo/apps/web\\napps/web test:unit: \\napps/notifications test:unit: \\napps/notifications test:unit:  RUN  v5.1.2 /workspace/repo/apps/notifications\\napps/notifications test:unit: \\napps/api test:unit:  ✓ |api-unit| test/unit/fake-payments.test.ts (8 tests) 27ms\\napps/api test:unit:  ✓ |api-unit| test/unit/helpers.test.ts (11 tests) 33ms\\napps/api test:unit: \\napps/api test:unit:  Test Files  2 passed (2)\\napps/api test:unit:       Tests  19 passed (19)\\napps/api test:unit:    Start at  15:09:17\\napps/api test:unit:    Duration  632ms (transform 60%, import 27%, tests 10%, worker 2%)\\napps/api test:unit: \\napps/api test:unit: Done\\napps/notifications test:unit:  ✓ |notifications-unit| test/unit/templates.test.ts (8 tests) 32ms\\napps/notifications test:unit: \\napps/notifications test:unit:  Test Files  1 passed (1)\\napps/notifications test:unit:       Tests  8 passed (8)\\napps/notifications test:unit:    Start at  15:09:17\\napps/notifications test:unit:    D[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/e2e-1",
+            "start": "2026-12-03T15:09:08.685Z",
+            "end": "2026-12-03T15:09:11.032Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:08.685Z",
+                    "end": "2026-12-03T15:09:11.032Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144353464483,\"url\":\"https://github.com/tomashobza/synth-cf-ticketing/runs/144353464483\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "e2e-1",
+            "start": "2026-12-03T15:09:08.685Z",
+            "end": "2026-12-03T15:09:34.538Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:08.685Z",
+                    "end": "2026-12-03T15:09:34.538Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "20 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"$ vitest run --config e2e/vitest.config.ts\\n\\n RUN  v5.1.2 /workspace/repo/e2e\\n\\ncreated apps/api/.dev.vars from the example\\ncreated apps/notifications/.dev.vars from the example\\napplied ticketing-db migrations to .wrangler/e2e-state\\napplied notifications-db migrations to .wrangler/e2e-state\\n ✓ |e2e| checkout.e2e.test.ts (5 tests) 7080ms\\n   ✓ full stack through wrangler dev (5)\\n     ✓ buys tickets end to end, emails them and admits at the gate 4456ms\\n     ✓ fails a declined checkout, releases the seats and tells the buyer 2225ms\\n\\n Test Files  1 passed (1)\\n      Tests  5 passed (5)\\n   Start at  15:09:16\\n   Duration  16.88s (tests 98%, transform 1%, import 1%)\\n\\n\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/build-1",
+            "start": "2026-12-03T15:09:08.688Z",
+            "end": "2026-12-03T15:09:10.762Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:08.688Z",
+                    "end": "2026-12-03T15:09:10.762Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144343159421,\"url\":\"https://github.com/tomashobza/synth-cf-ticketing/runs/144343159421\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "build-1",
+            "start": "2026-12-03T15:09:08.688Z",
+            "end": "2026-12-03T15:09:09.139Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:08.688Z",
+                    "end": "2026-12-03T15:09:09.139Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{\"api\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/apps/api/dist\",\"hash\":\"93dce9bd0c9874e1742699256a2e7cfce8f9a32401adcb9c440be3f1cbc607fc\",\"expiresAt\":1796915247159,\"data\":{\"ref\":\"542c6bcb-3866-4910-8a6c-4b488c9ea514\",\"file\":null}},\"notifications\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/apps/notifications/dist\",\"hash\":\"f40bee6618147f6d0d5fc2190c57718aecfc713c414f94fdb3c9b20be31c603d\",\"expiresAt\":1796915248599,\"data\":{\"ref\":\"84913d42-ec8b-45d1-a3d1-e4415772be2d\",\"file\":null}},\"web\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/apps/web/dist\",\"hash\":\"cfedb30042b43a80c684cb1efb6a66bbf53f4a4d35c90ad03d9b555e429a66f1\",\"expiresAt\":1796915250154,\"data\":{\"ref\":\"0699e782-df12-4296-9544-9bd36053ab49\",\"file\":null}},\"webWorker\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/apps/web/dist-worker\",\"hash\":\"57adc5f972795d95a1080078be71bead9862614d7ea7cd6255fdde2079db71f9\",\"expiresAt\":1796915252519,\"data\":{\"ref\":\"f678c75e-2ae0-4bef-9bf9-0c74826c1e60\",\"file\":nu[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/static-1",
+            "start": "2026-12-03T15:09:09.086Z",
+            "end": "2026-12-03T15:09:09.126Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:09.086Z",
+                    "end": "2026-12-03T15:09:09.126Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/build-1",
+            "start": "2026-12-03T15:09:09.182Z",
+            "end": "2026-12-03T15:09:09.223Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:09.182Z",
+                    "end": "2026-12-03T15:09:09.223Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/manifests-1",
+            "start": "2026-12-03T15:09:10.261Z",
+            "end": "2026-12-03T15:09:11.381Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:10.261Z",
+                    "end": "2026-12-03T15:09:11.381Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144349907288,\"url\":\"https://github.com/tomashobza/synth-cf-ticketing/runs/144349907288\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/static-1",
+            "start": "2026-12-03T15:09:10.451Z",
+            "end": "2026-12-03T15:09:11.772Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:10.451Z",
+                    "end": "2026-12-03T15:09:11.772Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"apps/web types:check: \\napps/api types:check: ✨ Types at worker-configuration.d.ts are up to date.\\napps/api types:check: \\napps/notifications types:check: ✨ Types at worker-configuration.d.ts are up to date.\\napps/notifications types:check: \\napps/web types:check: Done\\napps/notifications types:check: Done\\napps/api types:check: Done\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/install-1",
+            "start": "2026-12-03T15:09:10.455Z",
+            "end": "2026-12-03T15:09:11.739Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:10.455Z",
+                    "end": "2026-12-03T15:09:11.739Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"+ @cloudflare/vitest-plugin 1.10.2\\n+ @cloudflare/workers-types 5.20261201.1\\n+ @types/node 26.6.11\\n+ typescript 6.0.3\\n+ vitest 5.1.2\\n+ wrangler 4.170.0\\n\\nDone in 7.2s using pnpm v12.21.0\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/build-1",
+            "start": "2026-12-03T15:09:10.803Z",
+            "end": "2026-12-03T15:09:11.995Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:10.803Z",
+                    "end": "2026-12-03T15:09:11.995Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":1,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"apps/web build: Binding                            Resource      \\napps/web build: env.API (cf-ticketing-api)         Worker        \\napps/web build: env.ASSETS                         Assets        \\napps/web build: \\napps/web build: --dry-run: exiting now.\\napps/notifications build: Done\\napps/api build: Done\\napps/web build: Done\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/install-1",
+            "start": "2026-12-03T15:09:11.778Z",
+            "end": "2026-12-03T15:09:12.962Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:11.778Z",
+                    "end": "2026-12-03T15:09:12.962Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144342864905,\"url\":\"https://github.com/tomashobza/synth-cf-ticketing/runs/144342864905\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/static-1",
+            "start": "2026-12-03T15:09:11.811Z",
+            "end": "2026-12-03T15:09:13.021Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:11.811Z",
+                    "end": "2026-12-03T15:09:13.021Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144353457053,\"url\":\"https://github.com/tomashobza/synth-cf-ticketing/runs/144353457053\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/build-1",
+            "start": "2026-12-03T15:09:12.035Z",
+            "end": "2026-12-03T15:09:13.229Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:12.035Z",
+                    "end": "2026-12-03T15:09:13.229Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144343159421,\"url\":\"https://github.com/tomashobza/synth-cf-ticketing/runs/144343159421\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/test-1",
+            "start": "2026-12-03T15:09:34.506Z",
+            "end": "2026-12-03T15:09:34.543Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:34.506Z",
+                    "end": "2026-12-03T15:09:34.543Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "26",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/e2e-1",
+            "start": "2026-12-03T15:09:34.577Z",
+            "end": "2026-12-03T15:09:34.613Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:34.577Z",
+                    "end": "2026-12-03T15:09:34.613Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "26",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/test-1",
+            "start": "2026-12-03T15:09:34.579Z",
+            "end": "2026-12-03T15:09:35.746Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:34.579Z",
+                    "end": "2026-12-03T15:09:35.746Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":26,\"exitCode\":0,\"why\":\"\",\"tail\":\" RUN  v5.1.2 /workspace/repo/apps/web\\n\\n ✓ |web-integration| test/integration/proxy.test.ts (5 tests) 20ms\\n\\n Test Files  1 passed (1)\\n      Tests  5 passed (5)\\n   Start at  15:09:33\\n   Duration  644ms (transform 41%, worker 22%, import 18%, tests 18%, environment 1%)\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/e2e-1",
+            "start": "2026-12-03T15:09:34.653Z",
+            "end": "2026-12-03T15:09:35.803Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:34.653Z",
+                    "end": "2026-12-03T15:09:35.803Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":26,\"exitCode\":0,\"why\":\"\",\"tail\":\"   ✓ full stack through wrangler dev (5)\\n     ✓ buys tickets end to end, emails them and admits at the gate 4456ms\\n     ✓ fails a declined checkout, releases the seats and tells the buyer 2225ms\\n\\n Test Files  1 passed (1)\\n      Tests  5 passed (5)\\n   Start at  15:09:16\\n   Duration  16.88s (tests 98%, transform 1%, import 1%)\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/summary-1",
+            "start": "2026-12-03T15:09:34.653Z",
+            "end": "2026-12-03T15:09:34.695Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:34.653Z",
+                    "end": "2026-12-03T15:09:34.695Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "38",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/summary-1",
+            "start": "2026-12-03T15:09:34.736Z",
+            "end": "2026-12-03T15:09:36.451Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:34.736Z",
+                    "end": "2026-12-03T15:09:36.451Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144342769842,\"url\":\"https://github.com/tomashobza/synth-cf-ticketing/runs/144342769842\"}",
+            "success": true,
+            "type": "step"
+        }
+    ]
+}

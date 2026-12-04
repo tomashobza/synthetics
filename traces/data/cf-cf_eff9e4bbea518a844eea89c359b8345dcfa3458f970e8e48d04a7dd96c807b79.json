@@ -1,0 +1,2395 @@
+{
+    "id": "cf_eff9e4bbea518a844eea89c359b8345dcfa3458f970e8e48d04a7dd96c807b79",
+    "params": {
+        "sha": "78e4fa19b4c5d3a1c0640c9e9a876ab74dc28549"
+    },
+    "trigger": {
+        "source": "api"
+    },
+    "versionId": "05c57243-ff2f-4fbc-ab1a-743a2f077a37",
+    "queued": "2026-12-03T15:36:31.803Z",
+    "start": "2026-12-03T15:36:32.370Z",
+    "end": "2026-12-03T15:39:41.679Z",
+    "success": true,
+    "error": null,
+    "output": {
+        "conclusion": "passed",
+        "sha": "78e4fa19b4c5d3a1c0640c9e9a876ab74dc28549",
+        "installCached": null,
+        "steps": [
+            {
+                "name": "cf/toolchain",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/recipe",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/deps-test",
+                "result": "passed",
+                "seconds": 1,
+                "cached": true
+            },
+            {
+                "name": "cf/deps-clippy",
+                "result": "passed",
+                "seconds": 1,
+                "cached": true
+            },
+            {
+                "name": "cf/deps-build-aarch64-unknown-linux-gnu",
+                "result": "passed",
+                "seconds": 1,
+                "cached": true
+            },
+            {
+                "name": "cf/deps-docs-benches",
+                "result": "passed",
+                "seconds": 1,
+                "cached": true
+            },
+            {
+                "name": "cf/deps-build-x86_64-unknown-linux-musl",
+                "result": "passed",
+                "seconds": 1,
+                "cached": true
+            },
+            {
+                "name": "cf/deps-build-x86_64-unknown-linux-gnu",
+                "result": "passed",
+                "seconds": 1,
+                "cached": true
+            },
+            {
+                "name": "cf/fmt",
+                "result": "passed",
+                "seconds": 11
+            },
+            {
+                "name": "cf/deny",
+                "result": "passed",
+                "seconds": 12
+            },
+            {
+                "name": "cf/clippy",
+                "result": "passed",
+                "seconds": 17
+            },
+            {
+                "name": "cf/test",
+                "result": "passed",
+                "seconds": 23
+            },
+            {
+                "name": "cf/build-x86_64-unknown-linux-gnu",
+                "result": "passed",
+                "seconds": 50
+            },
+            {
+                "name": "cf/build-x86_64-unknown-linux-musl",
+                "result": "passed",
+                "seconds": 55
+            },
+            {
+                "name": "cf/build-aarch64-unknown-linux-gnu",
+                "result": "passed",
+                "seconds": 59
+            },
+            {
+                "name": "cf/docs-benches",
+                "result": "passed",
+                "seconds": 176
+            }
+        ]
+    },
+    "rollback": null,
+    "status": "complete",
+    "step_count": 95,
+    "steps": [
+        {
+            "name": "resolve commit-1",
+            "start": "2026-12-03T15:36:32.673Z",
+            "end": "2026-12-03T15:36:32.704Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:32.673Z",
+                    "end": "2026-12-03T15:36:32.704Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "78e4fa19b4c5d3a1c0640c9e9a876ab74dc28549",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/summary-1",
+            "start": "2026-12-03T15:36:32.741Z",
+            "end": "2026-12-03T15:36:32.770Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:32.741Z",
+                    "end": "2026-12-03T15:36:32.770Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312192822",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/summary-1",
+            "start": "2026-12-03T15:36:32.802Z",
+            "end": "2026-12-03T15:36:35.359Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:32.802Z",
+                    "end": "2026-12-03T15:36:35.359Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144349210615,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144349210615\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "read rust-toolchain.toml-1",
+            "start": "2026-12-03T15:36:32.802Z",
+            "end": "2026-12-03T15:36:35.148Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:32.802Z",
+                    "end": "2026-12-03T15:36:35.148Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "[toolchain]\nchannel = \"1.99.0\"\ncomponents = [\"rustfmt\", \"clippy\"]\nprofile = \"minimal\"\n",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/toolchain-1",
+            "start": "2026-12-03T15:36:35.180Z",
+            "end": "2026-12-03T15:36:35.207Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:35.180Z",
+                    "end": "2026-12-03T15:36:35.207Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312195221",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/toolchain-1",
+            "start": "2026-12-03T15:36:35.241Z",
+            "end": "2026-12-03T15:36:36.633Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:35.241Z",
+                    "end": "2026-12-03T15:36:36.633Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144349226422,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144349226422\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "toolchain-1",
+            "start": "2026-12-03T15:36:35.241Z",
+            "end": "2026-12-03T15:36:35.590Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:35.241Z",
+                    "end": "2026-12-03T15:36:35.590Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{\"rustup\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/rustup\",\"hash\":\"76744233073a260c8bc2b60dc9aec4c538df9eeb8719e7520e4d249243b164a7\",\"expiresAt\":1796916759657,\"data\":{\"ref\":\"10f71b88-5241-41c7-b7b1-2d00c1753513\",\"file\":null}},\"cargo\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/cargo\",\"hash\":\"f85c6396b376caa523f843eb8a9621e4c6e113f227d7dcf27857787430935a6b\",\"expiresAt\":1796916762720,\"data\":{\"ref\":\"4725ed8d-9180-4aed-8e14-abad2076e9f9\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"\\n\\nRust is installed now. Great!\\n\\nTo get started you need Cargo's bin directory (/workspace/cargo/bin) in your \\nPATH\\nenvironment variable. This has not been done automatically.\\n\\nTo configure your current shell, you need to source\\nthe corresponding env file under /workspace/cargo.\\n\\nConsider running the right command for your shell (note the leading DOT):\\n. \\\"/workspace/cargo/env\\\" # For sh/ash/dash/pdksh/bash\\ncargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu\\nCC_x86_64-unknown-linux-gnu = [truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/toolchain-1",
+            "start": "2026-12-03T15:36:35.625Z",
+            "end": "2026-12-03T15:36:35.654Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:35.625Z",
+                    "end": "2026-12-03T15:36:35.654Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "download code-1",
+            "start": "2026-12-03T15:36:35.683Z",
+            "end": "2026-12-03T15:36:41.926Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:35.683Z",
+                    "end": "2026-12-03T15:36:41.926Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 3,
+                    "delay": "5 seconds",
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"outputs\":{\"repo\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo\",\"hash\":\"1702d98e3ce46f579cb8d4c92c3e982e29079e2351f72e74618e9f8ac0c2e4c2\",\"expiresAt\":1796917000854,\"data\":{\"ref\":\"b02c7783-1c6f-4234-86f3-0a543ad517ab\",\"file\":null}},\"deps\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/deps\",\"hash\":\"e3afe4bd326720693d5e59b9194406d4aa5f9a96db416559afaa41a2754b8ee5\",\"expiresAt\":1796917001791,\"data\":{\"ref\":\"fcf8a756-208d-4c65-a8c9-eda7673b702d\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/toolchain-1",
+            "start": "2026-12-03T15:36:36.665Z",
+            "end": "2026-12-03T15:36:38.063Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:36.665Z",
+                    "end": "2026-12-03T15:36:38.063Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"info: using existing install for 1.99.0-x86_64-unknown-linux-gnu\\ninfo: default toolchain set to 1.99.0-x86_64-unknown-linux-gnu\\n\\n  1.99.0-x86_64-unknown-linux-gnu unchanged - rustc 1.99.0 (b940084d7 2026-09-28)\\n\\nrustc 1.99.0 (b940084d7 2026-09-28)\\ncargo-chef-chef 0.1.78\\ncargo-deny 0.22.3\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/toolchain-1",
+            "start": "2026-12-03T15:36:38.095Z",
+            "end": "2026-12-03T15:36:39.372Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:38.095Z",
+                    "end": "2026-12-03T15:36:39.372Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144349226422,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144349226422\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/recipe-1",
+            "start": "2026-12-03T15:36:41.956Z",
+            "end": "2026-12-03T15:36:41.992Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:41.956Z",
+                    "end": "2026-12-03T15:36:41.992Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312202014",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/recipe-1",
+            "start": "2026-12-03T15:36:42.021Z",
+            "end": "2026-12-03T15:36:43.138Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.021Z",
+                    "end": "2026-12-03T15:36:43.138Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144349654482,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144349654482\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "recipe-1",
+            "start": "2026-12-03T15:36:42.021Z",
+            "end": "2026-12-03T15:36:42.386Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.021Z",
+                    "end": "2026-12-03T15:36:42.386Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{\"recipe\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/recipe.json\",\"hash\":\"16a54993df17edc36c946d68e137d9951513ba3ea912b5acccec103eaf183138\",\"expiresAt\":1796916780203,\"data\":{\"ref\":\"f2246439-e3fd-46e5-baa1-6e3b097ccbc9\",\"file\":\"recipe.json\"}}},\"exitCode\":0,\"logs\":{\"data\":\"15:32:58.084401427\\n15:32:58.195059291\\n\",\"truncated\":false},\"cached\":true}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/recipe-1",
+            "start": "2026-12-03T15:36:42.420Z",
+            "end": "2026-12-03T15:36:42.450Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.420Z",
+                    "end": "2026-12-03T15:36:42.450Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/fmt-1",
+            "start": "2026-12-03T15:36:42.482Z",
+            "end": "2026-12-03T15:36:42.490Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.482Z",
+                    "end": "2026-12-03T15:36:42.490Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312202568",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/deny-1",
+            "start": "2026-12-03T15:36:42.482Z",
+            "end": "2026-12-03T15:36:42.490Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.482Z",
+                    "end": "2026-12-03T15:36:42.490Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312202568",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/deps-clippy-1",
+            "start": "2026-12-03T15:36:42.482Z",
+            "end": "2026-12-03T15:36:42.490Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.482Z",
+                    "end": "2026-12-03T15:36:42.490Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312202568",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/deps-test-1",
+            "start": "2026-12-03T15:36:42.482Z",
+            "end": "2026-12-03T15:36:42.492Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.482Z",
+                    "end": "2026-12-03T15:36:42.492Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312202576",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/deps-docs-benches-1",
+            "start": "2026-12-03T15:36:42.482Z",
+            "end": "2026-12-03T15:36:42.494Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.482Z",
+                    "end": "2026-12-03T15:36:42.494Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312202580",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/deps-build-x86_64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:42.482Z",
+            "end": "2026-12-03T15:36:42.498Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.482Z",
+                    "end": "2026-12-03T15:36:42.498Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312202585",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/deps-build-x86_64-unknown-linux-musl-1",
+            "start": "2026-12-03T15:36:42.482Z",
+            "end": "2026-12-03T15:36:42.501Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.482Z",
+                    "end": "2026-12-03T15:36:42.501Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312202590",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/deps-build-aarch64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:42.482Z",
+            "end": "2026-12-03T15:36:42.503Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.482Z",
+                    "end": "2026-12-03T15:36:42.503Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312202595",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/fmt-1",
+            "start": "2026-12-03T15:36:42.514Z",
+            "end": "2026-12-03T15:36:44.445Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.514Z",
+                    "end": "2026-12-03T15:36:44.445Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144358848877,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144358848877\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "fmt-1",
+            "start": "2026-12-03T15:36:42.514Z",
+            "end": "2026-12-03T15:36:53.266Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.514Z",
+                    "end": "2026-12-03T15:36:53.266Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/deny-1",
+            "start": "2026-12-03T15:36:42.518Z",
+            "end": "2026-12-03T15:36:43.763Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.518Z",
+                    "end": "2026-12-03T15:36:43.763Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144358854630,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144358854630\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "deny-1",
+            "start": "2026-12-03T15:36:42.518Z",
+            "end": "2026-12-03T15:36:54.800Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.518Z",
+                    "end": "2026-12-03T15:36:54.800Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\" v0.1.0 (*)\\n      │       ├── axum-core v0.5.6\\n      │       │   └── axum v0.8.9 (*)\\n      │       ├── h2 v0.4.21\\n      │       │   └── hyper v1.13.0\\n      │       │       ├── axum v0.8.9 (*)\\n      │       │       ├── axum-server v0.9.2\\n      │       │       │   └── logq-server v0.1.0 (*)\\n      │       │       ├── hyper-rustls v0.27.10\\n      │       │       │   └── reqwest v0.13.5 (*)\\n      │       │       ├── hyper-util v0.1.21\\n      │       │       │   ├── axum v0.8.9 (*)\\n      │       │       │   ├── axum-server v0.9.2 (*)\\n      │       │       │   ├── hyper-rustls v0.27.10 (*)\\n      │       │       │   └── reqwest v0.13.5 (*)\\n      │       │       └── reqwest v0.13.5 (*)\\n      │       ├── hyper-util v0.1.21 (*)\\n      │       ├── logq-server v0.1.0 (*)\\n      │       ├── logq-store v0.1.0\\n      │       │   ├── logq-cli v0.1.0 (*)\\n      │       │   └── logq-server v0.1.0 (*)\\n      │       └── tracing-subscriber v0.3.23\\n      │           └── log[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/deps-clippy-1",
+            "start": "2026-12-03T15:36:42.518Z",
+            "end": "2026-12-03T15:36:44.078Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.518Z",
+                    "end": "2026-12-03T15:36:44.078Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144358855284,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144358855284\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "deps-clippy-1",
+            "start": "2026-12-03T15:36:42.518Z",
+            "end": "2026-12-03T15:36:42.903Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.518Z",
+                    "end": "2026-12-03T15:36:42.903Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "35 minutes"
+            },
+            "output": "{\"outputs\":{\"target\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/target\",\"hash\":\"6c0f23f816a13fa0a38edea851477b1d9bc5bba16fdecf0ac1ce892a26e1495f\",\"expiresAt\":1796916827567,\"data\":{\"ref\":\"7abce16f-7da5-44c0-8792-0c1368514006\",\"file\":null}},\"registry\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/cargo/registry\",\"hash\":\"afe4854c80d2871f7bfb7f06b43867e3f311433ffa3e20bb9145184ab4fefbfb\",\"expiresAt\":1796916830607,\"data\":{\"ref\":\"ed950655-6794-46a4-995c-f473437767f8\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"    Updating crates.io index\\n Downloading crates ...\\n  Downloaded asn1-rs-derive v0.6.0\\n  Downloaded asn1-rs-impl v0.2.0\\n  Downloaded alloca v0.4.0\\n  Downloaded anstyle-query v1.1.6\\n  Downloaded cpufeatures v0.3.1\\n  Downloaded matchers v0.2.0\\n  Downloaded assert_cmd v2.2.2\\n  Downloaded anes v0.1.6\\n  Downloaded anstream v1.0.1\\n  Downloaded atomic-waker v1.1.2\\n  Downloaded autocfg v1.5.1\\n  Downloaded axum-core v0.5.6\\n  Downloaded bit-set v0.11.1\\n  Downloaded bit-vec v0.9.1\\n [truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/deps-test-1",
+            "start": "2026-12-03T15:36:42.518Z",
+            "end": "2026-12-03T15:36:44.147Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.518Z",
+                    "end": "2026-12-03T15:36:44.147Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144358855261,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144358855261\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "deps-test-1",
+            "start": "2026-12-03T15:36:42.518Z",
+            "end": "2026-12-03T15:36:42.886Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.518Z",
+                    "end": "2026-12-03T15:36:42.886Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "35 minutes"
+            },
+            "output": "{\"outputs\":{\"target\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/target\",\"hash\":\"4811cf7f0ca2bddc7b80cda7c862b537c502a72d9a9287e0f96d9a21cc50a957\",\"expiresAt\":1796916835125,\"data\":{\"ref\":\"4ed11e43-f467-4466-95bd-fd3f949286b3\",\"file\":null}},\"registry\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/cargo/registry\",\"hash\":\"afe4854c80d2871f7bfb7f06b43867e3f311433ffa3e20bb9145184ab4fefbfb\",\"expiresAt\":1796916838144,\"data\":{\"ref\":\"0ed46b99-a80c-435e-8708-6375783709c4\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"    Updating crates.io index\\n Downloading crates ...\\n  Downloaded asn1-rs-impl v0.2.0\\n  Downloaded assert_cmd v2.2.2\\n  Downloaded bit-vec v0.9.1\\n  Downloaded is_terminal_polyfill v1.70.2\\n  Downloaded alloca v0.4.0\\n  Downloaded anstyle-parse v1.0.1\\n  Downloaded core_detect v1.0.0\\n  Downloaded anes v0.1.6\\n  Downloaded anstream v1.0.1\\n  Downloaded asn1-rs-derive v0.6.0\\n  Downloaded atomic-waker v1.1.2\\n  Downloaded autocfg v1.5.1\\n  Downloaded bit-set v0.11.1\\n  Downloaded cfg_al[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/deps-docs-benches-1",
+            "start": "2026-12-03T15:36:42.526Z",
+            "end": "2026-12-03T15:36:44.142Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.526Z",
+                    "end": "2026-12-03T15:36:44.142Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144358850425,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144358850425\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "deps-docs-benches-1",
+            "start": "2026-12-03T15:36:42.526Z",
+            "end": "2026-12-03T15:36:42.914Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.526Z",
+                    "end": "2026-12-03T15:36:42.914Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "35 minutes"
+            },
+            "output": "{\"outputs\":{\"target\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/target\",\"hash\":\"f545dffd723356e8b6994dcc4aca1da1ff16db94cb465fe78cd15ea6f2f68fe9\",\"expiresAt\":1796916878189,\"data\":{\"ref\":\"80e95631-5eb1-49de-8441-8b5b6c47395e\",\"file\":null}},\"registry\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/cargo/registry\",\"hash\":\"afe4854c80d2871f7bfb7f06b43867e3f311433ffa3e20bb9145184ab4fefbfb\",\"expiresAt\":1796916880887,\"data\":{\"ref\":\"86fafeca-e03f-46cf-a1db-6d11b4100e69\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"re v0.5.6\\n  Downloaded clap v4.6.10\\n  Downloaded clap_derive v4.6.9\\n  Downloaded either v1.19.0\\n  Downloaded equivalent v1.0.3\\n  Downloaded find-msvc-tools v0.1.16\\n  Downloaded futures-channel v0.3.34\\n  Downloaded getrandom v0.2.17\\n  Downloaded ipnet v2.12.3\\n  Downloaded litemap v0.8.3\\n  Downloaded matchit v0.8.4\\n  Downloaded once_cell v1.21.4\\n  Downloaded smallvec v1.16.6\\n  Downloaded synstructure v0.14.0\\n  Downloaded thread_local v1.1.10\\n  Downloaded tinystr v0.8.5\\n  Dow[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/deps-build-x86_64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:42.526Z",
+            "end": "2026-12-03T15:36:44.180Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.526Z",
+                    "end": "2026-12-03T15:36:44.180Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144358855352,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144358855352\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "deps-build-x86_64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:42.526Z",
+            "end": "2026-12-03T15:36:42.973Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.526Z",
+                    "end": "2026-12-03T15:36:42.973Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "35 minutes"
+            },
+            "output": "{\"outputs\":{\"target\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/target\",\"hash\":\"f3048cb5cffabd9aa8e5268e0431ec10b383a490d72b90a74d21afe88ac7fdad\",\"expiresAt\":1796916835845,\"data\":{\"ref\":\"c0c63898-60ce-4b0d-928e-cce1a1357344\",\"file\":null}},\"registry\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/cargo/registry\",\"hash\":\"be6c55d16e60c5e017f092a463d951c795099103865cd203b766e84652c6ce56\",\"expiresAt\":1796916839101,\"data\":{\"ref\":\"b461eb73-bc5e-4721-b34a-ebb5b852d7e5\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"    Updating crates.io index\\n Downloading crates ...\\n  Downloaded sync_wrapper v1.0.2\\n  Downloaded atomic-waker v1.1.2\\n  Downloaded subtle v2.6.1\\n  Downloaded synstructure v0.14.0\\n  Downloaded slab v0.4.12\\n  Downloaded cfg-if v1.0.5\\n  Downloaded strsim v0.11.1\\n  Downloaded try-lock v0.2.5\\n  Downloaded clap_lex v1.1.2\\n  Downloaded colorchoice v1.0.6\\n  Downloaded stable_deref_trait v1.2.1\\n  Downloaded equivalent v1.0.3\\n  Downloaded httpdate v1.0.3\\n  Downloaded url v2.5.9\\n  D[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/deps-build-x86_64-unknown-linux-musl-1",
+            "start": "2026-12-03T15:36:42.526Z",
+            "end": "2026-12-03T15:36:44.204Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.526Z",
+                    "end": "2026-12-03T15:36:44.204Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144358856559,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144358856559\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "deps-build-x86_64-unknown-linux-musl-1",
+            "start": "2026-12-03T15:36:42.526Z",
+            "end": "2026-12-03T15:36:42.936Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.526Z",
+                    "end": "2026-12-03T15:36:42.936Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "35 minutes"
+            },
+            "output": "{\"outputs\":{\"target\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/target\",\"hash\":\"0809449253f40dfc70a5ece7aa7e92c8dbf5d94f70989cdbdb96f6a3a1e1931b\",\"expiresAt\":1796916832758,\"data\":{\"ref\":\"655a1c6f-e3a7-45bd-9768-082ccc3aef37\",\"file\":null}},\"registry\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/cargo/registry\",\"hash\":\"be6c55d16e60c5e017f092a463d951c795099103865cd203b766e84652c6ce56\",\"expiresAt\":1796916835939,\"data\":{\"ref\":\"9b4f87c0-ed7f-4ae0-800e-d98f659b3b77\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"    Updating crates.io index\\n Downloading crates ...\\n  Downloaded anstyle-query v1.1.6\\n  Downloaded anstream v1.0.1\\n  Downloaded axum-core v0.5.6\\n  Downloaded axum v0.8.9\\n  Downloaded aho-corasick v1.1.5\\n  Downloaded zmij v1.0.23\\n  Downloaded subtle v2.6.1\\n  Downloaded strsim v0.11.1\\n  Downloaded axum-server v0.9.2\\n  Downloaded sync_wrapper v1.0.2\\n  Downloaded thread_local v1.1.10\\n  Downloaded tower-layer v0.3.3\\n  Downloaded utf8parse v0.2.2\\n  Downloaded zerofrom v0.1.8\\n  [truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/deps-build-aarch64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:42.526Z",
+            "end": "2026-12-03T15:36:44.271Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.526Z",
+                    "end": "2026-12-03T15:36:44.271Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144358856132,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144358856132\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "deps-build-aarch64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:42.526Z",
+            "end": "2026-12-03T15:36:42.909Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.526Z",
+                    "end": "2026-12-03T15:36:42.909Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "35 minutes"
+            },
+            "output": "{\"outputs\":{\"target\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/target\",\"hash\":\"a14a650f459bb89edaca5dfbb6287ed983aa571834ce26cfcecd6a3309a327ca\",\"expiresAt\":1796916843842,\"data\":{\"ref\":\"3298613f-6d2f-461e-b4cf-1b39019e999e\",\"file\":null}},\"registry\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/cargo/registry\",\"hash\":\"be6c55d16e60c5e017f092a463d951c795099103865cd203b766e84652c6ce56\",\"expiresAt\":1796916847085,\"data\":{\"ref\":\"8ceff193-29c9-444a-92d1-7cb7fbc43460\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"    Updating crates.io index\\n Downloading crates ...\\n  Downloaded anstyle-query v1.1.6\\n  Downloaded atomic-waker v1.1.2\\n  Downloaded anstyle v1.0.15\\n  Downloaded autocfg v1.5.1\\n  Downloaded cfg-if v1.0.5\\n  Downloaded clap_lex v1.1.2\\n  Downloaded colorchoice v1.0.6\\n  Downloaded equivalent v1.0.3\\n  Downloaded errno v0.3.15\\n  Downloaded fnv v1.0.7\\n  Downloaded form_urlencoded v1.2.3\\n  Downloaded displaydoc v0.2.7\\n  Downloaded axum-core v0.5.6\\n  Downloaded fs-err v3.3.2\\n  Down[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/deps-test-1",
+            "start": "2026-12-03T15:36:42.914Z",
+            "end": "2026-12-03T15:36:42.933Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.914Z",
+                    "end": "2026-12-03T15:36:42.933Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/deps-clippy-1",
+            "start": "2026-12-03T15:36:42.927Z",
+            "end": "2026-12-03T15:36:42.940Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.927Z",
+                    "end": "2026-12-03T15:36:42.940Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/deps-build-aarch64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:42.930Z",
+            "end": "2026-12-03T15:36:42.945Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.930Z",
+                    "end": "2026-12-03T15:36:42.945Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/deps-docs-benches-1",
+            "start": "2026-12-03T15:36:42.937Z",
+            "end": "2026-12-03T15:36:42.952Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.937Z",
+                    "end": "2026-12-03T15:36:42.952Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/test-1",
+            "start": "2026-12-03T15:36:42.949Z",
+            "end": "2026-12-03T15:36:42.960Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.949Z",
+                    "end": "2026-12-03T15:36:42.960Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312203163",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/deps-build-x86_64-unknown-linux-musl-1",
+            "start": "2026-12-03T15:36:42.952Z",
+            "end": "2026-12-03T15:36:42.962Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.952Z",
+                    "end": "2026-12-03T15:36:42.962Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/clippy-1",
+            "start": "2026-12-03T15:36:42.956Z",
+            "end": "2026-12-03T15:36:42.969Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.956Z",
+                    "end": "2026-12-03T15:36:42.969Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312203181",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/build-aarch64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:42.956Z",
+            "end": "2026-12-03T15:36:42.973Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.956Z",
+                    "end": "2026-12-03T15:36:42.973Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312203186",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/docs-benches-1",
+            "start": "2026-12-03T15:36:42.967Z",
+            "end": "2026-12-03T15:36:42.984Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.967Z",
+                    "end": "2026-12-03T15:36:42.984Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312203218",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/test-1",
+            "start": "2026-12-03T15:36:42.977Z",
+            "end": "2026-12-03T15:36:44.156Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.977Z",
+                    "end": "2026-12-03T15:36:44.156Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144359583755,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144359583755\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "test-1",
+            "start": "2026-12-03T15:36:42.977Z",
+            "end": "2026-12-03T15:37:06.210Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.977Z",
+                    "end": "2026-12-03T15:37:06.210Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "35 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"   Compiling logq-core v0.1.0 (/workspace/repo/crates/logq-core)\\n   Compiling logq-store v0.1.0 (/workspace/repo/crates/logq-store)\\n   Compiling logq-query v0.1.0 (/workspace/repo/crates/logq-query)\\n   Compiling logq-server v0.1.0 (/workspace/repo/crates/logq-server)\\n   Compiling logq-cli v0.1.0 (/workspace/repo/crates/logq-cli)\\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.65s\\n  Executable unittests src/main.rs (target/debug/deps/logq-7af7acb7ba8f94f9)\\n  Executable tests/cli.rs (target/debug/deps/cli-b934935dde90aec3)\\n  Executable unittests src/lib.rs (target/debug/deps/logq_core-520c23bf2407898c)\\n  Executable tests/proptests.rs (target/debug/deps/proptests-8618e27ea8192309)\\n  Executable unittests src/lib.rs (target/debug/deps/logq_query-dc91d888e067dc0f)\\n  Executable tests/roundtrip.rs (target/debug/deps/roundtrip-8debd502e95d18c6)\\n  Executable unittests src/lib.rs (target/debug/deps/logq_server-02997ea8e2bab526)\\n  Executable uni[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/build-x86_64-unknown-linux-musl-1",
+            "start": "2026-12-03T15:36:42.977Z",
+            "end": "2026-12-03T15:36:43.003Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.977Z",
+                    "end": "2026-12-03T15:36:43.003Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312203277",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/clippy-1",
+            "start": "2026-12-03T15:36:42.984Z",
+            "end": "2026-12-03T15:36:44.655Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.984Z",
+                    "end": "2026-12-03T15:36:44.655Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144359383905,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144359383905\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clippy-1",
+            "start": "2026-12-03T15:36:42.984Z",
+            "end": "2026-12-03T15:36:59.624Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.984Z",
+                    "end": "2026-12-03T15:36:59.624Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "35 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"    Checking logq-core v0.1.0 (/workspace/repo/crates/logq-core)\\n    Checking logq-store v0.1.0 (/workspace/repo/crates/logq-store)\\n    Checking logq-query v0.1.0 (/workspace/repo/crates/logq-query)\\n    Checking logq-server v0.1.0 (/workspace/repo/crates/logq-server)\\n    Checking logq-cli v0.1.0 (/workspace/repo/crates/logq-cli)\\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.48s\\n\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/build-aarch64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:42.984Z",
+            "end": "2026-12-03T15:36:44.279Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.984Z",
+                    "end": "2026-12-03T15:36:44.279Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144359697058,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144359697058\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "build-aarch64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:42.984Z",
+            "end": "2026-12-03T15:37:42.210Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.984Z",
+                    "end": "2026-12-03T15:37:42.210Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "35 minutes"
+            },
+            "output": "{\"outputs\":{\"binaries\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/dist\",\"hash\":\"cd33d0065470e2a6692d6261ca621e897bda4505d2e16e65336d9ce64c4046aa\",\"expiresAt\":1796917061413,\"data\":{\"ref\":\"32addc9a-eb04-4a33-be32-9a3da02a167c\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"   Compiling logq-core v0.1.0 (/workspace/repo/crates/logq-core)\\n   Compiling logq-query v0.1.0 (/workspace/repo/crates/logq-query)\\n   Compiling logq-store v0.1.0 (/workspace/repo/crates/logq-store)\\n   Compiling logq-server v0.1.0 (/workspace/repo/crates/logq-server)\\n   Compiling logq-cli v0.1.0 (/workspace/repo/crates/logq-cli)\\n    Finished `release` profile [optimized] target(s) in 36.27s\\ntotal 18420\\n-rwxr-xr-x 1 root root 9503064 Dec  3 15:37 logq\\n-rwxr-xr-x 1 root root 9411248 Dec  3 15:37 logq-server\\n\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/deps-build-x86_64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:42.984Z",
+            "end": "2026-12-03T15:36:43.018Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:42.984Z",
+                    "end": "2026-12-03T15:36:43.018Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/docs-benches-1",
+            "start": "2026-12-03T15:36:43.003Z",
+            "end": "2026-12-03T15:36:44.404Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:43.003Z",
+                    "end": "2026-12-03T15:36:44.404Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144360319730,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144360319730\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "docs-benches-1",
+            "start": "2026-12-03T15:36:43.003Z",
+            "end": "2026-12-03T15:39:39.522Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:43.003Z",
+                    "end": "2026-12-03T15:39:39.522Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "35 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"    Checking logq-core v0.1.0 (/workspace/repo/crates/logq-core)\\n Documenting logq-core v0.1.0 (/workspace/repo/crates/logq-core)\\n    Checking logq-store v0.1.0 (/workspace/repo/crates/logq-store)\\n    Checking logq-query v0.1.0 (/workspace/repo/crates/logq-query)\\n Documenting logq-store v0.1.0 (/workspace/repo/crates/logq-store)\\n Documenting logq-query v0.1.0 (/workspace/repo/crates/logq-query)\\n    Checking logq-server v0.1.0 (/workspace/repo/crates/logq-server)\\n Documenting logq-server v0.1.0 (/workspace/repo/crates/logq-server)\\n Documenting logq-cli v0.1.0 (/workspace/repo/crates/logq-cli)\\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.56s\\n   Generated /workspace/repo/target/doc/logq/index.html and 4 other files\\n   Compiling logq-core v0.1.0 (/workspace/repo/crates/logq-core)\\n   Compiling logq-query v0.1.0 (/workspace/repo/crates/logq-query)\\n   Compiling logq-store v0.1.0 (/workspace/repo/crates/logq-store)\\n   Compiling logq-serve[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/build-x86_64-unknown-linux-musl-1",
+            "start": "2026-12-03T15:36:43.018Z",
+            "end": "2026-12-03T15:36:44.183Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:43.018Z",
+                    "end": "2026-12-03T15:36:44.183Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144359683027,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144359683027\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "build-x86_64-unknown-linux-musl-1",
+            "start": "2026-12-03T15:36:43.018Z",
+            "end": "2026-12-03T15:37:38.638Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:43.018Z",
+                    "end": "2026-12-03T15:37:38.638Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "35 minutes"
+            },
+            "output": "{\"outputs\":{\"binaries\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/dist\",\"hash\":\"02d1d47d5f5223bc3e8f63d16af7c62eda472c55211afd6ac8b0dfad78b0213f\",\"expiresAt\":1796917057854,\"data\":{\"ref\":\"0fec510a-e630-4bf5-bfdb-9a3b959c5b67\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"   Compiling logq-core v0.1.0 (/workspace/repo/crates/logq-core)\\n   Compiling logq-query v0.1.0 (/workspace/repo/crates/logq-query)\\n   Compiling logq-store v0.1.0 (/workspace/repo/crates/logq-store)\\n   Compiling logq-server v0.1.0 (/workspace/repo/crates/logq-server)\\n   Compiling logq-cli v0.1.0 (/workspace/repo/crates/logq-cli)\\n    Finished `release` profile [optimized] target(s) in 38.48s\\ntotal 18972\\n-rwxr-xr-x 1 root root 9821664 Dec  3 15:37 logq\\n-rwxr-xr-x 1 root root 9603112 Dec  3 15:37 logq-server\\n\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/build-x86_64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:43.037Z",
+            "end": "2026-12-03T15:36:43.073Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:43.037Z",
+                    "end": "2026-12-03T15:36:43.073Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796312203384",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/build-x86_64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:43.117Z",
+            "end": "2026-12-03T15:36:44.444Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:43.117Z",
+                    "end": "2026-12-03T15:36:44.444Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144359465265,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144359465265\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "build-x86_64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:43.117Z",
+            "end": "2026-12-03T15:37:33.364Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:43.117Z",
+                    "end": "2026-12-03T15:37:33.364Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "35 minutes"
+            },
+            "output": "{\"outputs\":{\"binaries\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/dist\",\"hash\":\"46d5491ac519ae4895e09a2035d99c9b8e393034d81a6ad5a34ee6b105a82dd0\",\"expiresAt\":1796917052659,\"data\":{\"ref\":\"dad1bb14-ccd9-40cd-8740-04de59823219\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"   Compiling logq-core v0.1.0 (/workspace/repo/crates/logq-core)\\n   Compiling logq-store v0.1.0 (/workspace/repo/crates/logq-store)\\n   Compiling logq-query v0.1.0 (/workspace/repo/crates/logq-query)\\n   Compiling logq-server v0.1.0 (/workspace/repo/crates/logq-server)\\n   Compiling logq-cli v0.1.0 (/workspace/repo/crates/logq-cli)\\n    Finished `release` profile [optimized] target(s) in 36.02s\\ntotal 19024\\n-rwxr-xr-x 1 root root 9836208 Dec  3 15:37 logq\\n-rwxr-xr-x 1 root root 9661848 Dec  3 15:37 logq-server\\n\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/recipe-1",
+            "start": "2026-12-03T15:36:43.180Z",
+            "end": "2026-12-03T15:36:44.683Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:43.180Z",
+                    "end": "2026-12-03T15:36:44.683Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"15:32:58.084401427\\n15:32:58.195059291\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/deps-clippy-1",
+            "start": "2026-12-03T15:36:44.111Z",
+            "end": "2026-12-03T15:36:45.338Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:44.111Z",
+                    "end": "2026-12-03T15:36:45.338Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":1,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"    Checking predicates v3.1.4\\n    Checking bstr v1.14.0\\n    Checking time v0.3.55\\n    Checking yasna v0.6.0\\n    Checking rcgen v0.14.10\\n    Checking logq-server v0.0.1 (/workspace/repo/crates/logq-server)\\n    Checking logq-cli v0.0.1 (/workspace/repo/crates/logq-cli)\\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 34.03s\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/deps-docs-benches-1",
+            "start": "2026-12-03T15:36:44.172Z",
+            "end": "2026-12-03T15:36:45.386Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:44.172Z",
+                    "end": "2026-12-03T15:36:45.386Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":1,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"   Compiling normalize-line-endings v0.3.0\\n   Compiling predicates-tree v1.0.13\\n   Compiling predicates v3.1.4\\n   Compiling rcgen v0.14.10\\n   Compiling logq-server v0.0.1 (/workspace/repo/crates/logq-server)\\n   Compiling bstr v1.14.0\\n   Compiling logq-cli v0.0.1 (/workspace/repo/crates/logq-cli)\\n    Finished `bench` profile [optimized + debuginfo] target(s) in 56.30s\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/deps-test-1",
+            "start": "2026-12-03T15:36:44.174Z",
+            "end": "2026-12-03T15:36:45.772Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:44.174Z",
+                    "end": "2026-12-03T15:36:45.772Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":1,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"   Compiling predicates-tree v1.0.13\\n   Compiling time v0.3.55\\n   Compiling predicates v3.1.4\\n   Compiling bstr v1.14.0\\n   Compiling yasna v0.6.0\\n   Compiling rcgen v0.14.10\\n   Compiling logq-cli v0.0.1 (/workspace/repo/crates/logq-cli)\\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 34.57s\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/deps-build-x86_64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:44.210Z",
+            "end": "2026-12-03T15:36:45.398Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:44.210Z",
+                    "end": "2026-12-03T15:36:45.398Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":1,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"   Compiling bitflags v2.13.2\\n   Compiling rustls-platform-verifier v0.7.1\\n   Compiling tower-http v0.6.11\\n   Compiling hyper-rustls v0.27.10\\n   Compiling reqwest v0.13.5\\n   Compiling logq-server v0.0.1 (/workspace/repo/crates/logq-server)\\n   Compiling logq-cli v0.0.1 (/workspace/repo/crates/logq-cli)\\n    Finished `release` profile [optimized] target(s) in 40.08s\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/deps-build-x86_64-unknown-linux-musl-1",
+            "start": "2026-12-03T15:36:44.236Z",
+            "end": "2026-12-03T15:36:45.386Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:44.236Z",
+                    "end": "2026-12-03T15:36:45.386Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":1,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"   Compiling bitflags v2.13.2\\n   Compiling tower-http v0.6.11\\n   Compiling rustls-platform-verifier v0.7.1\\n   Compiling hyper-rustls v0.27.10\\n   Compiling reqwest v0.13.5\\n   Compiling logq-server v0.0.1 (/workspace/repo/crates/logq-server)\\n   Compiling logq-cli v0.0.1 (/workspace/repo/crates/logq-cli)\\n    Finished `release` profile [optimized] target(s) in 35.57s\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/deps-build-aarch64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:44.302Z",
+            "end": "2026-12-03T15:36:45.476Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:44.302Z",
+                    "end": "2026-12-03T15:36:45.476Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":1,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"   Compiling bitflags v2.13.2\\n   Compiling tower-http v0.6.11\\n   Compiling rustls-platform-verifier v0.7.1\\n   Compiling hyper-rustls v0.27.10\\n   Compiling reqwest v0.13.5\\n   Compiling logq-server v0.0.1 (/workspace/repo/crates/logq-server)\\n   Compiling logq-cli v0.0.1 (/workspace/repo/crates/logq-cli)\\n    Finished `release` profile [optimized] target(s) in 41.06s\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/recipe-1",
+            "start": "2026-12-03T15:36:44.714Z",
+            "end": "2026-12-03T15:36:46.093Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:44.714Z",
+                    "end": "2026-12-03T15:36:46.093Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144349654482,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144349654482\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/deps-clippy-1",
+            "start": "2026-12-03T15:36:45.371Z",
+            "end": "2026-12-03T15:36:46.456Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:45.371Z",
+                    "end": "2026-12-03T15:36:46.456Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144358855284,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144358855284\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/deps-build-x86_64-unknown-linux-musl-1",
+            "start": "2026-12-03T15:36:45.413Z",
+            "end": "2026-12-03T15:36:46.665Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:45.413Z",
+                    "end": "2026-12-03T15:36:46.665Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144358856559,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144358856559\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/deps-docs-benches-1",
+            "start": "2026-12-03T15:36:45.415Z",
+            "end": "2026-12-03T15:36:47.118Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:45.415Z",
+                    "end": "2026-12-03T15:36:47.118Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144358850425,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144358850425\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/deps-build-x86_64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:45.418Z",
+            "end": "2026-12-03T15:36:47.428Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:45.418Z",
+                    "end": "2026-12-03T15:36:47.428Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144358855352,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144358855352\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/deps-build-aarch64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:36:45.510Z",
+            "end": "2026-12-03T15:36:46.737Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:45.510Z",
+                    "end": "2026-12-03T15:36:46.737Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144358856132,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144358856132\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/deps-test-1",
+            "start": "2026-12-03T15:36:45.803Z",
+            "end": "2026-12-03T15:36:46.951Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:45.803Z",
+                    "end": "2026-12-03T15:36:46.951Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144358855261,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144358855261\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/fmt-1",
+            "start": "2026-12-03T15:36:53.295Z",
+            "end": "2026-12-03T15:36:53.322Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:53.295Z",
+                    "end": "2026-12-03T15:36:53.322Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "11",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/fmt-1",
+            "start": "2026-12-03T15:36:53.351Z",
+            "end": "2026-12-03T15:36:54.620Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:53.351Z",
+                    "end": "2026-12-03T15:36:54.620Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":11,\"exitCode\":0,\"why\":\"\",\"tail\":\"\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/deny-1",
+            "start": "2026-12-03T15:36:54.831Z",
+            "end": "2026-12-03T15:36:54.859Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:54.831Z",
+                    "end": "2026-12-03T15:36:54.859Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "12",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/deny-1",
+            "start": "2026-12-03T15:36:54.886Z",
+            "end": "2026-12-03T15:36:56.035Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:54.886Z",
+                    "end": "2026-12-03T15:36:56.035Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":12,\"exitCode\":0,\"why\":\"\",\"tail\":\"          ├── same-file v1.0.6\\n          │   └── walkdir v2.5.1\\n          │       ├── criterion v0.8.2 (*)\\n          │       └── (build) jni v0.22.4\\n          │           └── rustls-platform-verifier v0.7.1 (*)\\n          └── walkdir v2.5.1 (*)\\n\\nadvisories ok, bans ok, licenses ok, sources ok\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/clippy-1",
+            "start": "2026-12-03T15:36:59.656Z",
+            "end": "2026-12-03T15:36:59.686Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:59.656Z",
+                    "end": "2026-12-03T15:36:59.686Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "17",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/clippy-1",
+            "start": "2026-12-03T15:36:59.717Z",
+            "end": "2026-12-03T15:37:01.011Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:36:59.717Z",
+                    "end": "2026-12-03T15:37:01.011Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":17,\"exitCode\":0,\"why\":\"\",\"tail\":\"    Checking logq-core v0.1.0 (/workspace/repo/crates/logq-core)\\n    Checking logq-store v0.1.0 (/workspace/repo/crates/logq-store)\\n    Checking logq-query v0.1.0 (/workspace/repo/crates/logq-query)\\n    Checking logq-server v0.1.0 (/workspace/repo/crates/logq-server)\\n    Checking logq-cli v0.1.0 (/workspace/repo/crates/logq-cli)\\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.48s\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/test-1",
+            "start": "2026-12-03T15:37:06.241Z",
+            "end": "2026-12-03T15:37:06.267Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:37:06.241Z",
+                    "end": "2026-12-03T15:37:06.267Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "23",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/test-1",
+            "start": "2026-12-03T15:37:06.294Z",
+            "end": "2026-12-03T15:37:07.532Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:37:06.294Z",
+                    "end": "2026-12-03T15:37:07.532Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":23,\"exitCode\":0,\"why\":\"\",\"tail\":\"   Doc-tests logq_store\\n\\nrunning 1 test\\ntest crates/logq-store/src/lib.rs - (line 8) ... ok\\n\\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\\n\\nall doctests ran in 0.29s; merged doctests compilation took 0.28s\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/build-x86_64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:37:33.396Z",
+            "end": "2026-12-03T15:37:33.424Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:37:33.396Z",
+                    "end": "2026-12-03T15:37:33.424Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "50",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/build-x86_64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:37:33.453Z",
+            "end": "2026-12-03T15:37:34.936Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:37:33.453Z",
+                    "end": "2026-12-03T15:37:34.936Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":50,\"exitCode\":0,\"why\":\"\",\"tail\":\"   Compiling logq-store v0.1.0 (/workspace/repo/crates/logq-store)\\n   Compiling logq-query v0.1.0 (/workspace/repo/crates/logq-query)\\n   Compiling logq-server v0.1.0 (/workspace/repo/crates/logq-server)\\n   Compiling logq-cli v0.1.0 (/workspace/repo/crates/logq-cli)\\n    Finished `release` profile [optimized] target(s) in 36.02s\\ntotal 19024\\n-rwxr-xr-x 1 root root 9836208 Dec  3 15:37 logq\\n-rwxr-xr-x 1 root root 9661848 Dec  3 15:37 logq-server\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/build-x86_64-unknown-linux-musl-1",
+            "start": "2026-12-03T15:37:38.668Z",
+            "end": "2026-12-03T15:37:38.695Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:37:38.668Z",
+                    "end": "2026-12-03T15:37:38.695Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "55",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/build-x86_64-unknown-linux-musl-1",
+            "start": "2026-12-03T15:37:38.723Z",
+            "end": "2026-12-03T15:37:40.031Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:37:38.723Z",
+                    "end": "2026-12-03T15:37:40.031Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":55,\"exitCode\":0,\"why\":\"\",\"tail\":\"   Compiling logq-query v0.1.0 (/workspace/repo/crates/logq-query)\\n   Compiling logq-store v0.1.0 (/workspace/repo/crates/logq-store)\\n   Compiling logq-server v0.1.0 (/workspace/repo/crates/logq-server)\\n   Compiling logq-cli v0.1.0 (/workspace/repo/crates/logq-cli)\\n    Finished `release` profile [optimized] target(s) in 38.48s\\ntotal 18972\\n-rwxr-xr-x 1 root root 9821664 Dec  3 15:37 logq\\n-rwxr-xr-x 1 root root 9603112 Dec  3 15:37 logq-server\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/build-aarch64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:37:42.239Z",
+            "end": "2026-12-03T15:37:42.265Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:37:42.239Z",
+                    "end": "2026-12-03T15:37:42.265Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "59",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/build-aarch64-unknown-linux-gnu-1",
+            "start": "2026-12-03T15:37:42.294Z",
+            "end": "2026-12-03T15:37:43.407Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:37:42.294Z",
+                    "end": "2026-12-03T15:37:43.407Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":59,\"exitCode\":0,\"why\":\"\",\"tail\":\"   Compiling logq-query v0.1.0 (/workspace/repo/crates/logq-query)\\n   Compiling logq-store v0.1.0 (/workspace/repo/crates/logq-store)\\n   Compiling logq-server v0.1.0 (/workspace/repo/crates/logq-server)\\n   Compiling logq-cli v0.1.0 (/workspace/repo/crates/logq-cli)\\n    Finished `release` profile [optimized] target(s) in 36.27s\\ntotal 18420\\n-rwxr-xr-x 1 root root 9503064 Dec  3 15:37 logq\\n-rwxr-xr-x 1 root root 9411248 Dec  3 15:37 logq-server\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/docs-benches-1",
+            "start": "2026-12-03T15:39:39.553Z",
+            "end": "2026-12-03T15:39:39.578Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:39:39.553Z",
+                    "end": "2026-12-03T15:39:39.578Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "176",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/docs-benches-1",
+            "start": "2026-12-03T15:39:39.605Z",
+            "end": "2026-12-03T15:39:41.330Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:39:39.605Z",
+                    "end": "2026-12-03T15:39:41.330Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":176,\"exitCode\":0,\"why\":\"\",\"tail\":\"e-24bbc7465bb45044)\\n  Executable benches src/lib.rs (target/release/deps/logq_query-90a296a922b3261a)\\n  Executable benches/query.rs (target/release/deps/query-4bc119c4674cc670)\\n  Executable benches src/lib.rs (target/release/deps/logq_server-aae3712c8f0bd75d)\\n  Executable benches src/main.rs (target/release/deps/logq_server-47b0bc6f2b5ef3b5)\\n  Executable benches src/lib.rs (target/release/deps/logq_store-ca26d17c72c31cbc)\\n  Executable benches/store.rs (target/release/deps/store-b19f8cc49c5ec7fb)\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/summary-1",
+            "start": "2026-12-03T15:39:39.605Z",
+            "end": "2026-12-03T15:39:39.634Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:39:39.605Z",
+                    "end": "2026-12-03T15:39:39.634Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "187",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/summary-1",
+            "start": "2026-12-03T15:39:39.663Z",
+            "end": "2026-12-03T15:39:41.651Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:39:39.663Z",
+                    "end": "2026-12-03T15:39:41.651Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144349210615,\"url\":\"https://github.com/tomashobza/synth-rust-logq/runs/144349210615\"}",
+            "success": true,
+            "type": "step"
+        }
+    ]
+}

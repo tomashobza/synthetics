@@ -1,0 +1,1094 @@
+{
+    "id": "cf_d285776bcd65976585ab38611c079fe2cbea1463ad7f06c13377285f5af2e004",
+    "params": {
+        "sha": "c0b76357f474255832a9d91a21fbb47b5af38089"
+    },
+    "trigger": {
+        "source": "api"
+    },
+    "versionId": "abc59a63-2b04-43c5-a2e5-b7dd5c093159",
+    "queued": "2026-12-03T15:05:21.201Z",
+    "start": "2026-12-03T15:05:23.328Z",
+    "end": "2026-12-03T15:09:27.405Z",
+    "success": true,
+    "error": null,
+    "output": {
+        "conclusion": "passed",
+        "sha": "c0b76357f474255832a9d91a21fbb47b5af38089",
+        "installCached": false,
+        "steps": [
+            {
+                "name": "cf/install",
+                "result": "passed",
+                "seconds": 54
+            },
+            {
+                "name": "cf/typecheck",
+                "result": "passed",
+                "seconds": 108
+            },
+            {
+                "name": "cf/format:check",
+                "result": "passed",
+                "seconds": 108
+            },
+            {
+                "name": "cf/doctor",
+                "result": "passed",
+                "seconds": 110
+            },
+            {
+                "name": "cf/lint",
+                "result": "passed",
+                "seconds": 113
+            },
+            {
+                "name": "cf/test",
+                "result": "passed",
+                "seconds": 161
+            },
+            {
+                "name": "cf/build",
+                "result": "passed",
+                "seconds": 169
+            }
+        ]
+    },
+    "rollback": null,
+    "status": "complete",
+    "step_count": 43,
+    "steps": [
+        {
+            "name": "resolve commit-1",
+            "start": "2026-12-03T15:05:23.404Z",
+            "end": "2026-12-03T15:05:23.435Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:05:23.404Z",
+                    "end": "2026-12-03T15:05:23.435Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "c0b76357f474255832a9d91a21fbb47b5af38089",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/summary-1",
+            "start": "2026-12-03T15:05:23.465Z",
+            "end": "2026-12-03T15:05:23.492Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:05:23.465Z",
+                    "end": "2026-12-03T15:05:23.492Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310323510",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/summary-1",
+            "start": "2026-12-03T15:05:23.522Z",
+            "end": "2026-12-03T15:05:26.702Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:05:23.522Z",
+                    "end": "2026-12-03T15:05:26.702Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144349347741,\"url\":\"https://github.com/tomashobza/synth-expo-habits/runs/144349347741\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "read package.json-1",
+            "start": "2026-12-03T15:05:23.522Z",
+            "end": "2026-12-03T15:05:26.015Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:05:23.522Z",
+                    "end": "2026-12-03T15:05:26.015Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"exists\":true,\"invalid\":\"\",\"scripts\":{\"start\":\"expo start --port 8081\",\"android\":\"expo start --android --port 8081\",\"ios\":\"expo start --ios --port 8081\",\"web\":\"expo start --web --port 8081\",\"lint\":\"expo lint --max-warnings 0\",\"format:check\":\"prettier --check .\",\"format\":\"prettier --write .\",\"typecheck\":\"tsc --noEmit\",\"test\":\"jest\",\"test:unit\":\"jest --selectProjects unit\",\"test:integration\":\"jest --selectProjects integration\",\"test:ui\":\"jest --selectProjects ui\",\"doctor\":\"npx --yes expo-doctor\",\"build:web\":\"expo export --platform web --output-dir dist/web\",\"build:android\":\"expo export --platform android --output-dir dist/android\",\"build\":\"npm run build:web && npm run build:android\"},\"packageManager\":\"npm@11.20.0\",\"lockfiles\":[\"package-lock.json\"],\"yarnBerry\":false,\"workspaces\":false,\"nodeModulesLinker\":false}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "download code-1",
+            "start": "2026-12-03T15:05:24.576Z",
+            "end": "2026-12-03T15:05:30.641Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:05:24.576Z",
+                    "end": "2026-12-03T15:05:30.641Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 3,
+                    "delay": "5 seconds",
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"outputs\":{\"repo\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo\",\"hash\":\"7102a756ccff7e67398779cee81e8c808d1087933cfafd6d8af142b98dfddec7\",\"expiresAt\":1796915128508,\"data\":{\"ref\":\"7e36b2c0-1fe3-44b5-a944-454a0dd4edb8\",\"file\":null}},\"deps\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/deps\",\"hash\":\"75d67b7ffe89ace77fd92467c69b73545d5b5dbbee246f88b9edc68b99a20249\",\"expiresAt\":1796915130539,\"data\":{\"ref\":\"a1fa3ccf-00e0-418a-a052-8582db8df8d9\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "download code (.)-1",
+            "start": "2026-12-03T15:05:26.580Z",
+            "end": "2026-12-03T15:05:42.142Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:05:26.580Z",
+                    "end": "2026-12-03T15:05:42.142Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 3,
+                    "delay": "5 seconds",
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"outputs\":{\"repo\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo\",\"hash\":\"7102a756ccff7e67398779cee81e8c808d1087933cfafd6d8af142b98dfddec7\",\"expiresAt\":1796915140561,\"data\":{\"ref\":\"be319800-40cd-4ec6-9dcc-461809d90fb0\",\"file\":null}},\"deps\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/deps\",\"hash\":\"75d67b7ffe89ace77fd92467c69b73545d5b5dbbee246f88b9edc68b99a20249\",\"expiresAt\":1796915142002,\"data\":{\"ref\":\"2d78e67d-37ba-4c2e-a512-c381aca910c6\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/install-1",
+            "start": "2026-12-03T15:05:42.171Z",
+            "end": "2026-12-03T15:05:42.204Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:05:42.171Z",
+                    "end": "2026-12-03T15:05:42.204Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310342208",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/install-1",
+            "start": "2026-12-03T15:05:42.233Z",
+            "end": "2026-12-03T15:05:43.514Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:05:42.233Z",
+                    "end": "2026-12-03T15:05:43.514Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144352355628,\"url\":\"https://github.com/tomashobza/synth-expo-habits/runs/144352355628\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "install-1",
+            "start": "2026-12-03T15:05:42.233Z",
+            "end": "2026-12-03T15:06:36.015Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:05:42.233Z",
+                    "end": "2026-12-03T15:06:36.015Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{\"node_modules\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/deps/node_modules\",\"hash\":\"b3a7dd3917e532c6f2b1135445c58534f369b88ccd402e1c6bbb7927bbbe7786\",\"expiresAt\":1796915192863,\"data\":{\"ref\":\"fef60594-a631-4b2f-b8f4-13451e0a7621\",\"file\":null}},\"corepack\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/.corepack\",\"hash\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"expiresAt\":1796915193762,\"data\":{\"ref\":\"e32c10e6-3c15-4d95-89dc-0a73a990ac00\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation\\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerab[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/install-1",
+            "start": "2026-12-03T15:06:36.049Z",
+            "end": "2026-12-03T15:06:36.080Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.049Z",
+                    "end": "2026-12-03T15:06:36.080Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "54",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/install-1",
+            "start": "2026-12-03T15:06:36.109Z",
+            "end": "2026-12-03T15:06:37.987Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.109Z",
+                    "end": "2026-12-03T15:06:37.987Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":54,\"exitCode\":0,\"why\":\"\",\"tail\":\"To address all issues (including breaking changes), run:\\n  npm audit fix --force\\n\\nRun `npm audit` for details.\\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\\nnpm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)\\nnpm warn install-scripts\\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/lint-1",
+            "start": "2026-12-03T15:06:36.109Z",
+            "end": "2026-12-03T15:06:36.136Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.109Z",
+                    "end": "2026-12-03T15:06:36.136Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310396150",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/format:check-1",
+            "start": "2026-12-03T15:06:36.109Z",
+            "end": "2026-12-03T15:06:36.144Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.109Z",
+                    "end": "2026-12-03T15:06:36.144Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310396159",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/typecheck-1",
+            "start": "2026-12-03T15:06:36.109Z",
+            "end": "2026-12-03T15:06:36.152Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.109Z",
+                    "end": "2026-12-03T15:06:36.152Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310396169",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/doctor-1",
+            "start": "2026-12-03T15:06:36.109Z",
+            "end": "2026-12-03T15:06:36.159Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.109Z",
+                    "end": "2026-12-03T15:06:36.159Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310396177",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/test-1",
+            "start": "2026-12-03T15:06:36.109Z",
+            "end": "2026-12-03T15:06:36.164Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.109Z",
+                    "end": "2026-12-03T15:06:36.164Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310396183",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/build-1",
+            "start": "2026-12-03T15:06:36.109Z",
+            "end": "2026-12-03T15:06:36.164Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.109Z",
+                    "end": "2026-12-03T15:06:36.164Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796310396183",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/lint-1",
+            "start": "2026-12-03T15:06:36.177Z",
+            "end": "2026-12-03T15:06:37.893Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.177Z",
+                    "end": "2026-12-03T15:06:37.893Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144353009753,\"url\":\"https://github.com/tomashobza/synth-expo-habits/runs/144353009753\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "lint-1",
+            "start": "2026-12-03T15:06:36.177Z",
+            "end": "2026-12-03T15:08:28.756Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.177Z",
+                    "end": "2026-12-03T15:08:28.756Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"\\n> expo-habits@1.0.0 lint\\n> expo lint --max-warnings 0\\n\\n\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/format:check-1",
+            "start": "2026-12-03T15:06:36.178Z",
+            "end": "2026-12-03T15:06:37.968Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.178Z",
+                    "end": "2026-12-03T15:06:37.968Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144353010302,\"url\":\"https://github.com/tomashobza/synth-expo-habits/runs/144353010302\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "format:check-1",
+            "start": "2026-12-03T15:06:36.178Z",
+            "end": "2026-12-03T15:08:24.056Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.178Z",
+                    "end": "2026-12-03T15:08:24.056Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"\\n> expo-habits@1.0.0 format:check\\n> prettier --check .\\n\\nChecking formatting...\\nAll matched files use Prettier code style!\\n\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/typecheck-1",
+            "start": "2026-12-03T15:06:36.186Z",
+            "end": "2026-12-03T15:06:37.587Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.186Z",
+                    "end": "2026-12-03T15:06:37.587Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144353005543,\"url\":\"https://github.com/tomashobza/synth-expo-habits/runs/144353005543\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "typecheck-1",
+            "start": "2026-12-03T15:06:36.186Z",
+            "end": "2026-12-03T15:08:23.859Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.186Z",
+                    "end": "2026-12-03T15:08:23.859Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"\\n> expo-habits@1.0.0 typecheck\\n> tsc --noEmit\\n\\n\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/doctor-1",
+            "start": "2026-12-03T15:06:36.188Z",
+            "end": "2026-12-03T15:06:38.022Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.188Z",
+                    "end": "2026-12-03T15:06:38.022Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144353010653,\"url\":\"https://github.com/tomashobza/synth-expo-habits/runs/144353010653\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "doctor-1",
+            "start": "2026-12-03T15:06:36.188Z",
+            "end": "2026-12-03T15:08:25.769Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.188Z",
+                    "end": "2026-12-03T15:08:25.769Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"\\n> expo-habits@1.0.0 doctor\\n> npx --yes expo-doctor\\n\\nRunning 20 checks on your project...\\n20/20 checks passed. No issues detected!\\n\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/test-1",
+            "start": "2026-12-03T15:06:36.188Z",
+            "end": "2026-12-03T15:06:37.909Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.188Z",
+                    "end": "2026-12-03T15:06:37.909Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144353010059,\"url\":\"https://github.com/tomashobza/synth-expo-habits/runs/144353010059\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "test-1",
+            "start": "2026-12-03T15:06:36.188Z",
+            "end": "2026-12-03T15:09:17.553Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.188Z",
+                    "end": "2026-12-03T15:09:17.553Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "20 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"\\n> expo-habits@1.0.0 test\\n> jest --ci\\n\\nPASS unit src/domain/__tests__/stats.test.ts\\nPASS integration src/data/__tests__/repositories.integration.test.ts\\nPASS ui src/features/habits/__tests__/HabitDetailScreen.test.tsx (47.356 s)\\nPASS unit src/domain/__tests__/backup.test.ts\\nPASS unit src/domain/__tests__/streaks.test.ts\\nPASS ui src/features/backup/__tests__/BackupScreen.test.tsx (49.893 s)\\nPASS unit src/domain/__tests__/habit.test.ts\\nPASS ui src/features/habits/__tests__/HabitFormScreen.test.tsx (49.187 s)\\nPASS unit src/i18n/__tests__/i18n.test.ts\\nPASS ui src/features/today/__tests__/TodayScreen.test.tsx\\nPASS integration src/state/__tests__/appStore.integration.test.ts\\nPASS integration src/data/__tests__/migrations.integration.test.ts\\nPASS unit src/features/reminders/__tests__/syncReminders.test.ts\\nPASS ui src/components/__tests__/components.test.tsx\\nPASS unit src/domain/__tests__/localDate.test.ts\\nPASS unit src/domain/__tests__/reminders.test.ts\\n[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/build-1",
+            "start": "2026-12-03T15:06:36.191Z",
+            "end": "2026-12-03T15:06:37.914Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.191Z",
+                    "end": "2026-12-03T15:06:37.914Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144353009509,\"url\":\"https://github.com/tomashobza/synth-expo-habits/runs/144353009509\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "build-1",
+            "start": "2026-12-03T15:06:36.191Z",
+            "end": "2026-12-03T15:09:25.528Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:06:36.191Z",
+                    "end": "2026-12-03T15:09:25.528Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "25 minutes"
+            },
+            "output": "{\"outputs\":{\"web\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/dist/web\",\"hash\":\"2afc2b4846953ac5dcd78f0641e598e1549b0644218cbb238dfb5112eb7052fe\",\"expiresAt\":1796915364027,\"data\":{\"ref\":\"33aa63e4-b431-4869-85f2-5cd5f0d5d1b5\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"\\n> expo-habits@1.0.0 build\\n> npm run build:web && npm run build:android\\n\\n\\n> expo-habits@1.0.0 build:web\\n> expo export --platform web --output-dir dist/web\\n\\nStarting Metro Bundler\\n\\n| (node:71) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\\n| (Use `node --trace-warnings ...` to show where the warning was created)\\n| (node:71) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\\n| (Use `node --trace-warnings ...` to show where the warning was created)\\n| (node:71) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\\n| (Use `node --trace-warnings ...` to show where the warning was created)\\nWeb Bundled 24563ms node_modules/expo-router/entry[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/typecheck-1",
+            "start": "2026-12-03T15:08:23.888Z",
+            "end": "2026-12-03T15:08:23.915Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:08:23.888Z",
+                    "end": "2026-12-03T15:08:23.915Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "108",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/typecheck-1",
+            "start": "2026-12-03T15:08:23.942Z",
+            "end": "2026-12-03T15:08:25.751Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:08:23.942Z",
+                    "end": "2026-12-03T15:08:25.751Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":108,\"exitCode\":0,\"why\":\"\",\"tail\":\"\\n> expo-habits@1.0.0 typecheck\\n> tsc --noEmit\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/format:check-1",
+            "start": "2026-12-03T15:08:24.084Z",
+            "end": "2026-12-03T15:08:24.111Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:08:24.084Z",
+                    "end": "2026-12-03T15:08:24.111Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "108",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/format:check-1",
+            "start": "2026-12-03T15:08:24.137Z",
+            "end": "2026-12-03T15:08:25.925Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:08:24.137Z",
+                    "end": "2026-12-03T15:08:25.925Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":108,\"exitCode\":0,\"why\":\"\",\"tail\":\"\\n> expo-habits@1.0.0 format:check\\n> prettier --check .\\n\\nChecking formatting...\\nAll matched files use Prettier code style!\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/doctor-1",
+            "start": "2026-12-03T15:08:25.796Z",
+            "end": "2026-12-03T15:08:25.823Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:08:25.796Z",
+                    "end": "2026-12-03T15:08:25.823Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "110",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/doctor-1",
+            "start": "2026-12-03T15:08:25.851Z",
+            "end": "2026-12-03T15:08:26.942Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:08:25.851Z",
+                    "end": "2026-12-03T15:08:26.942Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":110,\"exitCode\":0,\"why\":\"\",\"tail\":\"\\n> expo-habits@1.0.0 doctor\\n> npx --yes expo-doctor\\n\\nRunning 20 checks on your project...\\n20/20 checks passed. No issues detected!\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/lint-1",
+            "start": "2026-12-03T15:08:28.782Z",
+            "end": "2026-12-03T15:08:28.807Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:08:28.782Z",
+                    "end": "2026-12-03T15:08:28.807Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "113",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/lint-1",
+            "start": "2026-12-03T15:08:28.835Z",
+            "end": "2026-12-03T15:08:37.581Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:08:28.835Z",
+                    "end": "2026-12-03T15:08:37.581Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":113,\"exitCode\":0,\"why\":\"\",\"tail\":\"\\n> expo-habits@1.0.0 lint\\n> expo lint --max-warnings 0\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/test-1",
+            "start": "2026-12-03T15:09:17.581Z",
+            "end": "2026-12-03T15:09:17.608Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:17.581Z",
+                    "end": "2026-12-03T15:09:17.608Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "161",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/test-1",
+            "start": "2026-12-03T15:09:17.635Z",
+            "end": "2026-12-03T15:09:19.019Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:17.635Z",
+                    "end": "2026-12-03T15:09:19.019Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":161,\"exitCode\":0,\"why\":\"\",\"tail\":\"PASS ui src/features/calendar/__tests__/CalendarScreen.test.tsx\\nPASS ui src/state/__tests__/AppProviders.test.tsx\\n\\nTest Suites: 26 passed, 26 total\\nTests:       247 passed, 247 total\\nSnapshots:   0 total\\nTime:        54.644 s\\nRan all test suites in 3 projects.\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/build-1",
+            "start": "2026-12-03T15:09:25.556Z",
+            "end": "2026-12-03T15:09:25.585Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:25.556Z",
+                    "end": "2026-12-03T15:09:25.585Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "169",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/build-1",
+            "start": "2026-12-03T15:09:25.611Z",
+            "end": "2026-12-03T15:09:27.038Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:25.611Z",
+                    "end": "2026-12-03T15:09:27.038Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":169,\"exitCode\":0,\"why\":\"\",\"tail\":\"\\n› android bundles (1):\\n_expo/static/js/android/entry-5b9982737d55d5cb9858b054f73ef779.hbc (3.6MB)\\n\\n› Files (1):\\nmetadata.json (1.8KB)\\n\\nExported: dist/android\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/summary-1",
+            "start": "2026-12-03T15:09:25.611Z",
+            "end": "2026-12-03T15:09:25.638Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:25.611Z",
+                    "end": "2026-12-03T15:09:25.638Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "242",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/summary-1",
+            "start": "2026-12-03T15:09:25.667Z",
+            "end": "2026-12-03T15:09:27.379Z",
+            "attempts": [
+                {
+                    "start": "2026-12-03T15:09:25.667Z",
+                    "end": "2026-12-03T15:09:27.379Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144349347741,\"url\":\"https://github.com/tomashobza/synth-expo-habits/runs/144349347741\"}",
+            "success": true,
+            "type": "step"
+        }
+    ]
+}
