@@ -1,7 +1,8 @@
 # Where Cloudflare CI is slower than GitHub Actions, and why
 
 Data: 8 real projects (`projects/`), same commit on both systems. GitHub Actions `ubuntu-latest`
-(4 vCPU) vs Cloudflare CI `standard-4` (4 vCPU). Per project: GHA cold + warm rerun, CF cold + warm
+(4 vCPU) vs Cloudflare CI `standard-4` (4 vCPU). Walls measured from run start (GHA `run_started_at`, CF instance queued); an earlier
+summary used GHA run creation and is ~1 s/run higher. Per project: GHA cold + warm rerun, CF cold + warm
 rerun (Dec 3), and one more CF run on Dec 4 ("hot": every cache warm) that has per-phase runner
 telemetry (Ready Analytics `step_runner_attempt`: start / restore / command / save). Timelines:
 `traces/traces.html`. Numbers: `traces/analysis.json`. Confidence: **Confirmed** (measured directly),
@@ -11,9 +12,9 @@ telemetry (Ready Analytics `step_runner_attempt`: start / restore / command / sa
 
 | | GHA | CF | CF / GHA |
 |---|---|---|---|
-| first run, sum of 8 projects | 955 s | 1394 s | **1.46×** |
-| rerun, same commit | 577 s | 827 s | **1.43×** |
-| CF "hot" (everything cached) vs GHA rerun | 577 s | 662 s | 1.15× (1.00× without kt-ledger) |
+| first run, sum of 8 projects | 949 s | 1394 s | **1.47×** |
+| rerun, same commit | 571 s | 827 s | **1.45×** |
+| CF "hot" (everything cached) vs GHA rerun | 571 s | 662 s | 1.16× (1.00× without kt-ledger) |
 
 Cloudflare loses on every first run (7 of 8 slower, 1 tie) and on most reruns. It only ties GitHub
 once every cache is warm on the same commit, which is the least important case in practice: a

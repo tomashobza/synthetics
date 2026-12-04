@@ -19,12 +19,12 @@ small grey "Confidence: Confirmed / Likely / Possible" tag. Little text; numbers
    Testcontainers, 7.7k), expo-habits (Expo, 10.9k), compose-chat (polyglot docker compose, 11.7k).
    Line: "Idiomatic CI on each: GitHub Actions ubuntu-latest vs Cloudflare CI standard-4, both 4 vCPU."
 3. **Headline: "We're ~1.45× slower, first run and rerun."** Grouped horizontal bars per project,
-   first run (GHA vs CF) and rerun (GHA vs CF), with the sums 955 s vs 1394 s and 577 s vs 827 s.
+   first run (GHA vs CF) and rerun (GHA vs CF), with the sums 949 s vs 1394 s and 571 s vs 827 s.
    Per-project numbers (GHA cold/warm, CF cold/warm): cf-ticketing 48/37, 121/59; rust-logq 186/148,
    246/190; turbo-shop 80/63, 131/92; go-taskq 66/69, 112/72; py-feedhub 82/58, 91/91; kt-ledger
    253/48, 254/166; expo-habits 84/75, 246/55; compose-chat 150/73, 193/102.
 4. **"We only tie when everything is already cached."** CF hot run vs GHA rerun: cf-ticketing 44 vs
-   37, rust-logq 115 vs 148, turbo-shop 60 vs 63, go-taskq 65 vs 70, py-feedhub 66 vs 58, kt-ledger
+   37, rust-logq 115 vs 148, turbo-shop 60 vs 63, go-taskq 65 vs 69, py-feedhub 66 vs 58, kt-ledger
    137 vs 48 (GHA replays Gradle-cached tests), expo-habits 73 vs 75, compose-chat 104 vs 73.
    Takeaway line: a new commit is the common case, and that's where we lose.
 5. **Signal 1: "We set up in series; GitHub sets up in parallel."** A simplified two-lane timeline of
