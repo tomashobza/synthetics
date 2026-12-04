@@ -102,3 +102,12 @@ py-feedhub, expo-habits; gap on kt-ledger (2.3×, GHA's Gradle build cache) and 
 (1.3×). go-taskq excluded: the bench's touch broke gofmt on both systems. rust-logq's
 `graceful_shutdown_persists_data_and_frees_port` test failed on CF 2 of 6 times, never on GHA.
 So the 1.47× first-run gap is mostly cold setup (signals 1–3), not steady state.
+
+## Update: plain step.runner() pipelines (Dec 4 evening, `bench/results.csv`)
+Same bench (N=5, all 8 projects) after dropping the starter wrapper. New commit: GHA 597 s vs CF 710 s,
+**1.19×**; rerun: 585 s vs 698 s, **1.19×**. Same ratio as with the wrapper (1.19× / 1.23×): the
+wrapper's extra container was within noise, the gap is in the platform (signals 1–5). Biggest gaps:
+kt-ledger 2.6× (Gradle build cache), compose-chat 1.2–1.4×. CF ahead on go-taskq (0.86×) and
+turbo-shop's new-commit runs (0.58×, GHA had slow outliers). rust-logq's
+`graceful_shutdown_persists_data_and_frees_port` is flaky on both systems (GHA 3/12, CF 2/12), not CF-only.
+Wrapper-era data: `bench/results-wrapper.csv`.

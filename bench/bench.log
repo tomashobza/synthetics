@@ -1,191 +1,193 @@
-14:02:52 rust-logq     change#0 gha 121s 
-14:02:52 rust-logq     change#0 cf  124s FAILED
-14:03:31 kt-ledger     change#0 gha 65s 
-14:03:31 kt-ledger     change#0 cf  157s 
-14:05:05 rust-logq     rerun#0 gha 119s 
-14:05:05 rust-logq     rerun#0 cf  100s 
-14:06:06 kt-ledger     rerun#0 gha 55s 
-14:06:06 kt-ledger     rerun#0 cf  146s 
-14:07:31 rust-logq     change#1 gha 114s 
-14:07:31 rust-logq     change#1 cf  139s 
-14:08:43 kt-ledger     change#1 gha 62s 
-14:08:43 kt-ledger     change#1 cf  147s 
-14:09:43 rust-logq     rerun#1 gha 122s 
-14:09:43 rust-logq     rerun#1 cf  99s 
-14:11:20 kt-ledger     rerun#1 gha 61s 
-14:11:20 kt-ledger     rerun#1 cf  145s 
-14:12:22 rust-logq     change#2 gha 144s 
-14:12:22 rust-logq     change#2 cf  141s 
-14:13:45 kt-ledger     change#2 gha 69s 
-14:13:45 kt-ledger     change#2 cf  135s 
-14:14:57 rust-logq     rerun#2 gha 149s 
-14:14:57 rust-logq     rerun#2 cf  95s 
-14:15:48 kt-ledger     rerun#2 gha 54s 
-14:15:48 kt-ledger     rerun#2 cf  115s 
-14:17:49 rust-logq     change#3 gha 120s 
-14:17:49 rust-logq     change#3 cf  161s 
-14:18:31 kt-ledger     change#3 gha 73s 
-14:18:31 kt-ledger     change#3 cf  155s 
-14:20:05 rust-logq     rerun#3 gha 111s 
-14:20:05 rust-logq     rerun#3 cf  125s 
-14:20:55 kt-ledger     rerun#3 gha 52s 
-14:20:55 kt-ledger     rerun#3 cf  140s 
-14:22:52 rust-logq     change#4 gha 150s 
-14:22:52 rust-logq     change#4 cf  136s 
-14:23:34 kt-ledger     change#4 gha 57s 
-14:23:34 kt-ledger     change#4 cf  152s 
-14:25:19 rust-logq     rerun#4 gha 140s 
-14:25:19 rust-logq     rerun#4 cf  111s 
-14:26:12 kt-ledger     rerun#4 gha 56s 
-14:26:12 kt-ledger     rerun#4 cf  156s 
-14:28:09 rust-logq     change#5 gha 153s 
-14:28:09 rust-logq     change#5 cf  131s FAILED
-14:28:38 kt-ledger     change#5 gha 65s 
-14:28:38 kt-ledger     change#5 cf  137s 
-14:31:25 kt-ledger     rerun#5 gha 44s 
-14:31:25 kt-ledger     rerun#5 cf  157s 
-14:31:32 rust-logq     rerun#5 gha 153s 
-14:31:32 rust-logq     rerun#5 cf  196s 
-14:33:02 turbo-shop    change#0 gha 80s 
-14:33:02 turbo-shop    change#0 cf  54s 
-14:33:10 compose-chat  change#0 gha 91s 
-14:33:10 compose-chat  change#0 cf  95s 
-14:34:24 turbo-shop    rerun#0 gha 57s 
-14:34:24 turbo-shop    rerun#0 cf  71s 
-14:35:17 compose-chat  rerun#0 gha 69s 
-14:35:17 compose-chat  rerun#0 cf  120s 
-14:35:48 turbo-shop    change#1 gha 66s 
-14:35:48 turbo-shop    change#1 cf  73s 
-14:37:00 compose-chat  change#1 gha 70s 
-14:37:00 compose-chat  change#1 cf  95s 
-14:37:10 turbo-shop    rerun#1 gha 52s 
-14:37:10 turbo-shop    rerun#1 cf  71s 
-14:38:50 compose-chat  rerun#1 gha 81s 
-14:38:50 compose-chat  rerun#1 cf  98s 
-14:38:59 turbo-shop    change#2 gha 80s 
-14:38:59 turbo-shop    change#2 cf  72s 
-14:40:32 turbo-shop    rerun#2 gha 53s 
-14:40:32 turbo-shop    rerun#2 cf  73s 
-14:41:56 compose-chat  change#2 gha 74s 
-14:41:56 compose-chat  change#2 cf  176s 
-14:42:04 turbo-shop    change#3 gha 73s 
-14:42:04 turbo-shop    change#3 cf  56s 
-14:43:24 turbo-shop    iter 3 error: Command failed: gh api repos/tomashobza/synth-turbo-shop/actions/runs/47356729684
-Get "https://api.github.com/repos/tomashobza/synth-turbo-shop/actions/runs/47356729684": dial tcp 140.82.121.5:443: connect: connection refused
-
-14:43:28 turbo-shop    iter 4 error: Command failed: git push -q origin HEAD:main
-ssh: connect to host github.com port 22: Connection refused
-fatal: Could not read from remote repository.
-
-Please make sure you have the correct access rights
-and the repository exists.
-
-14:43:28 turbo-shop    iter 5 error: Command failed: git push -q origin HEAD:main
-ssh: connect to host github.com port 22: Connection refused
-fatal: Could not read from remote repository.
-
-Please make sure you have the correct access rights
-and the repository exists.
-
-14:45:04 compose-chat  rerun#2 gha 69s 
-14:45:04 compose-chat  rerun#2 cf  133s 
-14:45:15 expo-habits   change#0 gha 72s 
-14:45:15 expo-habits   change#0 cf  80s 
-14:46:44 expo-habits   rerun#0 gha 78s 
-14:46:44 expo-habits   rerun#0 cf  77s 
-14:46:51 compose-chat  change#3 gha 92s 
-14:46:51 compose-chat  change#3 cf  98s 
-14:48:15 expo-habits   change#1 gha 55s 
-14:48:15 expo-habits   change#1 cf  77s 
-14:48:32 compose-chat  rerun#3 gha 71s 
-14:48:32 compose-chat  rerun#3 cf  95s 
-14:49:35 expo-habits   rerun#1 gha 66s 
-14:49:35 expo-habits   rerun#1 cf  59s 
-14:51:00 compose-chat  change#4 gha 75s 
-14:51:00 compose-chat  change#4 cf  133s 
-14:51:07 expo-habits   change#2 gha 76s 
-14:51:07 expo-habits   change#2 cf  68s 
-14:52:36 expo-habits   rerun#2 gha 75s 
-14:52:36 expo-habits   rerun#2 cf  61s 
-14:52:43 compose-chat  rerun#4 gha 76s 
-14:52:43 compose-chat  rerun#4 cf  97s 
-14:54:00 expo-habits   change#3 gha 73s 
-14:54:00 expo-habits   change#3 cf  59s 
-14:55:30 expo-habits   rerun#3 gha 78s 
-14:55:30 expo-habits   rerun#3 cf  88s 
-14:55:38 compose-chat  change#5 gha 155s 
-14:55:38 compose-chat  change#5 cf  99s 
-14:56:52 expo-habits   change#4 gha 71s 
-14:56:52 expo-habits   change#4 cf  70s 
-14:57:32 compose-chat  rerun#5 gha 69s 
-14:57:32 compose-chat  rerun#5 cf  99s 
-14:58:13 expo-habits   rerun#4 gha 66s 
-14:58:13 expo-habits   rerun#4 cf  72s 
-14:58:32 cf-ticketing  change#0 gha 36s 
-14:58:32 cf-ticketing  change#0 cf  48s 
-14:59:28 expo-habits   change#5 gha 57s 
-14:59:28 expo-habits   change#5 cf  70s 
-14:59:33 cf-ticketing  rerun#0 gha 35s 
-14:59:33 cf-ticketing  rerun#0 cf  50s 
-15:00:31 cf-ticketing  change#1 gha 41s 
-15:00:31 cf-ticketing  change#1 cf  43s 
-15:01:00 expo-habits   rerun#5 gha 83s 
-15:01:00 expo-habits   rerun#5 cf  88s 
-15:01:33 cf-ticketing  rerun#1 gha 40s 
-15:01:33 cf-ticketing  rerun#1 cf  53s 
-15:02:26 go-taskq      change#0 gha 75s FAILED
-15:02:26 go-taskq      change#0 cf  66s FAILED
-15:02:33 cf-ticketing  change#2 gha 35s 
-15:02:33 cf-ticketing  change#2 cf  51s 
-15:03:39 cf-ticketing  rerun#2 gha 51s 
-15:03:39 cf-ticketing  rerun#2 cf  37s 
-15:03:48 go-taskq      rerun#0 gha 70s FAILED
-15:03:48 go-taskq      rerun#0 cf  73s FAILED
-15:04:30 cf-ticketing  change#3 gha 39s 
-15:04:30 cf-ticketing  change#3 cf  36s 
-15:05:10 go-taskq      change#1 gha 65s FAILED
-15:05:10 go-taskq      change#1 cf  75s FAILED
-15:05:17 cf-ticketing  rerun#3 gha 37s 
-15:05:17 cf-ticketing  rerun#3 cf  42s 
-15:06:15 cf-ticketing  change#4 gha 46s 
-15:06:15 cf-ticketing  change#4 cf  39s 
-15:06:22 go-taskq      rerun#1 gha 56s FAILED
-15:06:22 go-taskq      rerun#1 cf  68s FAILED
-15:07:08 cf-ticketing  rerun#4 gha 37s 
-15:07:08 cf-ticketing  rerun#4 cf  47s 
-15:07:49 go-taskq      change#2 gha 70s FAILED
-15:07:49 go-taskq      change#2 cf  71s FAILED
-15:08:07 cf-ticketing  change#5 gha 42s 
-15:08:07 cf-ticketing  change#5 cf  37s 
-15:09:04 cf-ticketing  rerun#5 gha 39s 
-15:09:04 cf-ticketing  rerun#5 cf  48s 
-15:09:14 go-taskq      rerun#2 gha 64s FAILED
-15:09:14 go-taskq      rerun#2 cf  78s FAILED
-15:10:29 py-feedhub    change#0 gha 46s 
-15:10:29 py-feedhub    change#0 cf  77s 
-15:11:08 go-taskq      change#3 gha 96s FAILED
-15:11:08 go-taskq      change#3 cf  56s FAILED
-15:11:48 py-feedhub    rerun#0 gha 59s 
-15:11:48 py-feedhub    rerun#0 cf  68s 
-15:12:39 go-taskq      rerun#3 gha 79s FAILED
-15:12:39 go-taskq      rerun#3 cf  66s FAILED
-15:13:10 py-feedhub    change#1 gha 51s 
-15:13:10 py-feedhub    change#1 cf  72s 
-15:14:11 go-taskq      change#4 gha 83s FAILED
-15:14:11 go-taskq      change#4 cf  55s FAILED
-15:14:18 py-feedhub    rerun#1 gha 58s 
-15:14:18 py-feedhub    rerun#1 cf  64s 
-15:15:22 go-taskq      rerun#4 gha 63s FAILED
-15:15:22 go-taskq      rerun#4 cf  65s FAILED
-15:15:30 py-feedhub    change#2 gha 53s 
-15:15:30 py-feedhub    change#2 cf  46s 
-15:16:37 py-feedhub    rerun#2 gha 61s 
-15:16:37 py-feedhub    rerun#2 cf  47s 
-15:16:45 go-taskq      change#5 gha 71s FAILED
-15:16:45 go-taskq      change#5 cf  53s FAILED
-15:17:49 py-feedhub    change#3 gha 61s 
-15:17:49 py-feedhub    change#3 cf  54s 
-15:18:09 go-taskq      rerun#5 gha 58s FAILED
-15:18:09 go-taskq      rerun#5 cf  75s FAILED
-15:18:55 py-feedhub    rerun#3 gha 57s 
-15:18:55 py-feedhub    rerun#3 cf  55s 
+16:52:12 kt-ledger     change#0 gha 94s 
+16:52:12 kt-ledger     change#0 cf  151s 
+16:53:12 rust-logq     change#0 gha 214s FAILED
+16:53:12 rust-logq     change#0 cf  121s 
+16:54:36 kt-ledger     rerun#0 gha 57s 
+16:54:36 kt-ledger     rerun#0 cf  136s 
+16:55:28 rust-logq     rerun#0 gha 125s 
+16:55:28 rust-logq     rerun#0 cf  122s 
+16:57:36 kt-ledger     change#1 gha 62s 
+16:57:36 kt-ledger     change#1 cf  168s 
+16:58:07 rust-logq     change#1 gha 124s FAILED
+16:58:07 rust-logq     change#1 cf  148s 
+17:00:03 kt-ledger     rerun#1 gha 49s 
+17:00:03 kt-ledger     rerun#1 cf  142s 
+17:00:45 rust-logq     rerun#1 gha 142s 
+17:00:45 rust-logq     rerun#1 cf  110s FAILED
+17:02:54 kt-ledger     change#2 gha 59s 
+17:02:54 kt-ledger     change#2 cf  164s 
+17:03:23 rust-logq     change#2 gha 121s 
+17:03:23 rust-logq     change#2 cf  148s 
+17:05:31 kt-ledger     rerun#2 gha 58s 
+17:05:31 kt-ledger     rerun#2 cf  146s 
+17:06:02 rust-logq     rerun#2 gha 120s FAILED
+17:06:02 rust-logq     rerun#2 cf  153s 
+17:07:48 kt-ledger     change#3 gha 81s 
+17:07:48 kt-ledger     change#3 cf  131s 
+17:08:38 rust-logq     change#3 gha 145s 
+17:08:38 rust-logq     change#3 cf  119s FAILED
+17:10:02 kt-ledger     rerun#3 gha 53s 
+17:10:02 kt-ledger     rerun#3 cf  131s 
+17:11:16 rust-logq     rerun#3 gha 144s 
+17:11:16 rust-logq     rerun#3 cf  150s 
+17:12:31 kt-ledger     change#4 gha 63s 
+17:12:31 kt-ledger     change#4 cf  143s 
+17:13:21 rust-logq     change#4 gha 105s 
+17:13:21 rust-logq     change#4 cf  115s 
+17:14:56 kt-ledger     rerun#4 gha 47s 
+17:14:56 kt-ledger     rerun#4 cf  144s 
+17:15:59 rust-logq     rerun#4 gha 144s 
+17:15:59 rust-logq     rerun#4 cf  134s 
+17:18:24 rust-logq     change#5 gha 100s 
+17:18:24 rust-logq     change#5 cf  136s 
+17:18:40 kt-ledger     change#5 gha 72s 
+17:18:40 kt-ledger     change#5 cf  209s 
+17:20:38 rust-logq     rerun#5 gha 124s 
+17:20:38 rust-logq     rerun#5 cf  120s 
+17:20:44 kt-ledger     rerun#5 gha 60s 
+17:20:44 kt-ledger     rerun#5 cf  118s 
+17:22:32 compose-chat  change#0 gha 77s 
+17:22:32 compose-chat  change#0 cf  100s 
+17:23:22 turbo-shop    change#0 gha 70s 
+17:23:22 turbo-shop    change#0 cf  148s 
+17:24:30 turbo-shop    rerun#0 gha 56s 
+17:24:30 turbo-shop    rerun#0 cf  55s 
+17:24:58 compose-chat  rerun#0 gha 81s 
+17:24:58 compose-chat  rerun#0 cf  141s 
+17:26:51 compose-chat  change#1 gha 97s 
+17:26:51 compose-chat  change#1 cf  95s 
+17:28:44 turbo-shop    change#1 gha 241s 
+17:28:44 turbo-shop    change#1 cf  110s 
+17:28:49 compose-chat  rerun#1 gha 72s 
+17:28:49 compose-chat  rerun#1 cf  110s 
+17:29:57 turbo-shop    rerun#1 gha 57s 
+17:29:57 turbo-shop    rerun#1 cf  70s 
+17:31:10 compose-chat  change#2 gha 108s 
+17:31:10 compose-chat  change#2 cf  112s 
+17:32:23 turbo-shop    change#2 gha 127s 
+17:32:23 turbo-shop    change#2 cf  88s 
+17:33:03 compose-chat  rerun#2 gha 87s 
+17:33:03 compose-chat  rerun#2 cf  111s 
+17:33:56 turbo-shop    rerun#2 gha 62s 
+17:33:56 turbo-shop    rerun#2 cf  83s 
+17:35:21 compose-chat  change#3 gha 84s 
+17:35:21 compose-chat  change#3 cf  130s 
+17:35:39 turbo-shop    change#3 gha 91s 
+17:35:39 turbo-shop    change#3 cf  53s 
+17:37:41 turbo-shop    rerun#3 gha 111s 
+17:37:41 turbo-shop    rerun#3 cf  69s 
+17:37:59 compose-chat  rerun#3 gha 96s 
+17:37:59 compose-chat  rerun#3 cf  156s 
+17:39:12 turbo-shop    change#4 gha 77s 
+17:39:12 turbo-shop    change#4 cf  52s 
+17:40:26 compose-chat  change#4 gha 100s 
+17:40:26 compose-chat  change#4 cf  137s 
+17:40:33 turbo-shop    rerun#4 gha 72s 
+17:40:33 turbo-shop    rerun#4 cf  47s 
+17:42:02 compose-chat  rerun#4 gha 76s 
+17:42:02 compose-chat  rerun#4 cf  94s 
+17:42:21 turbo-shop    change#5 gha 87s 
+17:42:21 turbo-shop    change#5 cf  50s 
+17:43:39 turbo-shop    rerun#5 gha 63s 
+17:43:39 turbo-shop    rerun#5 cf  48s 
+17:43:47 compose-chat  change#5 gha 77s 
+17:43:47 compose-chat  change#5 cf  96s 
+17:45:12 expo-habits   change#0 gha 67s 
+17:45:12 expo-habits   change#0 cf  77s 
+17:45:30 compose-chat  rerun#5 gha 80s 
+17:45:30 compose-chat  rerun#5 cf  96s 
+17:46:29 cf-ticketing  change#0 gha 32s 
+17:46:29 cf-ticketing  change#0 cf  46s 
+17:46:46 expo-habits   rerun#0 gha 79s 
+17:46:46 expo-habits   rerun#0 cf  51s 
+17:47:16 cf-ticketing  rerun#0 gha 37s 
+17:47:16 cf-ticketing  rerun#0 cf  40s 
+17:48:04 cf-ticketing  change#1 gha 35s 
+17:48:04 cf-ticketing  change#1 cf  40s 
+17:48:11 expo-habits   change#1 gha 74s 
+17:48:11 expo-habits   change#1 cf  70s 
+17:48:51 cf-ticketing  rerun#1 gha 34s 
+17:48:51 cf-ticketing  rerun#1 cf  38s 
+17:49:33 expo-habits   rerun#1 gha 57s 
+17:49:33 expo-habits   rerun#1 cf  72s 
+17:49:41 cf-ticketing  change#2 gha 40s 
+17:49:41 cf-ticketing  change#2 cf  37s 
+17:50:37 cf-ticketing  rerun#2 gha 46s 
+17:50:37 cf-ticketing  rerun#2 cf  42s 
+17:51:08 expo-habits   change#2 gha 68s 
+17:51:08 expo-habits   change#2 cf  88s 
+17:51:36 cf-ticketing  change#3 gha 41s 
+17:51:36 cf-ticketing  change#3 cf  34s 
+17:52:32 cf-ticketing  rerun#3 gha 49s 
+17:52:32 cf-ticketing  rerun#3 cf  37s 
+17:52:39 expo-habits   rerun#2 gha 73s 
+17:52:39 expo-habits   rerun#2 cf  76s 
+17:53:32 cf-ticketing  change#4 gha 41s 
+17:53:32 cf-ticketing  change#4 cf  42s 
+17:54:12 expo-habits   change#3 gha 63s 
+17:54:12 expo-habits   change#3 cf  85s 
+17:54:19 cf-ticketing  rerun#4 gha 39s 
+17:54:19 cf-ticketing  rerun#4 cf  37s 
+17:55:07 cf-ticketing  change#5 gha 37s 
+17:55:07 cf-ticketing  change#5 cf  42s 
+17:55:46 expo-habits   rerun#3 gha 81s 
+17:55:46 expo-habits   rerun#3 cf  76s 
+17:56:04 cf-ticketing  rerun#5 gha 51s 
+17:56:04 cf-ticketing  rerun#5 cf  38s 
+17:57:19 expo-habits   change#4 gha 73s 
+17:57:19 expo-habits   change#4 cf  80s 
+17:57:25 go-taskq      change#0 gha 71s 
+17:57:25 go-taskq      change#0 cf  59s 
+17:58:40 expo-habits   rerun#4 gha 61s 
+17:58:40 expo-habits   rerun#4 cf  69s 
+17:58:46 go-taskq      rerun#0 gha 52s 
+17:58:46 go-taskq      rerun#0 cf  76s 
+18:00:02 expo-habits   change#5 gha 71s 
+18:00:02 expo-habits   change#5 cf  74s 
+18:00:08 go-taskq      change#1 gha 67s 
+18:00:08 go-taskq      change#1 cf  53s 
+18:01:22 expo-habits   rerun#5 gha 71s 
+18:01:22 expo-habits   rerun#5 cf  73s 
+18:01:30 go-taskq      rerun#1 gha 76s 
+18:01:30 go-taskq      rerun#1 cf  58s 
+18:02:49 go-taskq      change#2 gha 66s 
+18:02:49 go-taskq      change#2 cf  62s 
+18:02:56 py-feedhub    change#0 gha 54s 
+18:02:56 py-feedhub    change#0 cf  85s 
+18:04:09 go-taskq      rerun#2 gha 69s 
+18:04:09 go-taskq      rerun#2 cf  75s 
+18:04:27 py-feedhub    rerun#0 gha 57s 
+18:04:27 py-feedhub    rerun#0 cf  80s 
+18:05:29 go-taskq      change#3 gha 71s 
+18:05:29 go-taskq      change#3 cf  57s 
+18:05:36 py-feedhub    change#1 gha 55s 
+18:05:36 py-feedhub    change#1 cf  62s 
+18:06:50 go-taskq      rerun#3 gha 66s 
+18:06:50 go-taskq      rerun#3 cf  78s 
+18:06:57 py-feedhub    rerun#1 gha 60s 
+18:06:57 py-feedhub    rerun#1 cf  73s 
+18:08:12 go-taskq      change#4 gha 65s 
+18:08:12 go-taskq      change#4 cf  58s 
+18:08:29 py-feedhub    change#2 gha 57s 
+18:08:29 py-feedhub    change#2 cf  80s 
+18:09:26 py-feedhub    rerun#2 gha 50s 
+18:09:26 py-feedhub    rerun#2 cf  49s 
+18:09:34 go-taskq      rerun#4 gha 74s 
+18:09:34 go-taskq      rerun#4 cf  57s 
+18:10:37 py-feedhub    change#3 gha 54s 
+18:10:37 py-feedhub    change#3 cf  52s 
+18:10:55 go-taskq      change#5 gha 68s 
+18:10:55 go-taskq      change#5 cf  68s 
+18:11:45 py-feedhub    rerun#3 gha 60s 
+18:11:45 py-feedhub    rerun#3 cf  54s 
+18:12:15 go-taskq      rerun#5 gha 66s 
+18:12:15 go-taskq      rerun#5 cf  69s 
+18:13:05 py-feedhub    change#4 gha 55s 
+18:13:05 py-feedhub    change#4 cf  69s 
+18:14:12 py-feedhub    rerun#4 gha 52s 
+18:14:12 py-feedhub    rerun#4 cf  46s 
+18:15:16 py-feedhub    change#5 gha 52s 
+18:15:16 py-feedhub    change#5 cf  52s 
+18:16:35 py-feedhub    rerun#5 gha 63s 
+18:16:35 py-feedhub    rerun#5 cf  69s 
+18:16:35 all           done

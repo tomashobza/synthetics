@@ -1,0 +1,20 @@
+
+## change  (median s [min–max], n; CF/GHA)
+cf-ticketing  gha   41.0 [35–46] n=5   cf   38.8 [36–51] n=5   0.95x
+compose-chat  gha   75.0 [70–155] n=5   cf   99.0 [95–176] n=5   1.32x
+expo-habits   gha   71.0 [55–76] n=5   cf   69.9 [59–77] n=5   0.98x
+kt-ledger     gha   65.0 [57–73] n=5   cf  147.4 [135–155] n=5   2.27x
+py-feedhub    gha   53.0 [51–61] n=5   cf   53.7 [46–72] n=5   1.01x
+rust-logq     gha  144.0 [114–153] n=5   cf  139.8 [136–161] n=4 fail=1   0.97x
+turbo-shop    gha   73.0 [66–80] n=3   cf   72.0 [56–73] n=3   0.99x
+sum           gha  522.0   cf  620.6   1.19x
+
+## rerun  (median s [min–max], n; CF/GHA)
+cf-ticketing  gha   39.0 [37–51] n=5   cf   47.0 [37–53] n=5   1.21x
+compose-chat  gha   71.0 [69–81] n=5   cf   98.1 [95–133] n=5   1.38x
+expo-habits   gha   75.0 [66–83] n=5   cf   71.7 [59–88] n=5   0.96x
+kt-ledger     gha   54.0 [44–61] n=5   cf  145.0 [115–157] n=5   2.69x
+py-feedhub    gha   57.0 [51–61] n=5   cf   54.8 [47–68] n=5   0.96x
+rust-logq     gha  140.0 [111–153] n=5   cf  111.3 [95–196] n=5   0.79x
+turbo-shop    gha   52.5 [52–53] n=2   cf   72.2 [71–73] n=2   1.38x
+sum           gha  488.5   cf  600.1   1.23x
