@@ -94,3 +94,11 @@ smaller (rust docs 155 / 124 s). One sample per cell is not enough to quote.
 5. **Microbenchmark `standard-4`** (6): one single-thread CPU and one disk benchmark vs `ubuntu-latest`.
 6. **Re-run with N=5** (7) before quoting any number, and redo go-taskq/py-feedhub with their Docker
    builds (they skipped them on CF, so CF numbers there are flattering).
+
+## Update: repeated runs (Dec 4, `bench/`)
+New commit touching one source file, warm caches, median of 3–5 runs per project (iteration 0 is a
+warm-up): GHA 522 s vs CF 621 s, **1.19×**. Parity (±5 %) on cf-ticketing, rust-logq, turbo-shop,
+py-feedhub, expo-habits; gap on kt-ledger (2.3×, GHA's Gradle build cache) and compose-chat
+(1.3×). go-taskq excluded: the bench's touch broke gofmt on both systems. rust-logq's
+`graceful_shutdown_persists_data_and_frees_port` test failed on CF 2 of 6 times, never on GHA.
+So the 1.47× first-run gap is mostly cold setup (signals 1–3), not steady state.
