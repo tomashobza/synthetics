@@ -1,0 +1,750 @@
+{
+    "id": "cf_b8f9d716317e88c0b71ecda16bbbf29c2b0c5612f081f04b086e445c66cb07d4",
+    "params": {
+        "sha": "1308e4cb6c7c5547990e92fa1b05bdbdc3355bb3"
+    },
+    "trigger": {
+        "source": "api"
+    },
+    "versionId": "97d26207-d998-447f-87cd-306df03db10a",
+    "queued": "2026-12-04T12:32:36.361Z",
+    "start": "2026-12-04T12:32:37.753Z",
+    "end": "2026-12-04T12:33:42.422Z",
+    "success": true,
+    "error": null,
+    "output": {
+        "conclusion": "passed",
+        "sha": "1308e4cb6c7c5547990e92fa1b05bdbdc3355bb3",
+        "installCached": null,
+        "steps": [
+            {
+                "name": "cf/install",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/image",
+                "result": "skipped",
+                "seconds": null
+            },
+            {
+                "name": "cf/lint",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/build",
+                "result": "passed",
+                "seconds": 6
+            },
+            {
+                "name": "cf/test",
+                "result": "passed",
+                "seconds": 57
+            }
+        ]
+    },
+    "rollback": null,
+    "status": "complete",
+    "step_count": 29,
+    "steps": [
+        {
+            "name": "resolve commit-1",
+            "start": "2026-12-04T12:32:37.810Z",
+            "end": "2026-12-04T12:32:37.826Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:37.810Z",
+                    "end": "2026-12-04T12:32:37.826Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1308e4cb6c7c5547990e92fa1b05bdbdc3355bb3",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/summary-1",
+            "start": "2026-12-04T12:32:37.841Z",
+            "end": "2026-12-04T12:32:37.855Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:37.841Z",
+                    "end": "2026-12-04T12:32:37.855Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796387557887",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/summary-1",
+            "start": "2026-12-04T12:32:37.871Z",
+            "end": "2026-12-04T12:32:39.932Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:37.871Z",
+                    "end": "2026-12-04T12:32:39.932Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144347005120,\"url\":\"https://github.com/tomashobza/synth-py-feedhub/runs/144347005120\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "download code-1",
+            "start": "2026-12-04T12:32:38.418Z",
+            "end": "2026-12-04T12:32:43.587Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:38.418Z",
+                    "end": "2026-12-04T12:32:43.587Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 3,
+                    "delay": "5 seconds",
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"outputs\":{\"repo\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo\",\"hash\":\"995ec0953a2fd9a9482c636c1f9d5ced7ff8b249fa931b6ad0cec7918f14706f\",\"expiresAt\":1796992362108,\"data\":{\"ref\":\"739d9f99-1afa-40f1-aed0-c4ffc014b2b0\",\"file\":null}},\"deps\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/deps\",\"hash\":\"971f4f2f42a7e1052da575ef130b65217e2917ba206daf309a84481b9a345cfd\",\"expiresAt\":1796992363479,\"data\":{\"ref\":\"a1f17f95-86c2-4c28-916b-efcb5baa2b2d\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/install-1",
+            "start": "2026-12-04T12:32:43.605Z",
+            "end": "2026-12-04T12:32:43.622Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:43.605Z",
+                    "end": "2026-12-04T12:32:43.622Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796387563632",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/install-1",
+            "start": "2026-12-04T12:32:43.637Z",
+            "end": "2026-12-04T12:32:44.822Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:43.637Z",
+                    "end": "2026-12-04T12:32:44.822Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144348399763,\"url\":\"https://github.com/tomashobza/synth-py-feedhub/runs/144348399763\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "install-1",
+            "start": "2026-12-04T12:32:43.637Z",
+            "end": "2026-12-04T12:32:43.920Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:43.637Z",
+                    "end": "2026-12-04T12:32:43.920Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{\"venv\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/venv\",\"hash\":\"df6a22600733a4bdf58ba92bcf2109dd24c8dbf121b60ee21771958ab2c1722e\",\"expiresAt\":1796915755907,\"data\":{\"ref\":\"7b4d39f2-62be-430a-a2f3-deecae9ad775\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13\\nCreating virtual environment at: /workspace/venv\\nResolved 64 packages in 9ms\\nDownloading asyncpg (3.6MiB)\\nDownloading pygments (1.2MiB)\\nDownloading uvloop (4.3MiB)\\nDownloading ruff (10.2MiB)\\nDownloading sqlalchemy (4.5MiB)\\nDownloading mypy (14.8MiB)\\nDownloading pydantic-core (2.2MiB)\\nDownloading ast-serialize (1.3MiB)\\n Downloaded ast-serialize\\n Downloaded pydantic-core\\n Downloaded asyncpg\\n Downloaded pygments\\n Downloaded uvloop\\n Downloaded sqlalchemy\\n Downloaded ruff\\n Downloaded mypy\\nPrepared 62 packages in 1.40s\\nInstalled 62 packages in 599ms\\n + alembic==1.20.1\\n + annotated-doc==0.0.7\\n + annotated-types==0.8.0\\n + anyio==4.16.0\\n + argon2-cffi==25.1.0\\n[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/install-1",
+            "start": "2026-12-04T12:32:43.940Z",
+            "end": "2026-12-04T12:32:43.955Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:43.940Z",
+                    "end": "2026-12-04T12:32:43.955Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/lint-1",
+            "start": "2026-12-04T12:32:43.975Z",
+            "end": "2026-12-04T12:32:43.985Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:43.975Z",
+                    "end": "2026-12-04T12:32:43.985Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796387564015",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/test-1",
+            "start": "2026-12-04T12:32:43.975Z",
+            "end": "2026-12-04T12:32:43.987Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:43.975Z",
+                    "end": "2026-12-04T12:32:43.987Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796387564020",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/build-1",
+            "start": "2026-12-04T12:32:43.975Z",
+            "end": "2026-12-04T12:32:43.987Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:43.975Z",
+                    "end": "2026-12-04T12:32:43.987Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796387564020",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "skip cf/image-1",
+            "start": "2026-12-04T12:32:43.975Z",
+            "end": "2026-12-04T12:32:45.087Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:43.975Z",
+                    "end": "2026-12-04T12:32:45.087Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144348516517,\"url\":\"https://github.com/tomashobza/synth-py-feedhub/runs/144348516517\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/lint-1",
+            "start": "2026-12-04T12:32:44.002Z",
+            "end": "2026-12-04T12:32:45.398Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:44.002Z",
+                    "end": "2026-12-04T12:32:45.398Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144348524832,\"url\":\"https://github.com/tomashobza/synth-py-feedhub/runs/144348524832\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "lint-1",
+            "start": "2026-12-04T12:32:44.002Z",
+            "end": "2026-12-04T12:32:44.192Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:44.002Z",
+                    "end": "2026-12-04T12:32:44.192Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"Resolved 64 packages in 7ms\\n   Building feedhub @ file:///workspace/repo\\n      Built feedhub @ file:///workspace/repo\\nPrepared 1 package in 1.39s\\nInstalled 1 package in 3ms\\n + feedhub==0.1.0 (from file:///workspace/repo)\\nAll checks passed!\\n71 files already formatted\\nSuccess: no issues found in 70 source files\\n\",\"truncated\":false},\"cached\":true}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/test-1",
+            "start": "2026-12-04T12:32:44.006Z",
+            "end": "2026-12-04T12:32:45.140Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:44.006Z",
+                    "end": "2026-12-04T12:32:45.140Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144348519430,\"url\":\"https://github.com/tomashobza/synth-py-feedhub/runs/144348519430\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "test-1",
+            "start": "2026-12-04T12:32:44.006Z",
+            "end": "2026-12-04T12:33:41.144Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:44.006Z",
+                    "end": "2026-12-04T12:33:41.144Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "20 minutes"
+            },
+            "output": "{\"outputs\":{\"coverage\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/coverage.xml\",\"hash\":\"3f9eadcccd6375ac20e9f00d8f27ea4d3946e251971534b1148c9d5ebac7e83e\",\"expiresAt\":1796992419327,\"data\":{\"ref\":\"e0a6b570-f3b4-4493-83e8-5c3d1e50f99a\",\"file\":\"coverage.xml\"}},\"junit\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/junit.xml\",\"hash\":\"93078eca635c3877c4acdcf8075a8234a34f9ef6cdc63fb4e78ac78d4c5b3901\",\"expiresAt\":1796992420727,\"data\":{\"ref\":\"a5253a7c-9566-4af0-9227-245fb53665a9\",\"file\":\"junit.xml\"}}},\"exitCode\":0,\"logs\":{\"data\":\"postgres on localhost:5435, redis on localhost:6380\\nResolved 64 packages in 6ms\\n   Building feedhub @ file:///workspace/repo\\n      Built feedhub @ file:///workspace/repo\\nPrepared 1 package in 1.05s\\nInstalled 1 package in 2ms\\n + feedhub==0.1.0 (from file:///workspace/repo)\\nINFO  [alembic.runtime.migration] Context impl PostgresqlImpl.\\nINFO  [alembic.runtime.migration] Will assume transactional DDL.\\nINFO  [alembic.runtime.migration] Running upgrade  -> d1f988b[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/build-1",
+            "start": "2026-12-04T12:32:44.006Z",
+            "end": "2026-12-04T12:32:45.141Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:44.006Z",
+                    "end": "2026-12-04T12:32:45.141Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144348525008,\"url\":\"https://github.com/tomashobza/synth-py-feedhub/runs/144348525008\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "build-1",
+            "start": "2026-12-04T12:32:44.006Z",
+            "end": "2026-12-04T12:32:50.082Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:44.006Z",
+                    "end": "2026-12-04T12:32:50.082Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{\"dist\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo/dist\",\"hash\":\"ab93d38ddfc836837311f23a93d85f78f4e0eae810ee5cba712142758486ecd6\",\"expiresAt\":1796992369902,\"data\":{\"ref\":\"bcb47b64-f720-4081-91fa-3398cfefea21\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"Building source distribution...\\nBuilding wheel from source distribution...\\nSuccessfully built dist/feedhub-0.1.0.tar.gz\\nSuccessfully built dist/feedhub-0.1.0-py3-none-any.whl\\n\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/lint-1",
+            "start": "2026-12-04T12:32:44.210Z",
+            "end": "2026-12-04T12:32:44.226Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:44.210Z",
+                    "end": "2026-12-04T12:32:44.226Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/install-1",
+            "start": "2026-12-04T12:32:44.839Z",
+            "end": "2026-12-04T12:32:45.859Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:44.839Z",
+                    "end": "2026-12-04T12:32:45.859Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\" + typer==0.29.3\\n + types-defusedxml==0.7.0.20260504\\n + typing-extensions==4.16.0\\n + typing-inspection==0.4.5\\n + uvicorn==0.55.0\\n + uvloop==0.23.0\\n + watchfiles==1.3.0\\n + websockets==17.4\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/lint-1",
+            "start": "2026-12-04T12:32:45.416Z",
+            "end": "2026-12-04T12:32:46.484Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:45.416Z",
+                    "end": "2026-12-04T12:32:46.484Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"   Building feedhub @ file:///workspace/repo\\n      Built feedhub @ file:///workspace/repo\\nPrepared 1 package in 1.39s\\nInstalled 1 package in 3ms\\n + feedhub==0.1.0 (from file:///workspace/repo)\\nAll checks passed!\\n71 files already formatted\\nSuccess: no issues found in 70 source files\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/install-1",
+            "start": "2026-12-04T12:32:45.875Z",
+            "end": "2026-12-04T12:32:46.871Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:45.875Z",
+                    "end": "2026-12-04T12:32:46.871Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144348399763,\"url\":\"https://github.com/tomashobza/synth-py-feedhub/runs/144348399763\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/lint-1",
+            "start": "2026-12-04T12:32:46.501Z",
+            "end": "2026-12-04T12:32:47.796Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.501Z",
+                    "end": "2026-12-04T12:32:47.796Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144348524832,\"url\":\"https://github.com/tomashobza/synth-py-feedhub/runs/144348524832\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/build-1",
+            "start": "2026-12-04T12:32:50.101Z",
+            "end": "2026-12-04T12:32:50.121Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:50.101Z",
+                    "end": "2026-12-04T12:32:50.121Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "6",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/build-1",
+            "start": "2026-12-04T12:32:50.141Z",
+            "end": "2026-12-04T12:32:51.460Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:50.141Z",
+                    "end": "2026-12-04T12:32:51.460Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":6,\"exitCode\":0,\"why\":\"\",\"tail\":\"Building source distribution...\\nBuilding wheel from source distribution...\\nSuccessfully built dist/feedhub-0.1.0.tar.gz\\nSuccessfully built dist/feedhub-0.1.0-py3-none-any.whl\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/test-1",
+            "start": "2026-12-04T12:33:41.158Z",
+            "end": "2026-12-04T12:33:41.174Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:33:41.158Z",
+                    "end": "2026-12-04T12:33:41.174Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "57",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/test-1",
+            "start": "2026-12-04T12:33:41.191Z",
+            "end": "2026-12-04T12:33:42.289Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:33:41.191Z",
+                    "end": "2026-12-04T12:33:42.289Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":57,\"exitCode\":0,\"why\":\"\",\"tail\":\"src/feedhub/urls.py                    48      2     22      1    96%   44-45, 63->exit\\n-------------------------------------------------------------------------------\\nTOTAL                                2264     57    498     37    96%\\n\\n19 files skipped due to complete coverage.\\nCoverage XML written to file coverage.xml\\nRequired test coverage of 90.0% reached. Total coverage: 96.45%\\n============================= 245 passed in 39.35s =============================\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/summary-1",
+            "start": "2026-12-04T12:33:41.191Z",
+            "end": "2026-12-04T12:33:41.207Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:33:41.191Z",
+                    "end": "2026-12-04T12:33:41.207Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "63",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/summary-1",
+            "start": "2026-12-04T12:33:41.223Z",
+            "end": "2026-12-04T12:33:42.404Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:33:41.223Z",
+                    "end": "2026-12-04T12:33:42.404Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144347005120,\"url\":\"https://github.com/tomashobza/synth-py-feedhub/runs/144347005120\"}",
+            "success": true,
+            "type": "step"
+        }
+    ]
+}

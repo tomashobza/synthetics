@@ -1,0 +1,1170 @@
+{
+    "id": "cf_26c1c9e7dc31d12c45d2d4074a60da7478ee58f743454283f4ff3267e1dc402b",
+    "params": {
+        "sha": "527fefe24d4d2bd80049e0e47fcdee777781d373"
+    },
+    "trigger": {
+        "source": "api"
+    },
+    "versionId": "3b582749-cb73-4b03-bedf-210a93274747",
+    "queued": "2026-12-04T12:32:33.591Z",
+    "start": "2026-12-04T12:32:35.102Z",
+    "end": "2026-12-04T12:33:33.995Z",
+    "success": true,
+    "error": null,
+    "output": {
+        "conclusion": "passed",
+        "sha": "527fefe24d4d2bd80049e0e47fcdee777781d373",
+        "installCached": null,
+        "steps": [
+            {
+                "name": "cf/install",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/format",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/lint",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/typecheck",
+                "result": "passed",
+                "seconds": 0,
+                "cached": true
+            },
+            {
+                "name": "cf/test",
+                "result": "passed",
+                "seconds": 16
+            },
+            {
+                "name": "cf/integration",
+                "result": "passed",
+                "seconds": 21
+            },
+            {
+                "name": "cf/e2e",
+                "result": "passed",
+                "seconds": 46
+            }
+        ]
+    },
+    "rollback": null,
+    "status": "complete",
+    "step_count": 46,
+    "steps": [
+        {
+            "name": "resolve commit-1",
+            "start": "2026-12-04T12:32:35.156Z",
+            "end": "2026-12-04T12:32:35.172Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:35.156Z",
+                    "end": "2026-12-04T12:32:35.172Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "527fefe24d4d2bd80049e0e47fcdee777781d373",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/summary-1",
+            "start": "2026-12-04T12:32:35.188Z",
+            "end": "2026-12-04T12:32:35.203Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:35.188Z",
+                    "end": "2026-12-04T12:32:35.203Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796387555222",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/summary-1",
+            "start": "2026-12-04T12:32:35.219Z",
+            "end": "2026-12-04T12:32:37.271Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:35.219Z",
+                    "end": "2026-12-04T12:32:37.271Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144354756251,\"url\":\"https://github.com/tomashobza/synth-turbo-shop/runs/144354756251\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "download code-1",
+            "start": "2026-12-04T12:32:36.298Z",
+            "end": "2026-12-04T12:32:43.279Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:36.298Z",
+                    "end": "2026-12-04T12:32:43.279Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 3,
+                    "delay": "5 seconds",
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"outputs\":{\"repo\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/repo\",\"hash\":\"b46fbdca8234588cc9b75b4f949c7d3c1fae21050b19c9b8409bec7eec82031c\",\"expiresAt\":1796992361786,\"data\":{\"ref\":\"cdba1e9f-e9ba-4f5e-a200-c89552bd1c9a\",\"file\":null}},\"deps\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/deps\",\"hash\":\"5cd9130a3964013bd7da1757abb6681f6f1232e76da8e4aa2ccc96a82996afa2\",\"expiresAt\":1796992363168,\"data\":{\"ref\":\"f3f7ed6b-b9d0-448c-8508-17c46b186172\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "collect manifests-1",
+            "start": "2026-12-04T12:32:43.294Z",
+            "end": "2026-12-04T12:32:46.315Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:43.294Z",
+                    "end": "2026-12-04T12:32:46.315Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 2,
+                    "delay": "5 seconds",
+                    "backoff": "exponential"
+                },
+                "timeout": "5 minutes"
+            },
+            "output": "{\"outputs\":{\"deps\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/deps\",\"hash\":\"5acd8e94a19e10fd06dde794738769f3223876fcbd3afd679136ac7000adcfdd\",\"expiresAt\":1796992366215,\"data\":{\"ref\":\"8c03e2e9-7759-4cfe-a234-159a54c3611d\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"\",\"truncated\":false}}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/install-1",
+            "start": "2026-12-04T12:32:46.330Z",
+            "end": "2026-12-04T12:32:46.344Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.330Z",
+                    "end": "2026-12-04T12:32:46.344Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796387566349",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/install-1",
+            "start": "2026-12-04T12:32:46.359Z",
+            "end": "2026-12-04T12:32:47.413Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.359Z",
+                    "end": "2026-12-04T12:32:47.413Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144354881140,\"url\":\"https://github.com/tomashobza/synth-turbo-shop/runs/144354881140\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "install-1",
+            "start": "2026-12-04T12:32:46.359Z",
+            "end": "2026-12-04T12:32:46.544Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.359Z",
+                    "end": "2026-12-04T12:32:46.544Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{\"modules\":{\"store\":\"charmstore\",\"version\":1,\"path\":\"/workspace/modules\",\"hash\":\"89bd94ea39a87df972cf895c29cdda005eb7737f4d492e1bb06691c62f3d06fe\",\"expiresAt\":1796916403860,\"data\":{\"ref\":\"71da03e0-8577-4d19-8fd0-82c752bab5e7\",\"file\":null}}},\"exitCode\":0,\"logs\":{\"data\":\"Scope: all 8 workspace projects\\n? Verifying lockfile against supply-chain policies (440 entries)...\\nPackages are hard linked from the content-addressable store to the virtual store.\\n  Content-addressable store is at: /root/.local/share/pnpm/store/v11\\n  Virtual store is at:             node_modules/.pnpm\\nDownloading @rolldown/binding-linux-x64-gnu@1.3.4: 0.00 B/9.44 MB\\nDownloading @next/swc-linux-x64-gnu@16.5.0: 0.00 B/37.30 MB\\nDownloading @img/sharp-libvips-linux-x64@1.3.5: 0.00 B/8.32 MB\\nDownloading @turbo/linux-64@2.11.13: 0.00 B/27.39 MB\\nDownloading next@16.5.0: 0.00 B/45.50 MB\\nDownloading @turbo/linux-64@2.11.13: 27.39 MB/27.39 MB, done\\n✓ Lockfile passes supply-chain policies (440 entries in 2.2s)\\nLockfile is up to da[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/install-1",
+            "start": "2026-12-04T12:32:46.561Z",
+            "end": "2026-12-04T12:32:46.577Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.561Z",
+                    "end": "2026-12-04T12:32:46.577Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/format-1",
+            "start": "2026-12-04T12:32:46.593Z",
+            "end": "2026-12-04T12:32:46.599Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.593Z",
+                    "end": "2026-12-04T12:32:46.599Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796387566622",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/lint-1",
+            "start": "2026-12-04T12:32:46.593Z",
+            "end": "2026-12-04T12:32:46.600Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.593Z",
+                    "end": "2026-12-04T12:32:46.600Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796387566624",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/typecheck-1",
+            "start": "2026-12-04T12:32:46.593Z",
+            "end": "2026-12-04T12:32:46.601Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.593Z",
+                    "end": "2026-12-04T12:32:46.601Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796387566626",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/test-1",
+            "start": "2026-12-04T12:32:46.593Z",
+            "end": "2026-12-04T12:32:46.603Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.593Z",
+                    "end": "2026-12-04T12:32:46.603Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796387566629",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/integration-1",
+            "start": "2026-12-04T12:32:46.593Z",
+            "end": "2026-12-04T12:32:46.612Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.593Z",
+                    "end": "2026-12-04T12:32:46.612Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796387566638",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "clock cf/e2e-1",
+            "start": "2026-12-04T12:32:46.593Z",
+            "end": "2026-12-04T12:32:46.614Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.593Z",
+                    "end": "2026-12-04T12:32:46.614Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "1796387566641",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/format-1",
+            "start": "2026-12-04T12:32:46.615Z",
+            "end": "2026-12-04T12:32:47.740Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.615Z",
+                    "end": "2026-12-04T12:32:47.740Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144355208502,\"url\":\"https://github.com/tomashobza/synth-turbo-shop/runs/144355208502\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "format-1",
+            "start": "2026-12-04T12:32:46.615Z",
+            "end": "2026-12-04T12:32:46.800Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.615Z",
+                    "end": "2026-12-04T12:32:46.800Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"$ prettier --check .\\nChecking formatting...\\nAll matched files use Prettier code style!\\n\",\"truncated\":false},\"cached\":true}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/lint-1",
+            "start": "2026-12-04T12:32:46.616Z",
+            "end": "2026-12-04T12:32:47.794Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.616Z",
+                    "end": "2026-12-04T12:32:47.794Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144355202267,\"url\":\"https://github.com/tomashobza/synth-turbo-shop/runs/144355202267\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "lint-1",
+            "start": "2026-12-04T12:32:46.616Z",
+            "end": "2026-12-04T12:32:46.806Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.616Z",
+                    "end": "2026-12-04T12:32:46.806Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"$ turbo run lint\\n\\n   • Packages in scope: @turbo-shop/admin, @turbo-shop/config, @turbo-shop/core, @turbo-shop/db, @turbo-shop/e2e, @turbo-shop/ui, @turbo-shop/web\\n   • Running lint in 7 packages\\n   • Remote caching disabled\\n\\n@turbo-shop/core:lint: cache miss, executing 52789bab456a11cf\\n@turbo-shop/ui:lint: cache miss, executing 9373f9f0bbf94086\\n@turbo-shop/web:lint: cache miss, executing c2a91b83672800fd\\n@turbo-shop/e2e:lint: cache miss, executing a35ef8447d398b8e\\n@turbo-shop/config:lint: cache miss, executing d533d633024ad491\\n@turbo-shop/db:lint: cache miss, executing 1d32dc26d775bd21\\n@turbo-shop/admin:lint: cache miss, executing fda336b0ecc1cead\\n@turbo-shop/admin:lint: $ eslint .\\n@turbo-shop/e2e:lint: $ eslint .\\n@turbo-shop/config:lint: $ eslint .\\n@turbo-shop/core:lint: $ eslint .\\n@turbo-shop/db:lint: $ eslint .\\n@turbo-shop/ui:lint: $ eslint .\\n@turbo-shop/web:lint: $ eslint .\\n\\n Tasks:    7 successful, 7 total\\nCached:    0 cached, 7 total\\n  T[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/typecheck-1",
+            "start": "2026-12-04T12:32:46.616Z",
+            "end": "2026-12-04T12:32:47.713Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.616Z",
+                    "end": "2026-12-04T12:32:47.713Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144355203690,\"url\":\"https://github.com/tomashobza/synth-turbo-shop/runs/144355203690\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "typecheck-1",
+            "start": "2026-12-04T12:32:46.616Z",
+            "end": "2026-12-04T12:32:46.896Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.616Z",
+                    "end": "2026-12-04T12:32:46.896Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"$ turbo run typecheck\\n\\n   • Packages in scope: @turbo-shop/admin, @turbo-shop/config, @turbo-shop/core, @turbo-shop/db, @turbo-shop/e2e, @turbo-shop/ui, @turbo-shop/web\\n   • Running typecheck in 7 packages\\n   • Remote caching disabled\\n\\n@turbo-shop/core:build: cache miss, executing 57240f9514355f91\\n@turbo-shop/core:typecheck: cache miss, executing adf990459f4b50f3\\n@turbo-shop/core:build: $ tsc -p tsconfig.build.json\\n@turbo-shop/core:typecheck: $ tsc --noEmit\\n@turbo-shop/ui:build: cache miss, executing e5250f482093ade2\\n@turbo-shop/db:typecheck: cache miss, executing 2acc724b21d2df15\\n@turbo-shop/ui:typecheck: cache miss, executing d07eda270bdecc48\\n@turbo-shop/db:build: cache miss, executing 8231b8d09fef6096\\n@turbo-shop/db:build: $ tsc -p tsconfig.build.json\\n@turbo-shop/ui:typecheck: $ tsc --noEmit\\n@turbo-shop/ui:build: $ tsc -p tsconfig.build.json\\n@turbo-shop/db:typecheck: $ tsc --noEmit\\n@turbo-shop/web:typecheck: cache miss, executing 568ad08bfbde4077[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/test-1",
+            "start": "2026-12-04T12:32:46.619Z",
+            "end": "2026-12-04T12:32:47.776Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.619Z",
+                    "end": "2026-12-04T12:32:47.776Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144355208872,\"url\":\"https://github.com/tomashobza/synth-turbo-shop/runs/144355208872\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "test-1",
+            "start": "2026-12-04T12:32:46.619Z",
+            "end": "2026-12-04T12:33:02.738Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.619Z",
+                    "end": "2026-12-04T12:33:02.738Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"$ turbo run test\\n\\n   • Packages in scope: @turbo-shop/admin, @turbo-shop/config, @turbo-shop/core, @turbo-shop/db, @turbo-shop/e2e, @turbo-shop/ui, @turbo-shop/web\\n   • Running test in 7 packages\\n   • Remote caching disabled\\n\\n@turbo-shop/core:test: cache miss, executing c60323791095222b\\n@turbo-shop/core:build: cache miss, executing 57240f9514355f91\\n@turbo-shop/core:test: $ vitest run\\n@turbo-shop/core:build: $ tsc -p tsconfig.build.json\\n@turbo-shop/core:test: \\n@turbo-shop/core:test:  RUN  v5.1.2 /workspace/repo/packages/core\\n@turbo-shop/core:test: \\n@turbo-shop/core:test:  ✓ tests/payments.test.ts (13 tests) 28ms\\n@turbo-shop/core:test:  ✓ tests/promotions.test.ts (31 tests) 51ms\\n@turbo-shop/core:test:  ✓ tests/pricing.test.ts (11 tests) 61ms\\n@turbo-shop/core:test:  ✓ tests/inventory.test.ts (8 tests) 13ms\\n@turbo-shop/core:test:  ✓ tests/money.test.ts (19 tests) 121ms\\n@turbo-shop/core:test:  ✓ tests/tax.test.ts (10 tests) 20ms\\n@turbo-shop/core:test:  [truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/integration-1",
+            "start": "2026-12-04T12:32:46.619Z",
+            "end": "2026-12-04T12:32:47.731Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.619Z",
+                    "end": "2026-12-04T12:32:47.731Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144355208470,\"url\":\"https://github.com/tomashobza/synth-turbo-shop/runs/144355208470\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "integration-1",
+            "start": "2026-12-04T12:32:46.619Z",
+            "end": "2026-12-04T12:33:07.842Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.619Z",
+                    "end": "2026-12-04T12:33:07.842Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "15 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"postgres 17 ready on localhost:5433\\n$ turbo run test:integration --concurrency=1\\n\\n   • Packages in scope: @turbo-shop/admin, @turbo-shop/config, @turbo-shop/core, @turbo-shop/db, @turbo-shop/e2e, @turbo-shop/ui, @turbo-shop/web\\n   • Running test:integration in 7 packages\\n   • Remote caching disabled\\n\\n@turbo-shop/core:build: cache miss, executing 57240f9514355f91\\n@turbo-shop/core:build: $ tsc -p tsconfig.build.json\\n@turbo-shop/db:build: cache miss, executing 8231b8d09fef6096\\n@turbo-shop/db:build: $ tsc -p tsconfig.build.json\\n@turbo-shop/ui:build: cache miss, executing e5250f482093ade2\\n@turbo-shop/ui:build: $ tsc -p tsconfig.build.json\\n@turbo-shop/db:test:integration: cache miss, executing a1926df7201ae1d9\\n@turbo-shop/db:test:integration: $ vitest run --config vitest.integration.config.ts\\n@turbo-shop/db:test:integration: \\n@turbo-shop/db:test:integration:  RUN  v5.1.2 /workspace/repo/packages/db\\n@turbo-shop/db:test:integration: \\n@turbo-shop/db:test:int[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "start cf/e2e-1",
+            "start": "2026-12-04T12:32:46.619Z",
+            "end": "2026-12-04T12:32:47.830Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.619Z",
+                    "end": "2026-12-04T12:32:47.830Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144355209087,\"url\":\"https://github.com/tomashobza/synth-turbo-shop/runs/144355209087\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "e2e-1",
+            "start": "2026-12-04T12:32:46.619Z",
+            "end": "2026-12-04T12:33:32.673Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.619Z",
+                    "end": "2026-12-04T12:33:32.673Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 0,
+                    "delay": "1 second",
+                    "backoff": "exponential"
+                },
+                "timeout": "25 minutes"
+            },
+            "output": "{\"outputs\":{},\"exitCode\":0,\"logs\":{\"data\":\"postgres 17 ready on localhost:5433\\n$ turbo run build\\n\\n   • Packages in scope: @turbo-shop/admin, @turbo-shop/config, @turbo-shop/core, @turbo-shop/db, @turbo-shop/e2e, @turbo-shop/ui, @turbo-shop/web\\n   • Running build in 7 packages\\n   • Remote caching disabled\\n\\n@turbo-shop/core:build: cache miss, executing 57240f9514355f91\\n@turbo-shop/core:build: $ tsc -p tsconfig.build.json\\n@turbo-shop/ui:build: cache miss, executing e5250f482093ade2\\n@turbo-shop/db:build: cache miss, executing 8231b8d09fef6096\\n@turbo-shop/ui:build: $ tsc -p tsconfig.build.json\\n@turbo-shop/db:build: $ tsc -p tsconfig.build.json\\n@turbo-shop/admin:build: cache miss, executing a42fc0447d876561\\n@turbo-shop/web:build: cache miss, executing be610902264a2da7\\n@turbo-shop/admin:build: $ next build\\n@turbo-shop/web:build: $ next build\\n@turbo-shop/web:build: ▲ Next.js 16.5.0 (Turbopack)\\n@turbo-shop/admin:build: ▲ Next.js 16.5.0 (Turbopack)\\n@turbo-shop/web:build: ✓ Running next.config.ts took[truncated output]",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/format-1",
+            "start": "2026-12-04T12:32:46.815Z",
+            "end": "2026-12-04T12:32:46.826Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.815Z",
+                    "end": "2026-12-04T12:32:46.826Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/lint-1",
+            "start": "2026-12-04T12:32:46.820Z",
+            "end": "2026-12-04T12:32:46.832Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.820Z",
+                    "end": "2026-12-04T12:32:46.832Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/typecheck-1",
+            "start": "2026-12-04T12:32:46.911Z",
+            "end": "2026-12-04T12:32:46.925Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:46.911Z",
+                    "end": "2026-12-04T12:32:46.925Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "0",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/install-1",
+            "start": "2026-12-04T12:32:47.429Z",
+            "end": "2026-12-04T12:32:48.456Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:47.429Z",
+                    "end": "2026-12-04T12:32:48.456Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\".../esbuild@0.28.2/node_modules/esbuild postinstall: Done\\n.../esbuild@0.18.20/node_modules/esbuild postinstall: Done\\n\\ndevDependencies:\\n+ prettier 3.10.2\\n+ turbo 2.11.13\\n\\nDone in 7.3s using pnpm v12.21.0\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/typecheck-1",
+            "start": "2026-12-04T12:32:47.728Z",
+            "end": "2026-12-04T12:32:48.786Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:47.728Z",
+                    "end": "2026-12-04T12:32:48.786Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"@turbo-shop/admin:typecheck: Generating route types...\\n@turbo-shop/admin:typecheck: ✓ Types generated successfully\\n@turbo-shop/web:typecheck: Generating route types...\\n@turbo-shop/web:typecheck: ✓ Types generated successfully\\n\\n Tasks:    9 successful, 9 total\\nCached:    0 cached, 9 total\\n  Time:    9.797s\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/format-1",
+            "start": "2026-12-04T12:32:47.754Z",
+            "end": "2026-12-04T12:32:48.812Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:47.754Z",
+                    "end": "2026-12-04T12:32:48.812Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"$ prettier --check .\\nChecking formatting...\\nAll matched files use Prettier code style!\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/lint-1",
+            "start": "2026-12-04T12:32:47.809Z",
+            "end": "2026-12-04T12:32:48.878Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:47.809Z",
+                    "end": "2026-12-04T12:32:48.878Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":true,\"result\":\"passed\",\"seconds\":0,\"exitCode\":0,\"why\":\"reused from cache\",\"tail\":\"@turbo-shop/core:lint: $ eslint .\\n@turbo-shop/db:lint: $ eslint .\\n@turbo-shop/ui:lint: $ eslint .\\n@turbo-shop/web:lint: $ eslint .\\n\\n Tasks:    7 successful, 7 total\\nCached:    0 cached, 7 total\\n  Time:    7.59s\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/install-1",
+            "start": "2026-12-04T12:32:48.471Z",
+            "end": "2026-12-04T12:32:49.393Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:48.471Z",
+                    "end": "2026-12-04T12:32:49.393Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144354881140,\"url\":\"https://github.com/tomashobza/synth-turbo-shop/runs/144354881140\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/typecheck-1",
+            "start": "2026-12-04T12:32:48.801Z",
+            "end": "2026-12-04T12:32:49.811Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:48.801Z",
+                    "end": "2026-12-04T12:32:49.811Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144355203690,\"url\":\"https://github.com/tomashobza/synth-turbo-shop/runs/144355203690\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/format-1",
+            "start": "2026-12-04T12:32:48.828Z",
+            "end": "2026-12-04T12:32:49.874Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:48.828Z",
+                    "end": "2026-12-04T12:32:49.874Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144355208502,\"url\":\"https://github.com/tomashobza/synth-turbo-shop/runs/144355208502\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "confirm cf/lint-1",
+            "start": "2026-12-04T12:32:48.893Z",
+            "end": "2026-12-04T12:32:49.932Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:32:48.893Z",
+                    "end": "2026-12-04T12:32:49.932Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144355202267,\"url\":\"https://github.com/tomashobza/synth-turbo-shop/runs/144355202267\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/test-1",
+            "start": "2026-12-04T12:33:02.753Z",
+            "end": "2026-12-04T12:33:02.766Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:33:02.753Z",
+                    "end": "2026-12-04T12:33:02.766Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "16",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/test-1",
+            "start": "2026-12-04T12:33:02.781Z",
+            "end": "2026-12-04T12:33:03.906Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:33:02.781Z",
+                    "end": "2026-12-04T12:33:03.906Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":16,\"exitCode\":0,\"why\":\"\",\"tail\":\"@turbo-shop/web:test:       Tests  17 passed (17)\\n@turbo-shop/web:test:    Start at  12:33:01\\n@turbo-shop/web:test:    Duration  612ms (transform 54%, import 36%, tests 9%, worker 2%)\\n@turbo-shop/web:test: \\n\\n Tasks:    8 successful, 8 total\\nCached:    0 cached, 8 total\\n  Time:    9.265s\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/integration-1",
+            "start": "2026-12-04T12:33:07.857Z",
+            "end": "2026-12-04T12:33:07.872Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:33:07.857Z",
+                    "end": "2026-12-04T12:33:07.872Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "21",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/integration-1",
+            "start": "2026-12-04T12:33:07.888Z",
+            "end": "2026-12-04T12:33:09.000Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:33:07.888Z",
+                    "end": "2026-12-04T12:33:09.000Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":21,\"exitCode\":0,\"why\":\"\",\"tail\":\"@turbo-shop/db:test:integration: \\n@turbo-shop/db:test:integration:     Isolate  7 workers spawned · ~129ms startup each (spawn + environment, per file)\\n@turbo-shop/db:test:integration:              at least ~773ms faster with isolate: false — reuses workers across files instead of one per file\\n@turbo-shop/db:test:integration: \\n\\n Tasks:    4 successful, 4 total\\nCached:    0 cached, 4 total\\n  Time:    13.842s\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/e2e-1",
+            "start": "2026-12-04T12:33:32.687Z",
+            "end": "2026-12-04T12:33:32.701Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:33:32.687Z",
+                    "end": "2026-12-04T12:33:32.701Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "46",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/e2e-1",
+            "start": "2026-12-04T12:33:32.715Z",
+            "end": "2026-12-04T12:33:33.809Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:33:32.715Z",
+                    "end": "2026-12-04T12:33:33.809Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"cached\":false,\"result\":\"passed\",\"seconds\":46,\"exitCode\":0,\"why\":\"\",\"tail\":\"@turbo-shop/e2e:e2e:   ✓   9 [chromium] › tests/storefront.spec.ts:109:3 › storefront › signing in keeps the guest cart (1.0s)\\n@turbo-shop/e2e:e2e:   ✓  10 [chromium] › tests/storefront.spec.ts:125:3 › storefront › out of stock products cannot be added (296ms)\\n@turbo-shop/e2e:e2e: \\n@turbo-shop/e2e:e2e:   10 passed (13.3s)\\n\\n Tasks:    6 successful, 6 total\\nCached:    0 cached, 6 total\\n  Time:    20.734s\"}",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "time cf/summary-1",
+            "start": "2026-12-04T12:33:32.715Z",
+            "end": "2026-12-04T12:33:32.728Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:33:32.715Z",
+                    "end": "2026-12-04T12:33:32.728Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "58",
+            "success": true,
+            "type": "step"
+        },
+        {
+            "name": "finish cf/summary-1",
+            "start": "2026-12-04T12:33:32.742Z",
+            "end": "2026-12-04T12:33:33.980Z",
+            "attempts": [
+                {
+                    "start": "2026-12-04T12:33:32.742Z",
+                    "end": "2026-12-04T12:33:33.980Z",
+                    "success": true,
+                    "error": null
+                }
+            ],
+            "config": {
+                "retries": {
+                    "limit": 5,
+                    "delay": 10000,
+                    "backoff": "exponential"
+                },
+                "timeout": "10 minutes"
+            },
+            "output": "{\"checkRunId\":144354756251,\"url\":\"https://github.com/tomashobza/synth-turbo-shop/runs/144354756251\"}",
+            "success": true,
+            "type": "step"
+        }
+    ]
+}

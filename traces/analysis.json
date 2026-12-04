@@ -1,0 +1,457 @@
+{
+ "cf-ticketing": {
+  "gha_cold": {
+   "wall": 48.0,
+   "critical": "Unit & integration tests",
+   "split": {
+    "queue": 3.0,
+    "setup": 19.0,
+    "fetch": 2.0,
+    "deps": 5.0,
+    "work": 16.0,
+    "post": 3.5999999999999943,
+    "other": 0
+   },
+   "jobs": 4
+  },
+  "gha_warm": {
+   "wall": 37.0,
+   "critical": "Unit & integration tests",
+   "split": {
+    "queue": 6.0,
+    "setup": 10.0,
+    "fetch": 2.0,
+    "deps": 0.3000000000000007,
+    "work": 16.0,
+    "post": 3.8999999999999915,
+    "other": 0
+   },
+   "jobs": 4
+  },
+  "cf_cold": {
+   "wall": 121.22200012207031,
+   "critical": "test",
+   "split": {
+    "queue": 2.134000062942505,
+    "before first check (fetch, install, deps)": 49.15400004386902,
+    "wait for upstream deps of the last check": 0.015000104904174805,
+    "last check runner": 68.07699990272522,
+    "after last runner (check writes, summary)": 1.8420000076293945
+   },
+   "checks": 6
+  },
+  "cf_warm": {
+   "wall": 58.789000034332275,
+   "critical": "e2e",
+   "split": {
+    "queue": 18.23800015449524,
+    "before first check (fetch, install, deps)": 12.214999914169312,
+    "wait for upstream deps of the last check": 0.5699999332427979,
+    "last check runner": 25.853000164031982,
+    "after last runner (check writes, summary)": 1.9129998683929443
+   },
+   "checks": 6
+  },
+  "cf_hot": {
+   "id": "cf_c5d93c6121349e04d7575425991e8839658c192db586a2e1d0cf651ae49bd18f",
+   "wall": 44.3
+  }
+ },
+ "rust-logq": {
+  "gha_cold": {
+   "wall": 186.0,
+   "critical": "Docs and benchmarks compile",
+   "split": {
+    "queue": 3.0,
+    "setup": 14.0,
+    "fetch": 4.300000000000011,
+    "work": 155.0,
+    "post": 10.300000000000011,
+    "other": 0
+   },
+   "jobs": 8
+  },
+  "gha_warm": {
+   "wall": 148.0,
+   "critical": "Docs and benchmarks compile",
+   "split": {
+    "queue": 6.0,
+    "setup": 15.0,
+    "fetch": 1.3000000000000114,
+    "work": 124.0,
+    "post": 2.6000000000000227,
+    "other": 0
+   },
+   "jobs": 8
+  },
+  "cf_cold": {
+   "wall": 245.97000002861023,
+   "critical": "docs-benches",
+   "split": {
+    "queue": 0.4010000228881836,
+    "before first check (fetch, install, deps)": 50.29900002479553,
+    "wait for upstream deps of the last check": 99.85899996757507,
+    "last check runner": 93.89199995994568,
+    "after last runner (check writes, summary)": 1.5190000534057617
+   },
+   "checks": 16
+  },
+  "cf_warm": {
+   "wall": 189.84800004959106,
+   "critical": "docs-benches",
+   "split": {
+    "queue": 0.5669999122619629,
+    "before first check (fetch, install, deps)": 2.871000051498413,
+    "wait for upstream deps of the last check": 7.76200008392334,
+    "last check runner": 176.51900005340576,
+    "after last runner (check writes, summary)": 2.128999948501587
+   },
+   "checks": 16
+  },
+  "cf_hot": {
+   "id": "cf_52e2d0f0f5b65a6fab4b0ac8d4d4eaf71c3f984248d8c97816e165467782da4d",
+   "wall": 114.6
+  }
+ },
+ "turbo-shop": {
+  "gha_cold": {
+   "wall": 80.0,
+   "critical": "Build and e2e (Playwright)",
+   "split": {
+    "queue": 3.0,
+    "setup": 34.9,
+    "fetch": 1.2999999999999972,
+    "deps": 3.0,
+    "work": 26.299999999999997,
+    "post": 13.599999999999994,
+    "other": 0
+   },
+   "jobs": 3
+  },
+  "gha_warm": {
+   "wall": 63.0,
+   "critical": "Build and e2e (Playwright)",
+   "split": {
+    "queue": 6.0,
+    "setup": 46.3,
+    "fetch": 2.0,
+    "deps": 1.0,
+    "work": 0.8999999999999915,
+    "post": 9.499999999999986,
+    "other": 0
+   },
+   "jobs": 3
+  },
+  "cf_cold": {
+   "wall": 130.6890001296997,
+   "critical": "e2e",
+   "split": {
+    "queue": 1.7079999446868896,
+    "before first check (fetch, install, deps)": 31.664000034332275,
+    "wait for upstream deps of the last check": 0.03299999237060547,
+    "last check runner": 94.47900009155273,
+    "after last runner (check writes, summary)": 2.805000066757202
+   },
+   "checks": 7
+  },
+  "cf_warm": {
+   "wall": 91.95799994468689,
+   "critical": "e2e",
+   "split": {
+    "queue": 0.8609998226165771,
+    "before first check (fetch, install, deps)": 12.871999979019165,
+    "wait for upstream deps of the last check": 0.5140001773834229,
+    "last check runner": 75.84699988365173,
+    "after last runner (check writes, summary)": 1.8640000820159912
+   },
+   "checks": 7
+  },
+  "cf_hot": {
+   "id": "cf_26c1c9e7dc31d12c45d2d4074a60da7478ee58f743454283f4ff3267e1dc402b",
+   "wall": 60.4
+  }
+ },
+ "go-taskq": {
+  "gha_cold": {
+   "wall": 66.0,
+   "critical": "unit + integration tests",
+   "split": {
+    "queue": 4.0,
+    "setup": 12.0,
+    "fetch": 1.2999999999999972,
+    "work": 45.0,
+    "post": 4.299999999999997,
+    "other": 0
+   },
+   "jobs": 5
+  },
+  "gha_warm": {
+   "wall": 69.0,
+   "critical": "unit + integration tests",
+   "split": {
+    "queue": 5.0,
+    "setup": 9.0,
+    "fetch": 1.3000000000000007,
+    "work": 53.0,
+    "post": 1.8999999999999915,
+    "other": 0
+   },
+   "jobs": 5
+  },
+  "cf_cold": {
+   "wall": 112.39199995994568,
+   "critical": "test",
+   "split": {
+    "queue": 0.20799994468688965,
+    "before first check (fetch, install, deps)": 24.746000051498413,
+    "wait for upstream deps of the last check": 0.003000020980834961,
+    "last check runner": 86.04999995231628,
+    "after last runner (check writes, summary)": 1.3849999904632568
+   },
+   "checks": 6
+  },
+  "cf_warm": {
+   "wall": 72.22699999809265,
+   "critical": "e2e",
+   "split": {
+    "queue": 1.4479999542236328,
+    "before first check (fetch, install, deps)": 7.042999982833862,
+    "wait for upstream deps of the last check": 0.49900007247924805,
+    "last check runner": 62.02300000190735,
+    "after last runner (check writes, summary)": 1.2139999866485596
+   },
+   "checks": 6
+  },
+  "cf_hot": {
+   "id": "cf_c35f1560aa3b2d82683b1820bf267f95a6fcedea80bdfa60a7561833e647d041",
+   "wall": 65.0
+  }
+ },
+ "py-feedhub": {
+  "gha_cold": {
+   "wall": 82.0,
+   "critical": "Build package and image",
+   "split": {
+    "queue": 4.0,
+    "setup": 16.0,
+    "fetch": 5.299999999999997,
+    "work": 50.0,
+    "post": 7.599999999999994,
+    "other": 0
+   },
+   "jobs": 3
+  },
+  "gha_warm": {
+   "wall": 58.0,
+   "critical": "Tests (unit, API, integration)",
+   "split": {
+    "queue": 5.0,
+    "setup": 14.0,
+    "fetch": 1.2999999999999972,
+    "deps": 1.0,
+    "work": 33.0,
+    "post": 4.599999999999994,
+    "other": 0
+   },
+   "jobs": 3
+  },
+  "cf_cold": {
+   "wall": 91.37100005149841,
+   "critical": "test",
+   "split": {
+    "queue": 0.26200008392333984,
+    "before first check (fetch, install, deps)": 24.055999994277954,
+    "wait for upstream deps of the last check": 0.019999980926513672,
+    "last check runner": 65.55099987983704,
+    "after last runner (check writes, summary)": 1.4820001125335693
+   },
+   "checks": 5
+  },
+  "cf_warm": {
+   "wall": 90.86900019645691,
+   "critical": "test",
+   "split": {
+    "queue": 0.8390002250671387,
+    "before first check (fetch, install, deps)": 7.889999866485596,
+    "wait for upstream deps of the last check": 0.4330000877380371,
+    "last check runner": 79.93899989128113,
+    "after last runner (check writes, summary)": 1.7680001258850098
+   },
+   "checks": 5
+  },
+  "cf_hot": {
+   "id": "cf_b8f9d716317e88c0b71ecda16bbbf29c2b0c5612f081f04b086e445c66cb07d4",
+   "wall": 66.0
+  }
+ },
+ "kt-ledger": {
+  "gha_cold": {
+   "wall": 253.0,
+   "critical": "Lint, format & compile",
+   "split": {
+    "queue": 3.0,
+    "setup": 5.300000000000001,
+    "fetch": 3.3000000000000114,
+    "work": 230.0,
+    "post": 12.600000000000023,
+    "other": 0
+   },
+   "jobs": 4
+  },
+  "gha_warm": {
+   "wall": 48.0,
+   "critical": "Boot jar & Docker image",
+   "split": {
+    "queue": 6.0,
+    "setup": 13.3,
+    "fetch": 2.0,
+    "work": 20.0,
+    "post": 7.599999999999994,
+    "other": 0
+   },
+   "jobs": 4
+  },
+  "cf_cold": {
+   "wall": 254.37800002098083,
+   "critical": "integration-tests",
+   "split": {
+    "queue": 0.2840001583099365,
+    "before first check (fetch, install, deps)": 119.29899978637695,
+    "wait for upstream deps of the last check": 0.012000083923339844,
+    "last check runner": 132.74300003051758,
+    "after last runner (check writes, summary)": 2.0399999618530273
+   },
+   "checks": 6
+  },
+  "cf_warm": {
+   "wall": 166.0220000743866,
+   "critical": "integration-tests",
+   "split": {
+    "queue": 0.6440000534057617,
+    "before first check (fetch, install, deps)": 13.121000051498413,
+    "wait for upstream deps of the last check": 0.5399999618530273,
+    "last check runner": 150.2590000629425,
+    "after last runner (check writes, summary)": 1.4579999446868896
+   },
+   "checks": 6
+  },
+  "cf_hot": {
+   "id": "cf_2bba96df62a5c5c6f42157c0236416e4b90fd4055160bc9f8c15ff77a0b9d550",
+   "wall": 137.0
+  }
+ },
+ "expo-habits": {
+  "gha_cold": {
+   "wall": 84.0,
+   "critical": "Export JS bundles (web, android)",
+   "split": {
+    "queue": 3.0,
+    "setup": 7.0,
+    "fetch": 1.2999999999999972,
+    "deps": 29.0,
+    "work": 40.0,
+    "post": 4.299999999999997,
+    "other": 0
+   },
+   "jobs": 3
+  },
+  "gha_warm": {
+   "wall": 75.0,
+   "critical": "Export JS bundles (web, android)",
+   "split": {
+    "queue": 7.0,
+    "setup": 9.0,
+    "fetch": 1.2999999999999972,
+    "deps": 20.0,
+    "work": 35.0,
+    "post": 3.5999999999999943,
+    "other": 0
+   },
+   "jobs": 3
+  },
+  "cf_cold": {
+   "wall": 246.17799997329712,
+   "critical": "build",
+   "split": {
+    "queue": 2.127000093460083,
+    "before first check (fetch, install, deps)": 72.84899997711182,
+    "wait for upstream deps of the last check": 0.01399993896484375,
+    "last check runner": 169.33700013160706,
+    "after last runner (check writes, summary)": 1.8509998321533203
+   },
+   "checks": 7
+  },
+  "cf_warm": {
+   "wall": 54.98099994659424,
+   "critical": "test",
+   "split": {
+    "queue": 0.3359999656677246,
+    "before first check (fetch, install, deps)": 9.54800009727478,
+    "wait for upstream deps of the last check": 0.7070000171661377,
+    "last check runner": 42.59099984169006,
+    "after last runner (check writes, summary)": 1.7990000247955322
+   },
+   "checks": 7
+  },
+  "cf_hot": {
+   "id": "cf_6fa0b6ba05806722dcf1a358c11871eeff6de6974d96a85e05b9b88593acd318",
+   "wall": 72.6
+  }
+ },
+ "compose-chat": {
+  "gha_cold": {
+   "wall": 150.0,
+   "critical": "history (Go)",
+   "split": {
+    "queue": 6.0,
+    "setup": 15.0,
+    "fetch": 1.3000000000000114,
+    "work": 122.3,
+    "post": 6.600000000000023,
+    "other": 0
+   },
+   "jobs": 5
+  },
+  "gha_warm": {
+   "wall": 73.0,
+   "critical": "images + e2e",
+   "split": {
+    "queue": 5.0,
+    "setup": 42.0,
+    "fetch": 1.2999999999999972,
+    "work": 19.299999999999997,
+    "post": 6.8999999999999915,
+    "other": 0
+   },
+   "jobs": 5
+  },
+  "cf_cold": {
+   "wall": 192.90700006484985,
+   "critical": "history-test",
+   "split": {
+    "queue": 0.25500011444091797,
+    "before first check (fetch, install, deps)": 24.282999992370605,
+    "wait for upstream deps of the last check": 129.93499994277954,
+    "last check runner": 37.08899998664856,
+    "after last runner (check writes, summary)": 1.3450000286102295
+   },
+   "checks": 17
+  },
+  "cf_warm": {
+   "wall": 101.93099999427795,
+   "critical": "e2e",
+   "split": {
+    "queue": 0.2909998893737793,
+    "before first check (fetch, install, deps)": 15.509000062942505,
+    "wait for upstream deps of the last check": 0.4939999580383301,
+    "last check runner": 83.62600016593933,
+    "after last runner (check writes, summary)": 2.010999917984009
+   },
+   "checks": 17
+  },
+  "cf_hot": {
+   "id": "cf_6c9d7f0dd4169ff779b86f8a5dfde6e549da784074497d062ab17e4e0005c2c8",
+   "wall": 103.5
+  }
+ }
+}
