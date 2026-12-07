@@ -22,7 +22,7 @@ const args = process.argv.slice(2);
 const opt = (k, d) => (args.includes(k) ? Number(args[args.indexOf(k) + 1]) : d);
 const N = opt("--n", 5);
 const LANES = opt("--lanes", 2);
-const projects = args.filter((a, i) => !a.startsWith("--") && !args[i - 1]?.startsWith("--"));
+const projects = args.filter((a, i) => !a.startsWith("--") && !["--n", "--lanes", "--from"].includes(args[i - 1]));
 const queue = projects.length ? projects : Object.keys(TOUCH);
 
 mkdirSync(`${ROOT}bench/data`, { recursive: true });
@@ -104,17 +104,17 @@ async function ghaWait(p, id) {
 	throw new Error("GHA run timed out");
 }
 
-function cfTrigger(p, sha) {
-	const out = sh("npx", ["wrangler", "workflows", "trigger", `synth-${p}-ci`, JSON.stringify({ sha })], `${ROOT}cf-ci/${p}`);
+function cfTrigger(p, sha, wf = `synth-${p}-ci`) {
+	const out = sh("npx", ["wrangler", "workflows", "trigger", wf, JSON.stringify({ sha })], `${ROOT}cf-ci/${p}`);
 	return out.match(/\b(cf_[0-9a-f]{20,}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\b/)[1];
 }
 
-async function cfWait(p, id) {
+async function cfWait(p, id, wf = `synth-${p}-ci`) {
 	for (let i = 0; i < 240; i++) {
 		await sleep(10000);
 		let d;
 		try {
-			d = JSON.parse(sh("npx", ["wrangler", "workflows", "instances", "describe", `synth-${p}-ci`, id, "--json"], `${ROOT}cf-ci/${p}`));
+			d = JSON.parse(sh("npx", ["wrangler", "workflows", "instances", "describe", wf, id, "--json"], `${ROOT}cf-ci/${p}`));
 		} catch {
 			continue;
 		}
@@ -142,7 +142,38 @@ async function both(p, scenario, iter, sha, ghaStart) {
 	record(p, scenario, iter, "cf", sha, cfId, c);
 }
 
+// Empty caches on both: GHA by deleting the repo's Actions caches, CF by a fresh copy of the same pipeline
+// under a new workflow name (the step cache is scoped to the workflow).
+async function cold(p, iter) {
+	const dir = `${ROOT}cf-ci/${p}`;
+	const wf = `synth-${p}-cold${iter}-${Date.now() % 100000}`;
+	writeFileSync(`${dir}/wrangler.cold.jsonc`, readFileSync(`${dir}/wrangler.jsonc`, "utf8").replaceAll(`"synth-${p}-ci"`, `"${wf}"`));
+	await retry(() => sh("npx", ["wrangler", "deploy", "-c", "wrangler.cold.jsonc"], dir));
+	// note: triggering right after the deploy can fail with "Worker not found" while it propagates
+	await sleep(20000);
+	try { sh("gh", ["cache", "delete", "--all", "-R", repo(p)]); } catch {}
+	const sha = sh("git", ["rev-parse", "HEAD"], `${ROOT}projects/${p}`).trim();
+	const since = Date.now() / 1000;
+	const cfId = await retry(() => cfTrigger(p, sha, wf));
+	sh("gh", ["workflow", "run", "ci.yml", "-R", repo(p), "--ref", "main"]);
+	const ghaId = await ghaRun(p, sha, "workflow_dispatch", since);
+	const [g, c] = await Promise.all([ghaWait(p, ghaId), cfWait(p, cfId, wf)]);
+	record(p, "cold", iter, "gha", sha, ghaId, g);
+	record(p, "cold", iter, "cf", sha, cfId, c);
+	try { sh("npx", ["wrangler", "delete", "-c", "wrangler.cold.jsonc", "--force"], dir); } catch {}
+}
+
 async function project(p) {
+	if (args.includes("--cold")) {
+		for (let iter = opt("--from", 1); iter < opt("--from", 1) + N; iter++) {
+			try {
+				await cold(p, iter);
+			} catch (e) {
+				log(p, `cold ${iter} error:`, String(e.message ?? e).slice(0, 300));
+			}
+		}
+		return;
+	}
 	if (["go-taskq", "py-feedhub"].includes(p)) {
 		while (!existsSync(`${ROOT}.agent-results/${p}.docker-done`)) await sleep(30000);
 	}

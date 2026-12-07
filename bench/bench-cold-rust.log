@@ -1,0 +1,13 @@
+13:24:03 rust-logq     cold#6 gha 236s 
+13:24:03 rust-logq     cold#6 cf  300s 
+13:29:03 rust-logq     cold#7 gha 192s 
+13:29:03 rust-logq     cold#7 cf  278s 
+13:34:03 rust-logq     cold#8 gha 184s 
+13:34:03 rust-logq     cold#8 cf  273s FAILED
+13:38:30 rust-logq     cold#9 gha 193s 
+13:38:30 rust-logq     cold#9 cf  241s 
+13:43:04 rust-logq     cold#10 gha 247s 
+13:43:04 rust-logq     cold#10 cf  1s FAILED
+13:47:32 rust-logq     cold#11 gha 225s 
+13:47:32 rust-logq     cold#11 cf  244s 
+13:47:35 all           done

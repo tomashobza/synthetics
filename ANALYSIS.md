@@ -11,18 +11,18 @@ telemetry (Ready Analytics `step_runner_attempt`: start / restore / command / sa
 ## Current summary (read this first)
 
 Everything below this section is the Dec 3 analysis on single runs; the updates at the end supersede it.
-Latest data: `bench/` (Dec 4, plain `step.runner()` pipelines, 5 runs per system, iteration 0 dropped).
+Latest data: `bench/` (plain `step.runner()` pipelines; everyday and rerun Dec 4, first runs with empty caches Dec 7; ~5 runs per system).
 
 | | GHA | CF | CF / GHA |
 |---|---|---|---|
-| first run, empty caches (Dec 3, 1 run, starter pipeline) | 949 s | 1394 s | 1.47× |
+| first run, empty caches (Dec 7, median of 4–6, plain pipelines) | 892 s | 1143 s | 1.28× |
 | new commit, warm caches (median of 5) | 597 s | 710 s | 1.19× |
 | rerun, same commit (median of 5) | 585 s | 698 s | 1.19× |
 | new commit without kt-ledger | 534 s | 546 s | 1.02× |
 
 1. **kt-ledger is almost the whole everyday gap** (2.6×): GitHub's Gradle build cache replays tasks whose
    inputs (bytecode) didn't change; our step cache keys on source files. (Confirmed)
-2. **First runs are slow because setup runs in series and images get pulled** (signals 1 and 3 below). (Confirmed / Likely)
+2. **First runs**: 30 % (9–57 %) of CF time is before the first check (checkout → real install, in series). 23 of 283 container starts took ≥5 s (up to 74 s), 21 of them custom images: image pulls. Same check first vs later commit: median 1.1×, up to 1.9×. (Confirmed / Likely)
 3. **On everyday commits we start work sooner**: first check at 7–19 s vs GitHub's first real command at
    8–28 s into a job. The 10–15 s "toll" of signal 2 is gone with one checkout container. (Confirmed)
 4. **~23 % of runner time is start + restore + save** (9–31 % per project; restoring `node_modules` 6–10 s and

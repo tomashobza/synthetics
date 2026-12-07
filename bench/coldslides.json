@@ -1,0 +1,481 @@
+{
+ "walls": {
+  "kt-ledger": {
+   "gha": 185.0,
+   "cf": 242.3,
+   "n": 5
+  },
+  "compose-chat": {
+   "gha": 134.0,
+   "cf": 180.6,
+   "n": 5
+  },
+  "turbo-shop": {
+   "gha": 91.5,
+   "cf": 89.3,
+   "n": 6
+  },
+  "expo-habits": {
+   "gha": 79.0,
+   "cf": 125.1,
+   "n": 5
+  },
+  "cf-ticketing": {
+   "gha": 41.0,
+   "cf": 64.6,
+   "n": 5
+  },
+  "go-taskq": {
+   "gha": 75.0,
+   "cf": 86.6,
+   "n": 5
+  },
+  "py-feedhub": {
+   "gha": 77.0,
+   "cf": 94.1,
+   "n": 5
+  },
+  "rust-logq": {
+   "gha": 209.0,
+   "cf": 260.8,
+   "n": 4
+  }
+ },
+ "sum": {
+  "gha": 892,
+  "cf": 1143
+ },
+ "firstCheckShare": {
+  "median": 30,
+  "min": 9,
+  "max": 57
+ },
+ "timeline_cf": {
+  "wall": 64.6,
+  "prefix": [
+   {
+    "name": "checkout",
+    "span": [
+     2.8,
+     8.8
+    ]
+   },
+   {
+    "name": "install",
+    "span": [
+     8.8,
+     29.7
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "name": "static",
+    "span": [
+     29.7,
+     54.4
+    ]
+   },
+   {
+    "name": "test",
+    "span": [
+     29.7,
+     61.8
+    ]
+   },
+   {
+    "name": "e2e",
+    "span": [
+     29.7,
+     58.1
+    ]
+   },
+   {
+    "name": "build",
+    "span": [
+     29.7,
+     44.0
+    ]
+   }
+  ]
+ },
+ "timeline_gha": {
+  "wall": 41.0,
+  "jobs": [
+   {
+    "name": "Unit & integration tests",
+    "work": [
+     14.0,
+     27.0
+    ],
+    "end": 33.0,
+    "start": 4.0
+   },
+   {
+    "name": "E2E (wrangler dev)",
+    "work": [
+     15.0,
+     33.0
+    ],
+    "end": 37.0,
+    "start": 4.0
+   },
+   {
+    "name": "Lint, format & typecheck",
+    "work": [
+     18.0,
+     28.0
+    ],
+    "end": 33.0,
+    "start": 5.0
+   },
+   {
+    "name": "Build (vite + wrangler dry-run)",
+    "work": [
+     31.0,
+     33.0
+    ],
+    "end": 41.0,
+    "start": 5.0
+   }
+  ]
+ },
+ "firstVsLater": [
+  {
+   "project": "expo-habits",
+   "check": "format:check",
+   "first": 18,
+   "later": 9,
+   "ratio": 1.93
+  },
+  {
+   "project": "turbo-shop",
+   "check": "lint",
+   "first": 20,
+   "later": 11,
+   "ratio": 1.83
+  },
+  {
+   "project": "turbo-shop",
+   "check": "integration",
+   "first": 29,
+   "later": 17,
+   "ratio": 1.69
+  },
+  {
+   "project": "turbo-shop",
+   "check": "format",
+   "first": 16,
+   "later": 9,
+   "ratio": 1.68
+  },
+  {
+   "project": "compose-chat",
+   "check": "moderation-static",
+   "first": 17,
+   "later": 10,
+   "ratio": 1.66
+  },
+  {
+   "project": "expo-habits",
+   "check": "typecheck",
+   "first": 17,
+   "later": 11,
+   "ratio": 1.65
+  },
+  {
+   "project": "py-feedhub",
+   "check": "test",
+   "first": 67,
+   "later": 41,
+   "ratio": 1.62
+  },
+  {
+   "project": "expo-habits",
+   "check": "lint",
+   "first": 28,
+   "later": 18,
+   "ratio": 1.6
+  },
+  {
+   "project": "turbo-shop",
+   "check": "test",
+   "first": 20,
+   "later": 13,
+   "ratio": 1.54
+  },
+  {
+   "project": "compose-chat",
+   "check": "history-test",
+   "first": 47,
+   "later": 32,
+   "ratio": 1.46
+  },
+  {
+   "project": "go-taskq",
+   "check": "test",
+   "first": 59,
+   "later": 42,
+   "ratio": 1.41
+  },
+  {
+   "project": "turbo-shop",
+   "check": "typecheck",
+   "first": 20,
+   "later": 14,
+   "ratio": 1.4
+  },
+  {
+   "project": "expo-habits",
+   "check": "doctor",
+   "first": 20,
+   "later": 14,
+   "ratio": 1.39
+  },
+  {
+   "project": "go-taskq",
+   "check": "docker",
+   "first": 59,
+   "later": 44,
+   "ratio": 1.35
+  },
+  {
+   "project": "compose-chat",
+   "check": "gateway-test",
+   "first": 17,
+   "later": 13,
+   "ratio": 1.3
+  },
+  {
+   "project": "cf-ticketing",
+   "check": "build",
+   "first": 14,
+   "later": 11,
+   "ratio": 1.28
+  },
+  {
+   "project": "compose-chat",
+   "check": "gateway-build",
+   "first": 10,
+   "later": 8,
+   "ratio": 1.26
+  },
+  {
+   "project": "py-feedhub",
+   "check": "build",
+   "first": 6,
+   "later": 5,
+   "ratio": 1.23
+  },
+  {
+   "project": "compose-chat",
+   "check": "web-static",
+   "first": 9,
+   "later": 8,
+   "ratio": 1.16
+  },
+  {
+   "project": "expo-habits",
+   "check": "test",
+   "first": 65,
+   "later": 56,
+   "ratio": 1.16
+  },
+  {
+   "project": "go-taskq",
+   "check": "e2e",
+   "first": 41,
+   "later": 35,
+   "ratio": 1.16
+  },
+  {
+   "project": "rust-logq",
+   "check": "test",
+   "first": 30,
+   "later": 26,
+   "ratio": 1.15
+  },
+  {
+   "project": "py-feedhub",
+   "check": "image",
+   "first": 35,
+   "later": 30,
+   "ratio": 1.15
+  },
+  {
+   "project": "go-taskq",
+   "check": "build",
+   "first": 33,
+   "later": 30,
+   "ratio": 1.12
+  },
+  {
+   "project": "rust-logq",
+   "check": "deny",
+   "first": 14,
+   "later": 13,
+   "ratio": 1.09
+  },
+  {
+   "project": "compose-chat",
+   "check": "moderation-test",
+   "first": 7,
+   "later": 6,
+   "ratio": 1.09
+  },
+  {
+   "project": "cf-ticketing",
+   "check": "test",
+   "first": 28,
+   "later": 26,
+   "ratio": 1.08
+  },
+  {
+   "project": "rust-logq",
+   "check": "build-x86_64-unknown-linux-gnu",
+   "first": 54,
+   "later": 51,
+   "ratio": 1.06
+  },
+  {
+   "project": "rust-logq",
+   "check": "build-x86_64-unknown-linux-musl",
+   "first": 63,
+   "later": 60,
+   "ratio": 1.05
+  },
+  {
+   "project": "compose-chat",
+   "check": "gateway-static",
+   "first": 13,
+   "later": 12,
+   "ratio": 1.01
+  },
+  {
+   "project": "expo-habits",
+   "check": "build",
+   "first": 70,
+   "later": 69,
+   "ratio": 1.01
+  },
+  {
+   "project": "turbo-shop",
+   "check": "e2e",
+   "first": 43,
+   "later": 43,
+   "ratio": 1.0
+  },
+  {
+   "project": "cf-ticketing",
+   "check": "e2e",
+   "first": 28,
+   "later": 28,
+   "ratio": 0.99
+  },
+  {
+   "project": "kt-ledger",
+   "check": "build",
+   "first": 86,
+   "later": 87,
+   "ratio": 0.98
+  },
+  {
+   "project": "compose-chat",
+   "check": "web-test",
+   "first": 6,
+   "later": 6,
+   "ratio": 0.98
+  },
+  {
+   "project": "compose-chat",
+   "check": "history-static",
+   "first": 21,
+   "later": 22,
+   "ratio": 0.98
+  },
+  {
+   "project": "compose-chat",
+   "check": "e2e",
+   "first": 91,
+   "later": 93,
+   "ratio": 0.98
+  },
+  {
+   "project": "cf-ticketing",
+   "check": "static",
+   "first": 19,
+   "later": 20,
+   "ratio": 0.98
+  },
+  {
+   "project": "rust-logq",
+   "check": "build-aarch64-unknown-linux-gnu",
+   "first": 61,
+   "later": 63,
+   "ratio": 0.96
+  },
+  {
+   "project": "compose-chat",
+   "check": "web-build",
+   "first": 7,
+   "later": 8,
+   "ratio": 0.94
+  },
+  {
+   "project": "kt-ledger",
+   "check": "unit-tests",
+   "first": 84,
+   "later": 91,
+   "ratio": 0.93
+  },
+  {
+   "project": "kt-ledger",
+   "check": "integration-tests",
+   "first": 123,
+   "later": 132,
+   "ratio": 0.93
+  },
+  {
+   "project": "rust-logq",
+   "check": "clippy",
+   "first": 13,
+   "later": 14,
+   "ratio": 0.91
+  },
+  {
+   "project": "rust-logq",
+   "check": "docs-benches",
+   "first": 104,
+   "later": 121,
+   "ratio": 0.86
+  },
+  {
+   "project": "kt-ledger",
+   "check": "static-checks",
+   "first": 84,
+   "later": 100,
+   "ratio": 0.85
+  },
+  {
+   "project": "rust-logq",
+   "check": "fmt",
+   "first": 7,
+   "later": 9,
+   "ratio": 0.84
+  },
+  {
+   "project": "py-feedhub",
+   "check": "lint",
+   "first": 19,
+   "later": 24,
+   "ratio": 0.82
+  },
+  {
+   "project": "go-taskq",
+   "check": "lint",
+   "first": 35,
+   "later": 47,
+   "ratio": 0.75
+  }
+ ]
+}

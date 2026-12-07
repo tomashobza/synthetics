@@ -1,0 +1,81 @@
+12:27:45 kt-ledger     cold#1 gha 194s 
+12:27:45 kt-ledger     cold#1 cf  239s 
+12:28:43 rust-logq     cold#1 gha 286s FAILED
+12:28:43 rust-logq     cold#1 cf  271s FAILED
+12:32:21 kt-ledger     cold#2 gha 195s 
+12:32:21 kt-ledger     cold#2 cf  242s 
+12:33:18 rust-logq     cold#2 gha 188s FAILED
+12:33:18 rust-logq     cold#2 cf  251s FAILED
+12:37:06 kt-ledger     cold#3 gha 173s 
+12:37:06 kt-ledger     cold#3 cf  249s 
+12:38:05 rust-logq     cold#3 gha 229s FAILED
+12:38:05 rust-logq     cold#3 cf  270s FAILED
+12:41:32 kt-ledger     cold#4 gha 174s 
+12:41:32 kt-ledger     cold#4 cf  233s 
+12:42:52 rust-logq     cold#4 gha 257s FAILED
+12:42:52 rust-logq     cold#4 cf  268s 
+12:46:30 kt-ledger     cold#5 gha 185s 
+12:46:30 kt-ledger     cold#5 cf  261s 
+12:48:44 rust-logq     cold#5 gha 229s 
+12:48:44 rust-logq     cold#5 cf  244s FAILED
+12:51:44 compose-chat  cold#1 gha 146s 
+12:51:44 compose-chat  cold#1 cf  175s 
+12:52:40 turbo-shop    cold#1 gha 83s 
+12:52:40 turbo-shop    cold#1 cf  180s 
+12:54:33 turbo-shop    cold#2 gha 92s 
+12:54:33 turbo-shop    cold#2 cf  78s 
+12:55:39 compose-chat  cold#2 gha 128s 
+12:55:39 compose-chat  cold#2 cf  181s 
+12:56:39 turbo-shop    cold#3 gha 95s 
+12:56:39 turbo-shop    cold#3 cf  72s 
+12:58:42 turbo-shop    cold#4 gha 100s 
+12:58:42 turbo-shop    cold#4 cf  2s FAILED
+13:00:43 compose-chat  cold#3 gha 145s 
+13:00:43 compose-chat  cold#3 cf  242s 
+13:01:45 turbo-shop    cold#5 gha 91s 
+13:01:45 turbo-shop    cold#5 cf  101s 
+13:03:27 expo-habits   cold#1 gha 78s 
+13:03:27 expo-habits   cold#1 cf  2s FAILED
+13:04:51 compose-chat  cold#4 gha 133s 
+13:04:51 compose-chat  cold#4 cf  187s 
+13:05:54 expo-habits   cold#2 gha 87s 
+13:05:54 expo-habits   cold#2 cf  125s 
+13:07:47 expo-habits   cold#3 gha 73s 
+13:07:47 expo-habits   cold#3 cf  88s 
+13:08:28 compose-chat  cold#5 gha 134s 
+13:08:28 compose-chat  cold#5 cf  156s 
+13:09:09 expo-habits   cold#4 gha 62s 
+13:09:09 expo-habits   cold#4 cf  2s FAILED
+13:09:30 cf-ticketing  cold#1 gha 42s 
+13:09:30 cf-ticketing  cold#1 cf  2s FAILED
+13:10:50 cf-ticketing  cold#2 gha 41s 
+13:10:50 cf-ticketing  cold#2 cf  54s 
+13:11:43 expo-habits   cold#5 gha 83s 
+13:11:43 expo-habits   cold#5 cf  131s 
+13:12:43 cf-ticketing  cold#3 gha 37s 
+13:12:43 cf-ticketing  cold#3 cf  2s FAILED
+13:14:02 cf-ticketing  cold#4 gha 44s 
+13:14:02 cf-ticketing  cold#4 cf  65s 
+13:15:16 go-taskq      cold#1 gha 76s 
+13:15:16 go-taskq      cold#1 cf  157s 
+13:15:48 cf-ticketing  cold#5 gha 42s 
+13:15:48 cf-ticketing  cold#5 cf  75s 
+13:17:20 go-taskq      cold#2 gha 69s 
+13:17:20 go-taskq      cold#2 cf  87s 
+13:18:46 py-feedhub    cold#1 gha 77s 
+13:18:46 py-feedhub    cold#1 cf  95s 
+13:19:14 go-taskq      cold#3 gha 75s 
+13:19:14 go-taskq      cold#3 cf  84s 
+13:21:13 py-feedhub    cold#2 gha 79s 
+13:21:13 py-feedhub    cold#2 cf  120s 
+13:21:40 go-taskq      cold#4 gha 71s 
+13:21:40 go-taskq      cold#4 cf  88s 
+13:23:18 py-feedhub    cold#3 gha 79s 
+13:23:18 py-feedhub    cold#3 cf  94s 
+13:23:46 go-taskq      cold#5 gha 76s 
+13:23:46 go-taskq      cold#5 cf  81s 
+13:24:57 py-feedhub    cold#4 gha 56s 
+13:24:57 py-feedhub    cold#4 cf  69s 
+13:27:02 py-feedhub    cold#5 gha 72s 
+13:27:02 py-feedhub    cold#5 cf  91s 
+13:27:05 all           done
