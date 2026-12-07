@@ -1,0 +1,64 @@
+{
+ "prefix": {
+  "cf-ticketing": {
+   "first_check_s": 7.4,
+   "share": 21,
+   "n": 5
+  },
+  "compose-chat": {
+   "first_check_s": 12.8,
+   "share": 13,
+   "n": 5
+  },
+  "expo-habits": {
+   "first_check_s": 7.4,
+   "share": 9,
+   "n": 5
+  },
+  "go-taskq": {
+   "first_check_s": 8.2,
+   "share": 13,
+   "n": 5
+  },
+  "kt-ledger": {
+   "first_check_s": 8.3,
+   "share": 5,
+   "n": 5
+  },
+  "py-feedhub": {
+   "first_check_s": 8.2,
+   "share": 14,
+   "n": 5
+  },
+  "rust-logq": {
+   "first_check_s": 19.2,
+   "share": 13,
+   "n": 4
+  },
+  "turbo-shop": {
+   "first_check_s": 8.0,
+   "share": 14,
+   "n": 5
+  }
+ },
+ "checkout": {
+  "cf-ticketing": 5.8,
+  "compose-chat": 11.5,
+  "expo-habits": 6.5,
+  "go-taskq": 6.1,
+  "kt-ledger": 6.6,
+  "py-feedhub": 6.3,
+  "rust-logq": 6.5,
+  "turbo-shop": 6.6
+ },
+ "gha_first_work": {
+  "cf-ticketing": 15.0,
+  "compose-chat": 19.0,
+  "expo-habits": 8.0,
+  "go-taskq": 14.5,
+  "kt-ledger": 17.0,
+  "py-feedhub": 10.0,
+  "rust-logq": 19.0,
+  "turbo-shop": 28.0
+ }
+}

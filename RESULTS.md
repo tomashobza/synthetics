@@ -39,3 +39,9 @@ cross-run tool caches (turbo, go-build, gradle, buildx) because the step cache i
 downloadable artifacts; `ci.install()` is Node-only. Details: `reports/<project>.md` → "Cloudflare CI".
 
 Findings ticket: https://jira.cfdata.org/browse/CI-101
+
+# Repeated runs (Dec 4, plain step.runner() pipelines, median of 5)
+
+Summary and per-project numbers: `ANALYSIS.md` ("Current summary") and `bench/final-summary.txt`.
+New commit: GHA 597 s vs CF 710 s (1.19×); rerun: 585 s vs 698 s (1.19×); without kt-ledger 1.02×.
+The single-run tables above are superseded for everyday commits.

@@ -8,6 +8,32 @@ telemetry (Ready Analytics `step_runner_attempt`: start / restore / command / sa
 `traces/traces.html`. Numbers: `traces/analysis.json`. Confidence: **Confirmed** (measured directly),
 **Likely** (fits all the data, not isolated), **Possible** (one or two data points).
 
+## Current summary (read this first)
+
+Everything below this section is the Dec 3 analysis on single runs; the updates at the end supersede it.
+Latest data: `bench/` (Dec 4, plain `step.runner()` pipelines, 5 runs per system, iteration 0 dropped).
+
+| | GHA | CF | CF / GHA |
+|---|---|---|---|
+| first run, empty caches (Dec 3, 1 run, starter pipeline) | 949 s | 1394 s | 1.47× |
+| new commit, warm caches (median of 5) | 597 s | 710 s | 1.19× |
+| rerun, same commit (median of 5) | 585 s | 698 s | 1.19× |
+| new commit without kt-ledger | 534 s | 546 s | 1.02× |
+
+1. **kt-ledger is almost the whole everyday gap** (2.6×): GitHub's Gradle build cache replays tasks whose
+   inputs (bytecode) didn't change; our step cache keys on source files. (Confirmed)
+2. **First runs are slow because setup runs in series and images get pulled** (signals 1 and 3 below). (Confirmed / Likely)
+3. **On everyday commits we start work sooner**: first check at 7–19 s vs GitHub's first real command at
+   8–28 s into a job. The 10–15 s "toll" of signal 2 is gone with one checkout container. (Confirmed)
+4. **~23 % of runner time is start + restore + save** (9–31 % per project; restoring `node_modules` 6–10 s and
+   Rust `target/` 6–18 s per check). (Confirmed, 10 % RA sample)
+5. **Compiled work runs at GitHub's speed** (Go tests 35–42 s vs 36–52 s, Rust builds 36–47 s vs 31–51 s);
+   **JS/Python tests are slower** (pytest 1.4–2×, jest up to 1.6×, Expo export 1.7×). (Likely)
+6. **Both systems are noisy**; run-to-run variation median 12 % for us, 9 % for GitHub; we're noisier on 6 of 8.
+7. Not the problem: queueing (0.5 s median, GitHub 3 s), final GitHub check writes (~3 s). Removing the starter
+   wrapper didn't change speed.
+8. rust-logq's `graceful_shutdown_persists_data_and_frees_port` is flaky on both systems (GHA 3/12, CF 2/12).
+
 ## Headline
 
 | | GHA | CF | CF / GHA |
